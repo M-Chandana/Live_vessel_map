@@ -1,0 +1,21 @@
+import { createApp } from './app.js';
+import { readPort } from './config.js';
+import { checkDatabase, createPool } from './db.js';
+
+// By default, reachable from this computer only. Docker sets 0.0.0.0 inside its private network.
+const HOST = process.env.API_HOST || '127.0.0.1';
+
+try {
+  const port = readPort(process.env.API_PORT);
+  const pool = createPool();
+  const server = createApp({ checkDatabase: () => checkDatabase(pool) }).listen(port, HOST);
+  server.on('listening', () => console.log(`API listening on http://${HOST}:${port}`));
+  server.on('error', (err) => fail(err.code === 'EADDRINUSE' ? `Port ${port} is already in use` : err.message));
+} catch (err) {
+  fail(err.message);
+}
+
+function fail(message) {
+  console.error(`API could not start: ${message}`);
+  process.exit(1);
+}
