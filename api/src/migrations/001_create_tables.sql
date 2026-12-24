@@ -1,7 +1,5 @@
--- Runs every time the API starts, so every statement must be safe to repeat.
-
 -- One row for each file that was loaded.
-CREATE TABLE IF NOT EXISTS imports (
+CREATE TABLE imports (
   id              integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   file_name       text NOT NULL,
   file_hash       bytea NOT NULL UNIQUE,
@@ -9,20 +7,21 @@ CREATE TABLE IF NOT EXISTS imports (
   rows_read       integer NOT NULL,
   clean           integer NOT NULL,
   repeated_in_file integer NOT NULL,
+  wrong_time_zone integer NOT NULL,
   already_loaded  integer NOT NULL,
   unreadable      integer NOT NULL,
   -- Every row read is counted exactly once.
-  CHECK (rows_read = clean + repeated_in_file + already_loaded + unreadable)
+  CHECK (rows_read = clean + repeated_in_file + wrong_time_zone + already_loaded + unreadable)
 );
 
-CREATE TABLE IF NOT EXISTS vessels (
+CREATE TABLE vessels (
   mmsi         text PRIMARY KEY, -- Text keeps leading zeros.
   name         text,
   call_sign    text,
   vessel_type  integer
 );
 
-CREATE TABLE IF NOT EXISTS positions (
+CREATE TABLE positions (
   id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   import_id    integer NOT NULL REFERENCES imports,
   line         integer NOT NULL,
@@ -38,18 +37,18 @@ CREATE TABLE IF NOT EXISTS positions (
   -- so it is kept, while loading the same file again finds both and adds nothing.
   row_hash     bytea NOT NULL,
   copy_number  integer NOT NULL CHECK (copy_number >= 1),
-  -- False for marked rows. The map uses only usable rows.
-  usable       boolean NOT NULL,
+  -- Why the row is not used. NULL means it is usable. Marked rows are kept but never shown on the map.
+  mark         text CHECK (mark IN ('repeated', 'wrongTimeZone')),
   UNIQUE (row_hash, copy_number)
 );
 
 -- "Where was each vessel at time T?"
-CREATE INDEX IF NOT EXISTS positions_vessel_time ON positions (mmsi, reported_at DESC, id DESC) WHERE usable;
+CREATE INDEX positions_vessel_time ON positions (mmsi, reported_at DESC, id DESC) WHERE mark IS NULL;
 -- "Which reports came after time T?"
-CREATE INDEX IF NOT EXISTS positions_time ON positions (reported_at, id) WHERE usable;
+CREATE INDEX positions_time ON positions (reported_at, id) WHERE mark IS NULL;
 
 -- Rows that could not be read. Kept so that nothing disappears silently.
-CREATE TABLE IF NOT EXISTS rejected_rows (
+CREATE TABLE rejected_rows (
   id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   import_id    integer NOT NULL REFERENCES imports,
   line         integer NOT NULL,

@@ -1,9 +1,13 @@
 import express from 'express';
+import { isConnectionLoss } from './db.js';
 import { UserError } from './errors.js';
+import { FAULT_TYPES } from './faults/report.js';
 import { importRoute } from './imports/route.js';
+import { isFromOtherWebsite } from './origin.js';
+import { readTime } from './times.js';
 
 // Builds the app without starting it, so tests can run it on any free port.
-export function createApp({ checkDatabase, importFile }) {
+export function createApp({ checkDatabase, importFile, getPicture, getFaults }) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -23,7 +27,23 @@ export function createApp({ checkDatabase, importFile }) {
     }
   });
 
-  app.post('/imports', importRoute(importFile));
+  app.post('/imports', (req, res, next) => {
+    if (isFromOtherWebsite(req)) throw new UserError(403, 'Files can only be loaded from this website.');
+    next();
+  }, importRoute(importFile));
+
+  app.get('/vessels', async (req, res) => {
+    const at = readTime(req.query.at);
+    if (at === null) throw new UserError(400, 'Give a time in "at", for example /vessels?at=2023-01-01T00:40:00Z');
+    res.json(await getPicture(at));
+  });
+
+  app.get('/faults', async (req, res) => {
+    const { type, mmsi } = req.query;
+    if (type !== undefined && !FAULT_TYPES.includes(type)) throw new UserError(400, `The type must be one of: ${FAULT_TYPES.join(', ')}`);
+    if (mmsi !== undefined && !/^\d{1,9}$/.test(mmsi)) throw new UserError(400, 'Give a vessel number of up to 9 digits in "mmsi", for example /faults?mmsi=367683020');
+    res.json(await getFaults({ type, mmsi }));
+  });
 
   app.use((req, res) => {
     res.status(404).json({ error: 'Not found' });
@@ -32,6 +52,10 @@ export function createApp({ checkDatabase, importFile }) {
   // Express recognises an error handler by its four arguments.
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
+    if (isConnectionLoss(err)) {
+      console.error(`Database lost: ${err.message || err.code}`);
+      return res.status(503).json({ error: 'The database is not available. Try again in a minute.' });
+    }
     if (err instanceof UserError) return res.status(err.status).json({ error: err.message });
     const status = err.status ?? 500;
     if (status >= 500) console.error(err);

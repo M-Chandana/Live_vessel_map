@@ -12,9 +12,11 @@
     "build": "npm run build --workspace web",
     "data:prepare": "node scripts/prepare-data.js",
     "data:damage": "node scripts/damage-data.js",
+    "data:score": "docker compose -f compose.test.yaml run --build --rm tests node ../scripts/score.js",
     "data:profile": "node scripts/profile-data.js",
-    "test": "npm run test:scripts && npm run test:api && npm run test:db",
+    "test": "npm run test:scripts && npm run test:api && npm run test:web && npm run test:db",
     "test:api": "npm test --workspace api",
+    "test:web": "npm test --workspace web",
     "test:db": "docker compose -f compose.test.yaml up --build --force-recreate --abort-on-container-exit --exit-code-from tests --attach tests",
     "test:scripts": "node --test \"scripts/test/*.test.js\""
   }

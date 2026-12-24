@@ -18,12 +18,12 @@ On Mac or Linux, use `curl` instead of `curl.exe`. The CSV can also be sent as t
 |---|---|
 | `added` | Rows newly stored, including marked ones |
 | `repeated` | Readable rows identical to one earlier in this file, plus any row loaded from an earlier file |
-| `marked` | Newly stored rows with a problem: repeats inside this file, and unreadable rows |
-| `breakdown` | Every row read, counted exactly once: `clean`, `repeatedInFile`, `alreadyLoaded`, `unreadable` |
+| `marked` | Newly stored rows with a problem: repeats inside this file, rows with a wrong time zone, and unreadable rows |
+| `breakdown` | Every row read, counted exactly once: `clean`, `repeatedInFile`, `wrongTimeZone`, `alreadyLoaded`, `unreadable` |
 | `unusableValues` | Speeds, courses, headings and vessel types in this file that are impossible, such as course -5. They are stored as unknown |
 | `ignoredColumns` | Columns this project does not use |
 
-`rowsRead` always equals the sum of `breakdown`, and the database refuses to save an import where it does not. Silent vessels and wrong time zones are not looked for yet; that is milestone M4.
+`rowsRead` always equals the sum of `breakdown`, and the database refuses to save an import where it does not. Silent vessels are not counted here, because no row of theirs is wrong. They are in the fault report: see [FAULTS.md](FAULTS.md).
 
 | Status | When |
 |---|---|
@@ -45,16 +45,7 @@ On Mac or Linux, use `curl` instead of `curl.exe`. The CSV can also be sent as t
 7. **Times** must look like `2023-01-01T00:40:00` and are read as UTC. A space instead of the `T`, or a `Z` at the end, is also accepted.
 8. **One file at a time.** Files sent together wait for their turn. Each is loaded in a separate thread, so the rest of the API keeps answering.
 
-## Tables
-
-| Table | Holds |
-|---|---|
-| `imports` | One row for each different file, with its counts |
-| `vessels` | Identity number, name, call sign, type |
-| `positions` | One row for each report. `usable` is false for marked rows |
-| `rejected_rows` | Rows that could not be read |
-
-They are defined in `api/src/schema.sql`. Fault tables are added in M4.
+The tables, and why loading twice is safe, are explained in [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 
 ## Limits
 
@@ -62,4 +53,4 @@ They are defined in `api/src/schema.sql`. Fault tables are added in M4.
 - Up to 50 files or 200 MB can wait. An upload is held in memory while it arrives, before this limit applies.
 - If the sender disconnects after the whole file has arrived, the file is still loaded. A file cut off while being sent stores nothing.
 - If two files give different details for one vessel, the first known name stays.
-- The demo contains planted faults. Loading the clean hour on top adds the 18 removed rows and the 54 rows with changed times, so the silent vessel is no longer silent. Use `docker compose down -v` to start again.
+- The demo contains planted faults. Loading the clean hour on top adds the 18 removed rows and the 54 rows with changed times, so the silent vessel is no longer silent and the wrong-clock vessel appears on the map. Use `docker compose down -v` to start again.

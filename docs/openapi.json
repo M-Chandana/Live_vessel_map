@@ -1,0 +1,834 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Live vessel map API",
+    "version": "0.1.0",
+    "description": "Loads vessel positions, reports faults in them, and tells where every vessel was at a time. All times are UTC. Playback uses a WebSocket at /replay, which OpenAPI cannot describe: see docs/API.md."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/imports": {
+      "post": {
+        "summary": "Load a CSV file of vessel positions",
+        "operationId": "loadFile",
+        "description": "Loading the same file, or the same rows, again changes nothing. A refused or failed file leaves nothing behind.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "description": "A form with one file, in a field of any name.",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "contentMediaType": "text/csv"
+                  }
+                }
+              }
+            },
+            "text/csv": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Exactly this file was loaded before. Nothing changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "A new file was loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The file is empty, damaged, or lacks a needed column",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request comes from a page on another website",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The file is over 60 MB or 600,000 lines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The file is compressed or not text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is not available, or too many files are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vessels": {
+      "get": {
+        "summary": "Where every vessel was at a time",
+        "operationId": "getVessels",
+        "description": "Gives the latest usable report of each vessel at or before the time. Never uses a later report and never guesses a position in between.",
+        "parameters": [
+          {
+            "name": "at",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2023-01-01T00:40:00Z",
+            "description": "An ISO 8601 date and time. A time zone such as +05:30 is converted to UTC. Without a zone, it is read as UTC."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The picture at that time. `vessels` is empty when nothing had reported yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Picture"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The time is missing or cannot be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/faults": {
+      "get": {
+        "summary": "The fault report",
+        "operationId": "getFaults",
+        "description": "What the checks found in everything that is loaded. The list of planted faults is compared only afterwards, and gives `scores` and `planted`.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "repeatedRows",
+                "silentVessel",
+                "wrongTimeZone",
+                "stoppedReporting"
+              ]
+            },
+            "description": "Only faults of this type."
+          },
+          {
+            "name": "mmsi",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,9}$"
+            },
+            "description": "Only faults of this vessel."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report. The filters shorten only `faults`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaultReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A filter has an unknown value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Is the API running?",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "It is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/database": {
+      "get": {
+        "summary": "Can the API reach the database?",
+        "operationId": "getDatabaseHealth",
+        "responses": {
+          "200": {
+            "description": "The database answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatabaseDown"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Time": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$",
+        "description": "A time in UTC, such as 2023-01-01T00:40:00Z."
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "What was wrong, in plain words."
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "ImportResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "importId",
+          "sameFileAsBefore",
+          "rowsRead",
+          "added",
+          "repeated",
+          "marked",
+          "breakdown",
+          "unreadableExamples",
+          "unusableValues",
+          "ignoredColumns"
+        ],
+        "properties": {
+          "importId": {
+            "type": "integer"
+          },
+          "sameFileAsBefore": {
+            "type": "boolean"
+          },
+          "rowsRead": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows in the file, without the header and empty lines."
+          },
+          "added": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows newly stored, including marked ones."
+          },
+          "repeated": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Copies of rows earlier in this file, plus rows already loaded."
+          },
+          "marked": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Newly stored rows with a problem."
+          },
+          "breakdown": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clean",
+              "repeatedInFile",
+              "wrongTimeZone",
+              "alreadyLoaded",
+              "unreadable"
+            ],
+            "properties": {
+              "clean": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Stored and used."
+              },
+              "repeatedInFile": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Stored and marked as copies."
+              },
+              "wrongTimeZone": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Stored and marked as having a wrong clock."
+              },
+              "alreadyLoaded": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Already in the database, so not stored again."
+              },
+              "unreadable": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Rejected: kept apart with the reason."
+              }
+            },
+            "description": "Counts every row read exactly once."
+          },
+          "unreadableExamples": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "line",
+                "reason"
+              ],
+              "properties": {
+                "line": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "unusableValues": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Impossible values, such as course -5, stored as unknown."
+          },
+          "ignoredColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Range": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Time"
+          }
+        },
+        "description": "The time that the loaded data covers."
+      },
+      "Vessel": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mmsi",
+          "name",
+          "vesselType",
+          "latitude",
+          "longitude",
+          "speed",
+          "course",
+          "heading",
+          "reportedAt",
+          "ageSeconds",
+          "status",
+          "trail"
+        ],
+        "properties": {
+          "mmsi": {
+            "type": "string",
+            "pattern": "^\\d{1,9}$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vesselType": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "speed": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Knots. Null if the ship did not say."
+          },
+          "course": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Degrees."
+          },
+          "heading": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Degrees."
+          },
+          "reportedAt": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "ageSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How old the position is."
+          },
+          "status": {
+            "enum": [
+              "current",
+              "outOfDate"
+            ],
+            "description": "Out of date after more than 5 minutes."
+          },
+          "trail": {
+            "type": "array",
+            "description": "The reports of the last 10 minutes as [latitude, longitude, time], oldest first.",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/components/schemas/Time"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      },
+      "NotShown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mmsi",
+          "name",
+          "reason"
+        ],
+        "properties": {
+          "mmsi": {
+            "type": "string",
+            "pattern": "^\\d{1,9}$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "notHeardYet",
+              "clockNotTrusted"
+            ]
+          }
+        },
+        "description": "A vessel without a position at this time."
+      },
+      "Picture": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "range",
+          "vessels",
+          "notShown"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "range": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Range"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null if no data is loaded."
+          },
+          "vessels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vessel"
+            }
+          },
+          "notShown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotShown"
+            }
+          }
+        }
+      },
+      "Score": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "countedIn",
+          "planted",
+          "caught",
+          "missed",
+          "markedByMistake",
+          "precision",
+          "recall"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "repeatedRows",
+              "silentVessel",
+              "wrongTimeZone"
+            ]
+          },
+          "countedIn": {
+            "enum": [
+              "rows",
+              "gaps",
+              "vessels"
+            ]
+          },
+          "planted": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Faults planted in the demo file. Null if nobody knows."
+          },
+          "caught": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Planted faults that were found."
+          },
+          "missed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Planted faults that were not found."
+          },
+          "markedByMistake": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Found, but not planted. For silences these are real ones that were already in the data."
+          },
+          "precision": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "caught / (caught + markedByMistake)"
+          },
+          "recall": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "caught / planted"
+          }
+        }
+      },
+      "Fault": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "mmsi",
+          "name",
+          "from",
+          "to",
+          "rows",
+          "explanation",
+          "planted"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "enum": [
+              "repeatedRows",
+              "silentVessel",
+              "wrongTimeZone",
+              "stoppedReporting"
+            ]
+          },
+          "mmsi": {
+            "type": "string",
+            "pattern": "^\\d{1,9}$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "to": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null if the vessel did not come back before the data stops."
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows marked and not used. 0 means that the fault is listed but no row is marked."
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "planted": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Was it planted in the demo file? Null if nobody knows. Not known to the checks."
+          }
+        }
+      },
+      "FaultReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scores",
+          "counts",
+          "faults",
+          "limits"
+        ],
+        "properties": {
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Score"
+            }
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repeatedRows",
+              "silentVessel",
+              "wrongTimeZone",
+              "stoppedReporting"
+            ],
+            "properties": {
+              "repeatedRows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "silentVessel": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "wrongTimeZone": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stoppedReporting": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "description": "Entries of each type, before any filter."
+          },
+          "faults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fault"
+            }
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the checks cannot find."
+          }
+        }
+      },
+      "DatabaseDown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "error"
+        ],
+        "properties": {
+          "status": {
+            "const": "error"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

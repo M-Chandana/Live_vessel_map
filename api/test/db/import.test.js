@@ -1,16 +1,14 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { after, before, beforeEach, test } from 'node:test';
 import { createPool } from '../../src/db.js';
 import { loadUpload } from '../../src/imports/run.js';
 import { importFile } from '../../src/imports/store.js';
-import { createTables } from '../../src/setup.js';
-import { file, HEADER, row } from '../helpers.js';
+import { migrate } from '../../src/migrate.js';
+import { dataFile, file, HEADER, row } from '../helpers.js';
 
 const pool = createPool();
 const load = (text, name) => importFile(pool, file(text, name));
 const query = async (sql) => (await pool.query(sql)).rows;
-const dataFile = (ending) => readFile(new URL(`../../../data/houston_2023-01-01T00${ending}`, import.meta.url));
 
 // Everything in every table, to prove that nothing changed.
 async function snapshot(...tables) {
@@ -20,8 +18,8 @@ async function snapshot(...tables) {
 const DATA = ['vessels', 'positions', 'rejected_rows'];
 
 before(async () => {
-  await createTables(pool);
-  await createTables(pool); // Must be safe to repeat, because it runs on every start.
+  await migrate(pool);
+  await migrate(pool); // Must be safe to repeat, because it runs on every start.
 });
 beforeEach(() => pool.query('TRUNCATE imports, vessels, positions, rejected_rows RESTART IDENTITY'));
 after(() => pool.end());
@@ -34,12 +32,15 @@ test('the demo file loads: every row counted, repeats marked, nothing lost', asy
   assert.equal(result.rowsRead, planted.rows.damaged);
   assert.equal(result.added, planted.rows.damaged);
   assert.equal(result.repeated, planted.repeatedRows.count);
-  assert.equal(result.marked, planted.repeatedRows.count);
-  const { clean, repeatedInFile, alreadyLoaded, unreadable } = result.breakdown;
-  assert.equal(clean + repeatedInFile + alreadyLoaded + unreadable, result.rowsRead);
+  // Repeated copies of wrong-time rows count as repeats.
+  const shifted = planted.wrongTimeZone.rows.filter((r) => !r.isRepeatedCopy).length;
+  assert.equal(result.marked, planted.repeatedRows.count + shifted);
+  assert.deepEqual(result.breakdown, {
+    clean: planted.rows.damaged - result.marked, repeatedInFile: planted.repeatedRows.count, wrongTimeZone: shifted, alreadyLoaded: 0, unreadable: 0,
+  });
 
   // The marked rows are exactly the planted ones, and the whole file can be rebuilt from the table.
-  const marked = await query('SELECT line FROM positions WHERE NOT usable ORDER BY line');
+  const marked = await query("SELECT line FROM positions WHERE mark = 'repeated' ORDER BY line");
   assert.deepEqual(marked.map((r) => r.line), planted.repeatedRows.rows.map((r) => r.line));
   const stored = await query('SELECT original FROM positions ORDER BY line');
   const lines = bytes.toString('latin1').split('\r\n').slice(1, -1);
@@ -70,10 +71,10 @@ test('an overlapping file adds only its new rows', async () => {
   const [a, b, c] = ['1', '2', '3'].map((mmsi) => row({ mmsi }));
   await load(HEADER + a + b);
   const result = await load(HEADER + b + c + c);
-  assert.deepEqual(result.breakdown, { clean: 1, repeatedInFile: 1, alreadyLoaded: 1, unreadable: 0 });
-  assert.deepEqual((await query('SELECT mmsi, copy_number, usable FROM positions ORDER BY id')), [
-    { mmsi: '1', copy_number: 1, usable: true }, { mmsi: '2', copy_number: 1, usable: true },
-    { mmsi: '3', copy_number: 1, usable: true }, { mmsi: '3', copy_number: 2, usable: false },
+  assert.deepEqual(result.breakdown, { clean: 1, repeatedInFile: 1, wrongTimeZone: 0, alreadyLoaded: 1, unreadable: 0 });
+  assert.deepEqual((await query('SELECT mmsi, copy_number, mark FROM positions ORDER BY id')), [
+    { mmsi: '1', copy_number: 1, mark: null }, { mmsi: '2', copy_number: 1, mark: null },
+    { mmsi: '3', copy_number: 1, mark: null }, { mmsi: '3', copy_number: 2, mark: 'repeated' },
   ]);
 });
 

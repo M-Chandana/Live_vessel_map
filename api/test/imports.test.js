@@ -96,3 +96,9 @@ test('user problems show their message, other problems do not', async () => {
   assert.equal(res.status, 500);
   assert.deepEqual(await res.json(), { error: 'Internal server error' });
 });
+
+test('a page on another website cannot load files here', async () => {
+  const res = await post('a,b\n', { Origin: 'https://example.com' });
+  assert.equal(res.status, 403);
+  assert.equal((await post('a,b\n', { Origin: new URL(url).origin })).status, 201);
+});

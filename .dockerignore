@@ -5,8 +5,13 @@
 !api
 !web
 !shared
+!scripts
+!docs
+docs/*
+!docs/openapi.json
 !data
 data/*
+!data/houston_2023-01-01T00.csv
 !data/*.damaged.csv
 !data/*.planted-faults.json
 **/node_modules

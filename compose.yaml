@@ -70,6 +70,8 @@ services:
       PGUSER: ${POSTGRES_USER:-vessel_map}
       DB_PASSWORD_FILE: /run/db-secret/password
       DEMO_FILE: /app/data/houston_2023-01-01T00.damaged.csv
+      # Read only to score the fault report. The checks never use it.
+      PLANTED_FILE: /app/data/houston_2023-01-01T00.planted-faults.json
     volumes:
       - db_secret:/run/db-secret:ro
     depends_on:
