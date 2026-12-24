@@ -7,6 +7,7 @@ COPY api/package.json api/
 COPY web/package.json web/
 RUN npm ci --workspace web
 
+COPY shared shared
 COPY web web
 RUN npm run build --workspace web
 

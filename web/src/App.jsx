@@ -1,35 +1,15 @@
-import { useEffect, useState } from 'react';
-
-const MESSAGES = {
-  checking: 'Checking the backend…',
-  ok: 'Backend is running.',
-  error: 'Backend is not reachable. Check that it is running, then reload this page.',
-};
-
-async function fetchHealth(signal) {
-  const res = await fetch('/health', { signal });
-  if (!res.ok) throw new Error(`Health check returned ${res.status}`);
-  const body = await res.json();
-  if (body.status !== 'ok') throw new Error('Unexpected health response');
-}
+import { useState } from 'react';
+import SiteHeader from './components/SiteHeader.jsx';
+import FaultReportPage from './faults/FaultReportPage.jsx';
+import MapPage from './map/MapPage.jsx';
 
 export default function App() {
-  const [health, setHealth] = useState('checking');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchHealth(controller.signal)
-      .then(() => setHealth('ok'))
-      .catch(() => {
-        if (!controller.signal.aborted) setHealth('error');
-      });
-    return () => controller.abort();
-  }, []);
-
+  const [loads, setLoads] = useState(0); // Files loaded on this page. The report is read again after each.
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
   return (
-    <main>
-      <h1>Live Vessel Map</h1>
-      <p role="status">{MESSAGES[health]}</p>
-    </main>
+    <>
+      <SiteHeader path={path} onLoaded={() => setLoads((count) => count + 1)} />
+      {path === '/fault-report' ? <FaultReportPage loads={loads} /> : <MapPage />}
+    </>
   );
 }
