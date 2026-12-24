@@ -1,0 +1,30 @@
+# Runs the database tests against a real, empty PostgreSQL: npm run test:db
+name: live-vessel-map-test
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: test
+      POSTGRES_USER: test
+      # No password: this database is empty, private to the tests and never published.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "test", "-d", "test"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
+
+  tests:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: test
+    environment:
+      PGHOST: db
+      PGDATABASE: test
+      PGUSER: test
+    depends_on:
+      db:
+        condition: service_healthy

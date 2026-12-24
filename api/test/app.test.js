@@ -7,9 +7,10 @@ import { readPort } from '../src/config.js';
 let server;
 let baseUrl;
 let checkDatabase;
+let importFile;
 
 before(async () => {
-  server = createApp({ checkDatabase: () => checkDatabase() }).listen(0, '127.0.0.1');
+  server = createApp({ checkDatabase: () => checkDatabase(), importFile: (file) => importFile(file) }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });

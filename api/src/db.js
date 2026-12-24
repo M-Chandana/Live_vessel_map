@@ -6,7 +6,7 @@ import { Pool } from 'pg';
 export function createPool({ DB_PASSWORD_FILE: passwordFile } = process.env) {
   const pool = new Pool({
     connectionTimeoutMillis: 2000,
-    query_timeout: 2000,
+    statement_timeout: 60_000,
     ...(passwordFile && { password: async () => (await readFile(passwordFile, 'utf8')).replace(/\n+$/, '') }),
   });
 
@@ -16,5 +16,5 @@ export function createPool({ DB_PASSWORD_FILE: passwordFile } = process.env) {
 }
 
 export async function checkDatabase(pool) {
-  await pool.query('SELECT 1');
+  await pool.query({ text: 'SELECT 1', query_timeout: 2000 });
 }

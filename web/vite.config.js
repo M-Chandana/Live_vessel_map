@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
       host: '127.0.0.1',
       port: 5173,
       strictPort: true,
-      proxy: { '/health': `http://127.0.0.1:${API_PORT}` },
+      proxy: Object.fromEntries(['/health', '/imports'].map((path) => [path, `http://127.0.0.1:${API_PORT}`])),
     },
   };
 });
