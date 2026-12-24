@@ -2,7 +2,7 @@
 
 Updated: 24 December 2026
 
-**Stage:** one-hour data file built, awaiting review. No fault injection, import, map or replay yet.
+**Stage:** damaged copy of the data built, awaiting review. No import, fault finding, map or replay yet.
 
 **Deadline:** 26 December 2026.
 
@@ -14,8 +14,9 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 |---|---|
 | Plan | Written |
 | M0. Project skeleton | Partly done. Folders, health endpoint, page and tests work. Docker runs all three services from a fresh copy. Remaining: show a database value on the page, GitHub Actions |
-| M1. Real hour of data | Built and tested, awaiting review. See [DATA_PREPARATION.md](DATA_PREPARATION.md) |
-| M2 to M10 | Not started |
+| M1. Real hour of data | Done. See [DATA_PREPARATION.md](DATA_PREPARATION.md) |
+| M2. Damage script | Built and tested, awaiting review. See [scripts/README.md](../scripts/README.md) |
+| M3 to M10 | Not started |
 
 ## Decisions
 
@@ -25,7 +26,8 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | Database password | A random one is created on first start and kept in a Docker volume, so there is no secret in the repository and no setup step |
 | D2. TypeScript or JavaScript | Decided: JavaScript |
 | D3. Wrong-clock vessel stays off the map | Open. Recommended: yes |
-| D4. Commit the clipped demo hour | Open. Recommended: yes. Measured at about 2.3 MB |
+| D4. Commit the clipped demo hour | Decided: yes, about 2.3 MB |
+| Default damage seed | `20230101`, chosen before seeing any result |
 
 ## Current structure
 

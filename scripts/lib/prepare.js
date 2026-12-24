@@ -1,7 +1,8 @@
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { clipCsv } from './clip.js';
 import { loadPart, sha256 } from './download.js';
+import { save } from './files.js';
 import { extractCutOffZip } from './zip.js';
 
 // latin1 gives one character per byte, so text written back is byte-for-byte the original.
@@ -81,10 +82,4 @@ function compare({ extraction, counts }, measured) {
   return Object.entries(measured).map(([name, expected]) => ({
     name, expected, actual: actual[name], same: actual[name] === expected,
   }));
-}
-
-// Writes beside the target and then renames, so a crash cannot leave half a file.
-async function save(file, content) {
-  await writeFile(`${file}.partial`, content);
-  await rename(`${file}.partial`, file);
 }

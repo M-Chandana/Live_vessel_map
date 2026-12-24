@@ -2,7 +2,7 @@
 
 A map that will replay one hour of real vessel positions and show clearly what is known and what is not.
 
-**Status:** project foundation only. The one-hour data file is ready. Loading it into the database, the map and replay are not built yet. See [project status](docs/PROJECT_STATUS.md) and the [implementation plan](docs/IMPLEMENTATION_PLAN.md).
+**Status:** project foundation only. The one-hour data file and a damaged copy of it are ready. Loading it into the database, the map and replay are not built yet. See [project status](docs/PROJECT_STATUS.md) and the [implementation plan](docs/IMPLEMENTATION_PLAN.md).
 
 ## Run it with Docker
 
@@ -44,6 +44,6 @@ npm run build
 |---|---|
 | `api/` | Node.js and Express backend |
 | `web/` | React frontend |
-| `scripts/` | Data preparation script |
+| `scripts/` | Scripts that prepare the data and damage a copy on purpose |
 | `data/` | One hour of vessel positions, from NOAA |
 | `docs/` | Plan, Docker guide and project status |

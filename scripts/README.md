@@ -1,5 +1,7 @@
 # Scripts
 
+## Prepare the clean hour
+
 `npm run data:prepare` creates the one-hour demo file in `data/`. The steps are explained in [docs/DATA_PREPARATION.md](../docs/DATA_PREPARATION.md).
 
 | File | Job |
@@ -12,9 +14,39 @@
 | `lib/time.js` | Reads times as UTC |
 | `lib/clip.js` | Keeps one area and one hour, and counts every record |
 | `lib/prepare.js` | Joins the steps and saves the files |
+| `lib/files.js` | Saves files safely |
 
 The raw download is kept in `data/raw/`, which Git ignores. To use a copy saved elsewhere:
 
 ```
 npm run data:prepare -- --raw D:/some-folder/AIS_2023_01_01.first-40MB.bin
 ```
+
+## Damage a copy on purpose
+
+`npm run data:damage` reads the clean hour and writes two files. The clean file is never changed.
+
+| File in `data/` | Contents |
+|---|---|
+| `houston_2023-01-01T00.damaged.csv` | The hour with three faults added |
+| `houston_2023-01-01T00.planted-faults.json` | Every change, for scoring only. The code that finds faults must never read it |
+
+| Order | Fault | How it is made |
+|---|---|---|
+| 1 | Silent vessel | All reports of one vessel are removed for 20 minutes |
+| 2 | Wrong time zone | A different vessel has 5:30 added to every time |
+| 3 | Repeated rows | 2% of the rows left after step 1 are copied, each to a random later place |
+
+The choices are random but fixed by a seed, so the same seed always gives the same files. The default is `20230101`. To try another without touching `data/`:
+
+```
+npm run data:damage -- --seed 5 --out some-folder
+```
+
+**The silent vessel is an easier case than most.** It is chosen only from vessels that never go quiet for more than 5 minutes and are always moving: 45 of the 672. This makes the gap clearly ours and makes a line drawn across it clearly wrong. The wrong-time vessel must have at least 20 reports.
+
+| Code | Job |
+|---|---|
+| `damage-data.js` | The command you run |
+| `lib/damage.js` | Adds the faults and lists them |
+| `lib/random.js` | Random choices from a seed. Uses the public-domain mulberry32 generator by Tommy Ettinger |

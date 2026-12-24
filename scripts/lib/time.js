@@ -9,3 +9,5 @@ export function parseUtc(text) {
   // JavaScript turns 30 February into 2 March. Converting back catches that.
   return new Date(ms).toISOString().slice(0, 19) === text ? ms : null;
 }
+
+export const formatUtc = (ms) => new Date(ms).toISOString().slice(0, 19);

@@ -9,8 +9,8 @@ import { sha256 } from '../lib/download.js';
 
 export const HEADER = `${COLUMNS.join(',')}\r\n`;
 
-export function row({ mmsi = '123456789', time = '2023-01-01T00:10:00', lat = '29.50000', lon = '-95.00000', name = 'TEST' } = {}) {
-  return `${mmsi},${time},${lat},${lon},1.0,90.0,511.0,${name},,,31,0,20,8,,31,A\r\n`;
+export function row({ mmsi = '123456789', time = '2023-01-01T00:10:00', lat = '29.50000', lon = '-95.00000', name = 'TEST', speed = '1.0' } = {}) {
+  return `${mmsi},${time},${lat},${lon},${speed},90.0,511.0,${name},,,31,0,20,8,,31,A\r\n`;
 }
 
 // Builds the start of a ZIP file like NOAA's. The extra field moves the data away from byte 48.

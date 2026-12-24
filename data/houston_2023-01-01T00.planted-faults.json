@@ -1,0 +1,2640 @@
+{
+  "note": "Answer key for scoring only. The code that finds faults must never read this file.",
+  "cleanFile": {
+    "name": "houston_2023-01-01T00.csv",
+    "sha256": "eda85117ec6ddaede037a8482769573d2bf021a310cee679f88ac4adca3b1559"
+  },
+  "damagedFile": {
+    "name": "houston_2023-01-01T00.damaged.csv",
+    "sha256": "ee4b4690fd152e82433c901c3afad08b7322cbfd6617da7320be0e52f9105d39"
+  },
+  "seed": 20230101,
+  "rules": {
+    "repeatedShare": 0.02,
+    "silentMinutes": 20,
+    "silentStartMinute": {
+      "min": 10,
+      "max": 35
+    },
+    "silentVesselMaxGapMinutes": 5,
+    "silentVesselMinSpeedKnots": 1,
+    "shiftMinutes": 330,
+    "shiftedVesselMinReports": 20
+  },
+  "rows": {
+    "clean": 21896,
+    "removed": 18,
+    "repeatsAdded": 438,
+    "damaged": 22316
+  },
+  "repeatedRows": {
+    "count": 438,
+    "rows": [
+      {
+        "line": 877,
+        "copyOfLine": 175,
+        "mmsi": "367656160"
+      },
+      {
+        "line": 1410,
+        "copyOfLine": 1173,
+        "mmsi": "367651810"
+      },
+      {
+        "line": 1413,
+        "copyOfLine": 388,
+        "mmsi": "259890000"
+      },
+      {
+        "line": 1456,
+        "copyOfLine": 513,
+        "mmsi": "367656160"
+      },
+      {
+        "line": 2335,
+        "copyOfLine": 1322,
+        "mmsi": "368055190"
+      },
+      {
+        "line": 3231,
+        "copyOfLine": 2487,
+        "mmsi": "368216230"
+      },
+      {
+        "line": 3737,
+        "copyOfLine": 1969,
+        "mmsi": "367764630"
+      },
+      {
+        "line": 4102,
+        "copyOfLine": 3868,
+        "mmsi": "367735750"
+      },
+      {
+        "line": 4299,
+        "copyOfLine": 1303,
+        "mmsi": "367688580"
+      },
+      {
+        "line": 5053,
+        "copyOfLine": 3343,
+        "mmsi": "366972270"
+      },
+      {
+        "line": 5202,
+        "copyOfLine": 128,
+        "mmsi": "367777970"
+      },
+      {
+        "line": 5213,
+        "copyOfLine": 2284,
+        "mmsi": "368147620"
+      },
+      {
+        "line": 5243,
+        "copyOfLine": 1768,
+        "mmsi": "367777450"
+      },
+      {
+        "line": 5272,
+        "copyOfLine": 2946,
+        "mmsi": "368143890"
+      },
+      {
+        "line": 5293,
+        "copyOfLine": 3510,
+        "mmsi": "215796000"
+      },
+      {
+        "line": 5529,
+        "copyOfLine": 3048,
+        "mmsi": "338327314"
+      },
+      {
+        "line": 5721,
+        "copyOfLine": 4631,
+        "mmsi": "367426950"
+      },
+      {
+        "line": 5931,
+        "copyOfLine": 2994,
+        "mmsi": "368062640"
+      },
+      {
+        "line": 6300,
+        "copyOfLine": 2889,
+        "mmsi": "367053160"
+      },
+      {
+        "line": 6439,
+        "copyOfLine": 2404,
+        "mmsi": "367426950"
+      },
+      {
+        "line": 6582,
+        "copyOfLine": 4814,
+        "mmsi": "366996140"
+      },
+      {
+        "line": 6644,
+        "copyOfLine": 762,
+        "mmsi": "367693670"
+      },
+      {
+        "line": 6799,
+        "copyOfLine": 2555,
+        "mmsi": "366941830"
+      },
+      {
+        "line": 6857,
+        "copyOfLine": 1730,
+        "mmsi": "366972410"
+      },
+      {
+        "line": 7025,
+        "copyOfLine": 6912,
+        "mmsi": "366993270"
+      },
+      {
+        "line": 7138,
+        "copyOfLine": 5157,
+        "mmsi": "367478440"
+      },
+      {
+        "line": 7233,
+        "copyOfLine": 5395,
+        "mmsi": "368124040"
+      },
+      {
+        "line": 7279,
+        "copyOfLine": 6421,
+        "mmsi": "367430730"
+      },
+      {
+        "line": 7550,
+        "copyOfLine": 4662,
+        "mmsi": "368148790"
+      },
+      {
+        "line": 7781,
+        "copyOfLine": 369,
+        "mmsi": "367428440"
+      },
+      {
+        "line": 7914,
+        "copyOfLine": 7163,
+        "mmsi": "367534690"
+      },
+      {
+        "line": 8045,
+        "copyOfLine": 1839,
+        "mmsi": "368198210"
+      },
+      {
+        "line": 8138,
+        "copyOfLine": 1434,
+        "mmsi": "367683020"
+      },
+      {
+        "line": 8235,
+        "copyOfLine": 5736,
+        "mmsi": "367638590"
+      },
+      {
+        "line": 8246,
+        "copyOfLine": 7824,
+        "mmsi": "367581150"
+      },
+      {
+        "line": 8315,
+        "copyOfLine": 2877,
+        "mmsi": "367426950"
+      },
+      {
+        "line": 8613,
+        "copyOfLine": 49,
+        "mmsi": "368124590"
+      },
+      {
+        "line": 8622,
+        "copyOfLine": 6621,
+        "mmsi": "367728730"
+      },
+      {
+        "line": 8923,
+        "copyOfLine": 5505,
+        "mmsi": "368007130"
+      },
+      {
+        "line": 9005,
+        "copyOfLine": 2185,
+        "mmsi": "368145380"
+      },
+      {
+        "line": 9231,
+        "copyOfLine": 6807,
+        "mmsi": "368266590"
+      },
+      {
+        "line": 9378,
+        "copyOfLine": 7289,
+        "mmsi": "636017607"
+      },
+      {
+        "line": 9621,
+        "copyOfLine": 8598,
+        "mmsi": "367057310"
+      },
+      {
+        "line": 9827,
+        "copyOfLine": 8459,
+        "mmsi": "538009684"
+      },
+      {
+        "line": 9949,
+        "copyOfLine": 697,
+        "mmsi": "235009410"
+      },
+      {
+        "line": 9957,
+        "copyOfLine": 9829,
+        "mmsi": "367765220"
+      },
+      {
+        "line": 10065,
+        "copyOfLine": 1744,
+        "mmsi": "367479080"
+      },
+      {
+        "line": 10138,
+        "copyOfLine": 2577,
+        "mmsi": "368268210"
+      },
+      {
+        "line": 10206,
+        "copyOfLine": 8902,
+        "mmsi": "367442390"
+      },
+      {
+        "line": 10216,
+        "copyOfLine": 916,
+        "mmsi": "366793340"
+      },
+      {
+        "line": 10225,
+        "copyOfLine": 7803,
+        "mmsi": "367720130"
+      },
+      {
+        "line": 10300,
+        "copyOfLine": 639,
+        "mmsi": "366986670"
+      },
+      {
+        "line": 10363,
+        "copyOfLine": 6484,
+        "mmsi": "366899290"
+      },
+      {
+        "line": 10424,
+        "copyOfLine": 9613,
+        "mmsi": "319445000"
+      },
+      {
+        "line": 10433,
+        "copyOfLine": 5287,
+        "mmsi": "563104200"
+      },
+      {
+        "line": 10486,
+        "copyOfLine": 7087,
+        "mmsi": "367503920"
+      },
+      {
+        "line": 10502,
+        "copyOfLine": 7857,
+        "mmsi": "366972280"
+      },
+      {
+        "line": 10505,
+        "copyOfLine": 9935,
+        "mmsi": "367374930"
+      },
+      {
+        "line": 10688,
+        "copyOfLine": 8462,
+        "mmsi": "366999613"
+      },
+      {
+        "line": 10752,
+        "copyOfLine": 7720,
+        "mmsi": "367337690"
+      },
+      {
+        "line": 10831,
+        "copyOfLine": 10280,
+        "mmsi": "368070310"
+      },
+      {
+        "line": 10869,
+        "copyOfLine": 9779,
+        "mmsi": "367404910"
+      },
+      {
+        "line": 10904,
+        "copyOfLine": 8379,
+        "mmsi": "368233940"
+      },
+      {
+        "line": 10936,
+        "copyOfLine": 840,
+        "mmsi": "257457000"
+      },
+      {
+        "line": 10938,
+        "copyOfLine": 7943,
+        "mmsi": "355418000"
+      },
+      {
+        "line": 11196,
+        "copyOfLine": 291,
+        "mmsi": "367456760"
+      },
+      {
+        "line": 11200,
+        "copyOfLine": 8771,
+        "mmsi": "367456430"
+      },
+      {
+        "line": 11295,
+        "copyOfLine": 4680,
+        "mmsi": "367457250"
+      },
+      {
+        "line": 11311,
+        "copyOfLine": 793,
+        "mmsi": "367186360"
+      },
+      {
+        "line": 11487,
+        "copyOfLine": 8605,
+        "mmsi": "367638590"
+      },
+      {
+        "line": 11616,
+        "copyOfLine": 9073,
+        "mmsi": "367780660"
+      },
+      {
+        "line": 11620,
+        "copyOfLine": 2818,
+        "mmsi": "367579120"
+      },
+      {
+        "line": 11633,
+        "copyOfLine": 9981,
+        "mmsi": "367653440"
+      },
+      {
+        "line": 11700,
+        "copyOfLine": 4401,
+        "mmsi": "366961560"
+      },
+      {
+        "line": 11713,
+        "copyOfLine": 6904,
+        "mmsi": "366996140"
+      },
+      {
+        "line": 11722,
+        "copyOfLine": 2270,
+        "mmsi": "215035000"
+      },
+      {
+        "line": 11741,
+        "copyOfLine": 11586,
+        "mmsi": "367053160"
+      },
+      {
+        "line": 11802,
+        "copyOfLine": 7219,
+        "mmsi": "368064180"
+      },
+      {
+        "line": 11874,
+        "copyOfLine": 11682,
+        "mmsi": "259928000"
+      },
+      {
+        "line": 12371,
+        "copyOfLine": 2109,
+        "mmsi": "367651810"
+      },
+      {
+        "line": 12429,
+        "copyOfLine": 6014,
+        "mmsi": "367003360"
+      },
+      {
+        "line": 12514,
+        "copyOfLine": 4020,
+        "mmsi": "368140540"
+      },
+      {
+        "line": 12540,
+        "copyOfLine": 5686,
+        "mmsi": "367750650"
+      },
+      {
+        "line": 12554,
+        "copyOfLine": 7973,
+        "mmsi": "367075190"
+      },
+      {
+        "line": 12561,
+        "copyOfLine": 8352,
+        "mmsi": "366991740"
+      },
+      {
+        "line": 12615,
+        "copyOfLine": 3900,
+        "mmsi": "367630830"
+      },
+      {
+        "line": 12761,
+        "copyOfLine": 5687,
+        "mmsi": "366816020"
+      },
+      {
+        "line": 12817,
+        "copyOfLine": 11225,
+        "mmsi": "367337690"
+      },
+      {
+        "line": 12857,
+        "copyOfLine": 12681,
+        "mmsi": "367578080"
+      },
+      {
+        "line": 12901,
+        "copyOfLine": 2808,
+        "mmsi": "367479930"
+      },
+      {
+        "line": 12956,
+        "copyOfLine": 6466,
+        "mmsi": "367075190"
+      },
+      {
+        "line": 12957,
+        "copyOfLine": 1806,
+        "mmsi": "367781550"
+      },
+      {
+        "line": 12962,
+        "copyOfLine": 5130,
+        "mmsi": "367619920"
+      },
+      {
+        "line": 12971,
+        "copyOfLine": 822,
+        "mmsi": "368062640"
+      },
+      {
+        "line": 13004,
+        "copyOfLine": 172,
+        "mmsi": "636014998"
+      },
+      {
+        "line": 13081,
+        "copyOfLine": 3955,
+        "mmsi": "366999511"
+      },
+      {
+        "line": 13306,
+        "copyOfLine": 9861,
+        "mmsi": "367764630"
+      },
+      {
+        "line": 13328,
+        "copyOfLine": 10816,
+        "mmsi": "367482550"
+      },
+      {
+        "line": 13340,
+        "copyOfLine": 9763,
+        "mmsi": "367028690"
+      },
+      {
+        "line": 13343,
+        "copyOfLine": 3583,
+        "mmsi": "367530790"
+      },
+      {
+        "line": 13368,
+        "copyOfLine": 11033,
+        "mmsi": "367153690"
+      },
+      {
+        "line": 13400,
+        "copyOfLine": 1400,
+        "mmsi": "338133235"
+      },
+      {
+        "line": 13414,
+        "copyOfLine": 11307,
+        "mmsi": "368007130"
+      },
+      {
+        "line": 13419,
+        "copyOfLine": 11831,
+        "mmsi": "367534690"
+      },
+      {
+        "line": 13425,
+        "copyOfLine": 10619,
+        "mmsi": "367003770"
+      },
+      {
+        "line": 13440,
+        "copyOfLine": 8966,
+        "mmsi": "538008412"
+      },
+      {
+        "line": 13513,
+        "copyOfLine": 12066,
+        "mmsi": "368147620"
+      },
+      {
+        "line": 13532,
+        "copyOfLine": 8470,
+        "mmsi": "338253000"
+      },
+      {
+        "line": 13546,
+        "copyOfLine": 837,
+        "mmsi": "367651810"
+      },
+      {
+        "line": 13560,
+        "copyOfLine": 8296,
+        "mmsi": "366921740"
+      },
+      {
+        "line": 13562,
+        "copyOfLine": 11693,
+        "mmsi": "367651810"
+      },
+      {
+        "line": 13663,
+        "copyOfLine": 5480,
+        "mmsi": "367490530"
+      },
+      {
+        "line": 13713,
+        "copyOfLine": 3692,
+        "mmsi": "319445000"
+      },
+      {
+        "line": 13778,
+        "copyOfLine": 7889,
+        "mmsi": "338426504"
+      },
+      {
+        "line": 13814,
+        "copyOfLine": 1787,
+        "mmsi": "368142010"
+      },
+      {
+        "line": 13821,
+        "copyOfLine": 8022,
+        "mmsi": "367146780"
+      },
+      {
+        "line": 13887,
+        "copyOfLine": 12873,
+        "mmsi": "367613940"
+      },
+      {
+        "line": 13917,
+        "copyOfLine": 10649,
+        "mmsi": "366995840"
+      },
+      {
+        "line": 13941,
+        "copyOfLine": 1655,
+        "mmsi": "366845060"
+      },
+      {
+        "line": 13944,
+        "copyOfLine": 1610,
+        "mmsi": "368016950"
+      },
+      {
+        "line": 13979,
+        "copyOfLine": 12579,
+        "mmsi": "366996140"
+      },
+      {
+        "line": 13995,
+        "copyOfLine": 8148,
+        "mmsi": "367478440"
+      },
+      {
+        "line": 14052,
+        "copyOfLine": 9489,
+        "mmsi": "367157150"
+      },
+      {
+        "line": 14099,
+        "copyOfLine": 12717,
+        "mmsi": "338926438"
+      },
+      {
+        "line": 14138,
+        "copyOfLine": 12714,
+        "mmsi": "366972410"
+      },
+      {
+        "line": 14319,
+        "copyOfLine": 9610,
+        "mmsi": "636020077"
+      },
+      {
+        "line": 14425,
+        "copyOfLine": 10758,
+        "mmsi": "338325344"
+      },
+      {
+        "line": 14429,
+        "copyOfLine": 10861,
+        "mmsi": "367506740"
+      },
+      {
+        "line": 14454,
+        "copyOfLine": 7496,
+        "mmsi": "366941860"
+      },
+      {
+        "line": 14459,
+        "copyOfLine": 12979,
+        "mmsi": "367508440"
+      },
+      {
+        "line": 14480,
+        "copyOfLine": 11474,
+        "mmsi": "366884150"
+      },
+      {
+        "line": 14674,
+        "copyOfLine": 10491,
+        "mmsi": "319121000"
+      },
+      {
+        "line": 14836,
+        "copyOfLine": 925,
+        "mmsi": "368142010"
+      },
+      {
+        "line": 14881,
+        "copyOfLine": 11015,
+        "mmsi": "367591810"
+      },
+      {
+        "line": 14996,
+        "copyOfLine": 5882,
+        "mmsi": "367365210"
+      },
+      {
+        "line": 15036,
+        "copyOfLine": 11913,
+        "mmsi": "338400998"
+      },
+      {
+        "line": 15064,
+        "copyOfLine": 10627,
+        "mmsi": "367340430"
+      },
+      {
+        "line": 15072,
+        "copyOfLine": 75,
+        "mmsi": "367620140"
+      },
+      {
+        "line": 15094,
+        "copyOfLine": 13078,
+        "mmsi": "368048840"
+      },
+      {
+        "line": 15167,
+        "copyOfLine": 14783,
+        "mmsi": "367554310"
+      },
+      {
+        "line": 15220,
+        "copyOfLine": 3607,
+        "mmsi": "368268210"
+      },
+      {
+        "line": 15251,
+        "copyOfLine": 2618,
+        "mmsi": "368004000"
+      },
+      {
+        "line": 15279,
+        "copyOfLine": 14360,
+        "mmsi": "538009588"
+      },
+      {
+        "line": 15284,
+        "copyOfLine": 5352,
+        "mmsi": "367585170"
+      },
+      {
+        "line": 15295,
+        "copyOfLine": 1847,
+        "mmsi": "538008144"
+      },
+      {
+        "line": 15327,
+        "copyOfLine": 10838,
+        "mmsi": "366804020"
+      },
+      {
+        "line": 15366,
+        "copyOfLine": 14047,
+        "mmsi": "367004080"
+      },
+      {
+        "line": 15391,
+        "copyOfLine": 13015,
+        "mmsi": "367017940"
+      },
+      {
+        "line": 15426,
+        "copyOfLine": 13433,
+        "mmsi": "538009383"
+      },
+      {
+        "line": 15462,
+        "copyOfLine": 4990,
+        "mmsi": "368214730"
+      },
+      {
+        "line": 15472,
+        "copyOfLine": 3713,
+        "mmsi": "368141380"
+      },
+      {
+        "line": 15517,
+        "copyOfLine": 12010,
+        "mmsi": "367719610"
+      },
+      {
+        "line": 15598,
+        "copyOfLine": 11363,
+        "mmsi": "352978139"
+      },
+      {
+        "line": 15678,
+        "copyOfLine": 14606,
+        "mmsi": "367375730"
+      },
+      {
+        "line": 15687,
+        "copyOfLine": 10094,
+        "mmsi": "367779890"
+      },
+      {
+        "line": 15754,
+        "copyOfLine": 13055,
+        "mmsi": "636014998"
+      },
+      {
+        "line": 15764,
+        "copyOfLine": 2800,
+        "mmsi": "367375730"
+      },
+      {
+        "line": 15909,
+        "copyOfLine": 9022,
+        "mmsi": "636017607"
+      },
+      {
+        "line": 15911,
+        "copyOfLine": 13754,
+        "mmsi": "366874110"
+      },
+      {
+        "line": 15928,
+        "copyOfLine": 13831,
+        "mmsi": "366792940"
+      },
+      {
+        "line": 15942,
+        "copyOfLine": 13710,
+        "mmsi": "367495480"
+      },
+      {
+        "line": 15976,
+        "copyOfLine": 15602,
+        "mmsi": "367340430"
+      },
+      {
+        "line": 16048,
+        "copyOfLine": 15260,
+        "mmsi": "338413465"
+      },
+      {
+        "line": 16098,
+        "copyOfLine": 3933,
+        "mmsi": "368111750"
+      },
+      {
+        "line": 16128,
+        "copyOfLine": 4550,
+        "mmsi": "367008390"
+      },
+      {
+        "line": 16152,
+        "copyOfLine": 480,
+        "mmsi": "367098670"
+      },
+      {
+        "line": 16196,
+        "copyOfLine": 2901,
+        "mmsi": "368044460"
+      },
+      {
+        "line": 16215,
+        "copyOfLine": 13757,
+        "mmsi": "369371000"
+      },
+      {
+        "line": 16223,
+        "copyOfLine": 16068,
+        "mmsi": "338323045"
+      },
+      {
+        "line": 16273,
+        "copyOfLine": 11696,
+        "mmsi": "353992000"
+      },
+      {
+        "line": 16287,
+        "copyOfLine": 5481,
+        "mmsi": "368061350"
+      },
+      {
+        "line": 16298,
+        "copyOfLine": 12703,
+        "mmsi": "368077290"
+      },
+      {
+        "line": 16442,
+        "copyOfLine": 10372,
+        "mmsi": "368141380"
+      },
+      {
+        "line": 16471,
+        "copyOfLine": 7344,
+        "mmsi": "367651810"
+      },
+      {
+        "line": 16479,
+        "copyOfLine": 15944,
+        "mmsi": "368053750"
+      },
+      {
+        "line": 16497,
+        "copyOfLine": 12617,
+        "mmsi": "366996290"
+      },
+      {
+        "line": 16500,
+        "copyOfLine": 13351,
+        "mmsi": "367061190"
+      },
+      {
+        "line": 16509,
+        "copyOfLine": 6102,
+        "mmsi": "367489520"
+      },
+      {
+        "line": 16518,
+        "copyOfLine": 13330,
+        "mmsi": "367340460"
+      },
+      {
+        "line": 16528,
+        "copyOfLine": 15054,
+        "mmsi": "368222260"
+      },
+      {
+        "line": 16603,
+        "copyOfLine": 10288,
+        "mmsi": "367005580"
+      },
+      {
+        "line": 16613,
+        "copyOfLine": 9430,
+        "mmsi": "366993270"
+      },
+      {
+        "line": 16686,
+        "copyOfLine": 12565,
+        "mmsi": "368071410"
+      },
+      {
+        "line": 16700,
+        "copyOfLine": 5176,
+        "mmsi": "367430850"
+      },
+      {
+        "line": 16860,
+        "copyOfLine": 12142,
+        "mmsi": "367146780"
+      },
+      {
+        "line": 16869,
+        "copyOfLine": 15021,
+        "mmsi": "636018714"
+      },
+      {
+        "line": 16871,
+        "copyOfLine": 16644,
+        "mmsi": "338304000"
+      },
+      {
+        "line": 16897,
+        "copyOfLine": 15487,
+        "mmsi": "366921670"
+      },
+      {
+        "line": 16911,
+        "copyOfLine": 10531,
+        "mmsi": "367663890"
+      },
+      {
+        "line": 16923,
+        "copyOfLine": 8759,
+        "mmsi": "367456760"
+      },
+      {
+        "line": 16963,
+        "copyOfLine": 15777,
+        "mmsi": "367619920"
+      },
+      {
+        "line": 16988,
+        "copyOfLine": 15232,
+        "mmsi": "366792940"
+      },
+      {
+        "line": 17060,
+        "copyOfLine": 4301,
+        "mmsi": "367361210"
+      },
+      {
+        "line": 17142,
+        "copyOfLine": 16101,
+        "mmsi": "367003770"
+      },
+      {
+        "line": 17159,
+        "copyOfLine": 12342,
+        "mmsi": "367693670"
+      },
+      {
+        "line": 17182,
+        "copyOfLine": 5938,
+        "mmsi": "367430730"
+      },
+      {
+        "line": 17283,
+        "copyOfLine": 11471,
+        "mmsi": "366997240"
+      },
+      {
+        "line": 17333,
+        "copyOfLine": 5947,
+        "mmsi": "367697010"
+      },
+      {
+        "line": 17430,
+        "copyOfLine": 12483,
+        "mmsi": "368221490"
+      },
+      {
+        "line": 17496,
+        "copyOfLine": 2154,
+        "mmsi": "368124590"
+      },
+      {
+        "line": 17512,
+        "copyOfLine": 17444,
+        "mmsi": "367016010"
+      },
+      {
+        "line": 17612,
+        "copyOfLine": 9529,
+        "mmsi": "566179000"
+      },
+      {
+        "line": 17618,
+        "copyOfLine": 10532,
+        "mmsi": "368161570"
+      },
+      {
+        "line": 17713,
+        "copyOfLine": 11089,
+        "mmsi": "255806183"
+      },
+      {
+        "line": 17742,
+        "copyOfLine": 7669,
+        "mmsi": "366941860"
+      },
+      {
+        "line": 17753,
+        "copyOfLine": 16636,
+        "mmsi": "642122014"
+      },
+      {
+        "line": 17888,
+        "copyOfLine": 17134,
+        "mmsi": "367153690"
+      },
+      {
+        "line": 17900,
+        "copyOfLine": 1122,
+        "mmsi": "366997240"
+      },
+      {
+        "line": 17926,
+        "copyOfLine": 14082,
+        "mmsi": "367534680"
+      },
+      {
+        "line": 17934,
+        "copyOfLine": 1458,
+        "mmsi": "366934780"
+      },
+      {
+        "line": 17966,
+        "copyOfLine": 82,
+        "mmsi": "366932120"
+      },
+      {
+        "line": 18037,
+        "copyOfLine": 7371,
+        "mmsi": "367534680"
+      },
+      {
+        "line": 18045,
+        "copyOfLine": 17541,
+        "mmsi": "367503060"
+      },
+      {
+        "line": 18050,
+        "copyOfLine": 11721,
+        "mmsi": "367340460"
+      },
+      {
+        "line": 18067,
+        "copyOfLine": 11313,
+        "mmsi": "338330032"
+      },
+      {
+        "line": 18148,
+        "copyOfLine": 16013,
+        "mmsi": "367353070"
+      },
+      {
+        "line": 18157,
+        "copyOfLine": 9173,
+        "mmsi": "368009570"
+      },
+      {
+        "line": 18198,
+        "copyOfLine": 9303,
+        "mmsi": "244848000"
+      },
+      {
+        "line": 18211,
+        "copyOfLine": 15630,
+        "mmsi": "367003490"
+      },
+      {
+        "line": 18218,
+        "copyOfLine": 16525,
+        "mmsi": "368061350"
+      },
+      {
+        "line": 18221,
+        "copyOfLine": 8004,
+        "mmsi": "338398048"
+      },
+      {
+        "line": 18235,
+        "copyOfLine": 17185,
+        "mmsi": "338439171"
+      },
+      {
+        "line": 18257,
+        "copyOfLine": 18241,
+        "mmsi": "367343430"
+      },
+      {
+        "line": 18310,
+        "copyOfLine": 13463,
+        "mmsi": "368139440"
+      },
+      {
+        "line": 18334,
+        "copyOfLine": 10208,
+        "mmsi": "366862820"
+      },
+      {
+        "line": 18353,
+        "copyOfLine": 13167,
+        "mmsi": "259788000"
+      },
+      {
+        "line": 18376,
+        "copyOfLine": 12764,
+        "mmsi": "319103800"
+      },
+      {
+        "line": 18378,
+        "copyOfLine": 13517,
+        "mmsi": "338396347"
+      },
+      {
+        "line": 18391,
+        "copyOfLine": 18272,
+        "mmsi": "367551680"
+      },
+      {
+        "line": 18477,
+        "copyOfLine": 15611,
+        "mmsi": "366932120"
+      },
+      {
+        "line": 18494,
+        "copyOfLine": 9283,
+        "mmsi": "366995840"
+      },
+      {
+        "line": 18566,
+        "copyOfLine": 3968,
+        "mmsi": "368199740"
+      },
+      {
+        "line": 18608,
+        "copyOfLine": 10961,
+        "mmsi": "367004080"
+      },
+      {
+        "line": 18656,
+        "copyOfLine": 7127,
+        "mmsi": "366932120"
+      },
+      {
+        "line": 18697,
+        "copyOfLine": 12032,
+        "mmsi": "366941860"
+      },
+      {
+        "line": 18711,
+        "copyOfLine": 9545,
+        "mmsi": "247437400"
+      },
+      {
+        "line": 18770,
+        "copyOfLine": 7170,
+        "mmsi": "367564240"
+      },
+      {
+        "line": 18792,
+        "copyOfLine": 15882,
+        "mmsi": "367616040"
+      },
+      {
+        "line": 18811,
+        "copyOfLine": 14591,
+        "mmsi": "368009570"
+      },
+      {
+        "line": 18826,
+        "copyOfLine": 18165,
+        "mmsi": "368061350"
+      },
+      {
+        "line": 18853,
+        "copyOfLine": 7272,
+        "mmsi": "367595460"
+      },
+      {
+        "line": 18882,
+        "copyOfLine": 14716,
+        "mmsi": "367508440"
+      },
+      {
+        "line": 18892,
+        "copyOfLine": 1686,
+        "mmsi": "538009383"
+      },
+      {
+        "line": 18929,
+        "copyOfLine": 15616,
+        "mmsi": "368009570"
+      },
+      {
+        "line": 18940,
+        "copyOfLine": 17678,
+        "mmsi": "367602270"
+      },
+      {
+        "line": 18961,
+        "copyOfLine": 13187,
+        "mmsi": "368064130"
+      },
+      {
+        "line": 18986,
+        "copyOfLine": 7873,
+        "mmsi": "215796000"
+      },
+      {
+        "line": 19000,
+        "copyOfLine": 7590,
+        "mmsi": "538002090"
+      },
+      {
+        "line": 19007,
+        "copyOfLine": 10713,
+        "mmsi": "368170890"
+      },
+      {
+        "line": 19013,
+        "copyOfLine": 13044,
+        "mmsi": "366921370"
+      },
+      {
+        "line": 19071,
+        "copyOfLine": 16768,
+        "mmsi": "367533780"
+      },
+      {
+        "line": 19084,
+        "copyOfLine": 2337,
+        "mmsi": "368044440"
+      },
+      {
+        "line": 19095,
+        "copyOfLine": 13307,
+        "mmsi": "366816020"
+      },
+      {
+        "line": 19118,
+        "copyOfLine": 11304,
+        "mmsi": "538009588"
+      },
+      {
+        "line": 19120,
+        "copyOfLine": 18807,
+        "mmsi": "368022020"
+      },
+      {
+        "line": 19151,
+        "copyOfLine": 7660,
+        "mmsi": "366862820"
+      },
+      {
+        "line": 19154,
+        "copyOfLine": 23,
+        "mmsi": "367157150"
+      },
+      {
+        "line": 19179,
+        "copyOfLine": 949,
+        "mmsi": "366961660"
+      },
+      {
+        "line": 19188,
+        "copyOfLine": 1264,
+        "mmsi": "367162830"
+      },
+      {
+        "line": 19197,
+        "copyOfLine": 17167,
+        "mmsi": "247437400"
+      },
+      {
+        "line": 19201,
+        "copyOfLine": 1933,
+        "mmsi": "366995840"
+      },
+      {
+        "line": 19208,
+        "copyOfLine": 14316,
+        "mmsi": "367652980"
+      },
+      {
+        "line": 19246,
+        "copyOfLine": 18601,
+        "mmsi": "367704590"
+      },
+      {
+        "line": 19260,
+        "copyOfLine": 13005,
+        "mmsi": "367374930"
+      },
+      {
+        "line": 19268,
+        "copyOfLine": 4636,
+        "mmsi": "368611000"
+      },
+      {
+        "line": 19276,
+        "copyOfLine": 14460,
+        "mmsi": "366995840"
+      },
+      {
+        "line": 19290,
+        "copyOfLine": 9887,
+        "mmsi": "366933680"
+      },
+      {
+        "line": 19295,
+        "copyOfLine": 18614,
+        "mmsi": "367504960"
+      },
+      {
+        "line": 19339,
+        "copyOfLine": 332,
+        "mmsi": "368047580"
+      },
+      {
+        "line": 19425,
+        "copyOfLine": 6049,
+        "mmsi": "367777970"
+      },
+      {
+        "line": 19459,
+        "copyOfLine": 12044,
+        "mmsi": "367746670"
+      },
+      {
+        "line": 19466,
+        "copyOfLine": 5616,
+        "mmsi": "338926438"
+      },
+      {
+        "line": 19483,
+        "copyOfLine": 15145,
+        "mmsi": "367402050"
+      },
+      {
+        "line": 19491,
+        "copyOfLine": 15608,
+        "mmsi": "366899290"
+      },
+      {
+        "line": 19494,
+        "copyOfLine": 19105,
+        "mmsi": "368124590"
+      },
+      {
+        "line": 19506,
+        "copyOfLine": 18087,
+        "mmsi": "367702270"
+      },
+      {
+        "line": 19524,
+        "copyOfLine": 3281,
+        "mmsi": "367637310"
+      },
+      {
+        "line": 19527,
+        "copyOfLine": 3842,
+        "mmsi": "367365210"
+      },
+      {
+        "line": 19531,
+        "copyOfLine": 11095,
+        "mmsi": "367304260"
+      },
+      {
+        "line": 19533,
+        "copyOfLine": 18919,
+        "mmsi": "368097780"
+      },
+      {
+        "line": 19543,
+        "copyOfLine": 18252,
+        "mmsi": "368190560"
+      },
+      {
+        "line": 19551,
+        "copyOfLine": 5201,
+        "mmsi": "367028750"
+      },
+      {
+        "line": 19565,
+        "copyOfLine": 14030,
+        "mmsi": "367127110"
+      },
+      {
+        "line": 19577,
+        "copyOfLine": 522,
+        "mmsi": "367705090"
+      },
+      {
+        "line": 19590,
+        "copyOfLine": 15328,
+        "mmsi": "366969670"
+      },
+      {
+        "line": 19598,
+        "copyOfLine": 11817,
+        "mmsi": "368113380"
+      },
+      {
+        "line": 19615,
+        "copyOfLine": 17994,
+        "mmsi": "367059890"
+      },
+      {
+        "line": 19616,
+        "copyOfLine": 15463,
+        "mmsi": "368044440"
+      },
+      {
+        "line": 19642,
+        "copyOfLine": 8805,
+        "mmsi": "367457250"
+      },
+      {
+        "line": 19654,
+        "copyOfLine": 5417,
+        "mmsi": "366862820"
+      },
+      {
+        "line": 19669,
+        "copyOfLine": 17072,
+        "mmsi": "367478440"
+      },
+      {
+        "line": 19698,
+        "copyOfLine": 14076,
+        "mmsi": "368044460"
+      },
+      {
+        "line": 19716,
+        "copyOfLine": 878,
+        "mmsi": "338363639"
+      },
+      {
+        "line": 19718,
+        "copyOfLine": 16978,
+        "mmsi": "367580620"
+      },
+      {
+        "line": 19723,
+        "copyOfLine": 16099,
+        "mmsi": "367375730"
+      },
+      {
+        "line": 19742,
+        "copyOfLine": 18837,
+        "mmsi": "367524270"
+      },
+      {
+        "line": 19780,
+        "copyOfLine": 18650,
+        "mmsi": "368141380"
+      },
+      {
+        "line": 19813,
+        "copyOfLine": 14924,
+        "mmsi": "367616040"
+      },
+      {
+        "line": 19870,
+        "copyOfLine": 14114,
+        "mmsi": "367615130"
+      },
+      {
+        "line": 19884,
+        "copyOfLine": 13265,
+        "mmsi": "367505780"
+      },
+      {
+        "line": 19887,
+        "copyOfLine": 12383,
+        "mmsi": "367340430"
+      },
+      {
+        "line": 19902,
+        "copyOfLine": 19618,
+        "mmsi": "368148790"
+      },
+      {
+        "line": 19961,
+        "copyOfLine": 11599,
+        "mmsi": "367590130"
+      },
+      {
+        "line": 19967,
+        "copyOfLine": 202,
+        "mmsi": "366874110"
+      },
+      {
+        "line": 19994,
+        "copyOfLine": 12373,
+        "mmsi": "271042996"
+      },
+      {
+        "line": 19999,
+        "copyOfLine": 11334,
+        "mmsi": "367679550"
+      },
+      {
+        "line": 20027,
+        "copyOfLine": 14031,
+        "mmsi": "367650350"
+      },
+      {
+        "line": 20039,
+        "copyOfLine": 8628,
+        "mmsi": "367579120"
+      },
+      {
+        "line": 20047,
+        "copyOfLine": 9554,
+        "mmsi": "636014998"
+      },
+      {
+        "line": 20058,
+        "copyOfLine": 19127,
+        "mmsi": "366845050"
+      },
+      {
+        "line": 20085,
+        "copyOfLine": 13982,
+        "mmsi": "636019868"
+      },
+      {
+        "line": 20102,
+        "copyOfLine": 18288,
+        "mmsi": "319031900"
+      },
+      {
+        "line": 20123,
+        "copyOfLine": 5237,
+        "mmsi": "367534690"
+      },
+      {
+        "line": 20137,
+        "copyOfLine": 18012,
+        "mmsi": "368139440"
+      },
+      {
+        "line": 20146,
+        "copyOfLine": 5059,
+        "mmsi": "367053260"
+      },
+      {
+        "line": 20159,
+        "copyOfLine": 3027,
+        "mmsi": "368044430"
+      },
+      {
+        "line": 20176,
+        "copyOfLine": 1822,
+        "mmsi": "368004000"
+      },
+      {
+        "line": 20181,
+        "copyOfLine": 2919,
+        "mmsi": "538004100"
+      },
+      {
+        "line": 20188,
+        "copyOfLine": 15640,
+        "mmsi": "366961670"
+      },
+      {
+        "line": 20194,
+        "copyOfLine": 14267,
+        "mmsi": "367127110"
+      },
+      {
+        "line": 20199,
+        "copyOfLine": 3899,
+        "mmsi": "367595460"
+      },
+      {
+        "line": 20211,
+        "copyOfLine": 18192,
+        "mmsi": "367098670"
+      },
+      {
+        "line": 20241,
+        "copyOfLine": 377,
+        "mmsi": "366972410"
+      },
+      {
+        "line": 20277,
+        "copyOfLine": 644,
+        "mmsi": "367533940"
+      },
+      {
+        "line": 20296,
+        "copyOfLine": 8291,
+        "mmsi": "367582280"
+      },
+      {
+        "line": 20347,
+        "copyOfLine": 8736,
+        "mmsi": "367393020"
+      },
+      {
+        "line": 20349,
+        "copyOfLine": 17942,
+        "mmsi": "366999512"
+      },
+      {
+        "line": 20387,
+        "copyOfLine": 18056,
+        "mmsi": "366991080"
+      },
+      {
+        "line": 20413,
+        "copyOfLine": 18925,
+        "mmsi": "367136040"
+      },
+      {
+        "line": 20423,
+        "copyOfLine": 18980,
+        "mmsi": "367630830"
+      },
+      {
+        "line": 20456,
+        "copyOfLine": 4127,
+        "mmsi": "366998080"
+      },
+      {
+        "line": 20567,
+        "copyOfLine": 17240,
+        "mmsi": "232007939"
+      },
+      {
+        "line": 20592,
+        "copyOfLine": 3632,
+        "mmsi": "367391260"
+      },
+      {
+        "line": 20597,
+        "copyOfLine": 18453,
+        "mmsi": "367673340"
+      },
+      {
+        "line": 20609,
+        "copyOfLine": 16405,
+        "mmsi": "367365210"
+      },
+      {
+        "line": 20627,
+        "copyOfLine": 14399,
+        "mmsi": "367455770"
+      },
+      {
+        "line": 20654,
+        "copyOfLine": 14787,
+        "mmsi": "367437150"
+      },
+      {
+        "line": 20657,
+        "copyOfLine": 17789,
+        "mmsi": "367075320"
+      },
+      {
+        "line": 20660,
+        "copyOfLine": 3491,
+        "mmsi": "367761740"
+      },
+      {
+        "line": 20666,
+        "copyOfLine": 9425,
+        "mmsi": "367125100"
+      },
+      {
+        "line": 20693,
+        "copyOfLine": 20655,
+        "mmsi": "367746670"
+      },
+      {
+        "line": 20720,
+        "copyOfLine": 19454,
+        "mmsi": "367156850"
+      },
+      {
+        "line": 20735,
+        "copyOfLine": 10796,
+        "mmsi": "368130570"
+      },
+      {
+        "line": 20771,
+        "copyOfLine": 6153,
+        "mmsi": "366959090"
+      },
+      {
+        "line": 20772,
+        "copyOfLine": 20658,
+        "mmsi": "367452810"
+      },
+      {
+        "line": 20783,
+        "copyOfLine": 19467,
+        "mmsi": "636093142"
+      },
+      {
+        "line": 20803,
+        "copyOfLine": 4426,
+        "mmsi": "338104037"
+      },
+      {
+        "line": 20817,
+        "copyOfLine": 20014,
+        "mmsi": "368110070"
+      },
+      {
+        "line": 20835,
+        "copyOfLine": 13688,
+        "mmsi": "367503060"
+      },
+      {
+        "line": 20845,
+        "copyOfLine": 18337,
+        "mmsi": "366884150"
+      },
+      {
+        "line": 20898,
+        "copyOfLine": 9445,
+        "mmsi": "368192240"
+      },
+      {
+        "line": 20910,
+        "copyOfLine": 4196,
+        "mmsi": "368199740"
+      },
+      {
+        "line": 20921,
+        "copyOfLine": 7236,
+        "mmsi": "338357911"
+      },
+      {
+        "line": 20969,
+        "copyOfLine": 15216,
+        "mmsi": "367604000"
+      },
+      {
+        "line": 21026,
+        "copyOfLine": 19788,
+        "mmsi": "367317630"
+      },
+      {
+        "line": 21060,
+        "copyOfLine": 18733,
+        "mmsi": "366961660"
+      },
+      {
+        "line": 21080,
+        "copyOfLine": 9082,
+        "mmsi": "232007939"
+      },
+      {
+        "line": 21132,
+        "copyOfLine": 8836,
+        "mmsi": "368170680"
+      },
+      {
+        "line": 21134,
+        "copyOfLine": 18574,
+        "mmsi": "367604000"
+      },
+      {
+        "line": 21170,
+        "copyOfLine": 19063,
+        "mmsi": "368237090"
+      },
+      {
+        "line": 21172,
+        "copyOfLine": 18503,
+        "mmsi": "367615130"
+      },
+      {
+        "line": 21180,
+        "copyOfLine": 19390,
+        "mmsi": "367003490"
+      },
+      {
+        "line": 21182,
+        "copyOfLine": 13129,
+        "mmsi": "338401921"
+      },
+      {
+        "line": 21197,
+        "copyOfLine": 16648,
+        "mmsi": "367586820"
+      },
+      {
+        "line": 21210,
+        "copyOfLine": 13124,
+        "mmsi": "367426950"
+      },
+      {
+        "line": 21253,
+        "copyOfLine": 13195,
+        "mmsi": "367337690"
+      },
+      {
+        "line": 21283,
+        "copyOfLine": 13974,
+        "mmsi": "338325344"
+      },
+      {
+        "line": 21344,
+        "copyOfLine": 16981,
+        "mmsi": "366959840"
+      },
+      {
+        "line": 21361,
+        "copyOfLine": 19713,
+        "mmsi": "367378170"
+      },
+      {
+        "line": 21375,
+        "copyOfLine": 19792,
+        "mmsi": "368062640"
+      },
+      {
+        "line": 21398,
+        "copyOfLine": 17461,
+        "mmsi": "367430850"
+      },
+      {
+        "line": 21421,
+        "copyOfLine": 19156,
+        "mmsi": "368086920"
+      },
+      {
+        "line": 21422,
+        "copyOfLine": 11162,
+        "mmsi": "366959840"
+      },
+      {
+        "line": 21471,
+        "copyOfLine": 20667,
+        "mmsi": "367704410"
+      },
+      {
+        "line": 21487,
+        "copyOfLine": 19479,
+        "mmsi": "367735750"
+      },
+      {
+        "line": 21509,
+        "copyOfLine": 18838,
+        "mmsi": "367003520"
+      },
+      {
+        "line": 21511,
+        "copyOfLine": 19182,
+        "mmsi": "338236211"
+      },
+      {
+        "line": 21541,
+        "copyOfLine": 21113,
+        "mmsi": "338429095"
+      },
+      {
+        "line": 21558,
+        "copyOfLine": 20183,
+        "mmsi": "367630830"
+      },
+      {
+        "line": 21580,
+        "copyOfLine": 16200,
+        "mmsi": "367495480"
+      },
+      {
+        "line": 21592,
+        "copyOfLine": 5087,
+        "mmsi": "367777450"
+      },
+      {
+        "line": 21629,
+        "copyOfLine": 15569,
+        "mmsi": "367075190"
+      },
+      {
+        "line": 21635,
+        "copyOfLine": 15907,
+        "mmsi": "338325344"
+      },
+      {
+        "line": 21638,
+        "copyOfLine": 13962,
+        "mmsi": "366996420"
+      },
+      {
+        "line": 21646,
+        "copyOfLine": 18843,
+        "mmsi": "338096168"
+      },
+      {
+        "line": 21649,
+        "copyOfLine": 8525,
+        "mmsi": "366973590"
+      },
+      {
+        "line": 21655,
+        "copyOfLine": 21329,
+        "mmsi": "367112570"
+      },
+      {
+        "line": 21664,
+        "copyOfLine": 21285,
+        "mmsi": "367456760"
+      },
+      {
+        "line": 21666,
+        "copyOfLine": 19408,
+        "mmsi": "366804020"
+      },
+      {
+        "line": 21669,
+        "copyOfLine": 7086,
+        "mmsi": "368155390"
+      },
+      {
+        "line": 21695,
+        "copyOfLine": 18323,
+        "mmsi": "367404910"
+      },
+      {
+        "line": 21716,
+        "copyOfLine": 21535,
+        "mmsi": "368007130"
+      },
+      {
+        "line": 21721,
+        "copyOfLine": 12355,
+        "mmsi": "319121000"
+      },
+      {
+        "line": 21750,
+        "copyOfLine": 6890,
+        "mmsi": "368264860"
+      },
+      {
+        "line": 21760,
+        "copyOfLine": 16939,
+        "mmsi": "367396140"
+      },
+      {
+        "line": 21779,
+        "copyOfLine": 18269,
+        "mmsi": "367704590"
+      },
+      {
+        "line": 21820,
+        "copyOfLine": 11862,
+        "mmsi": "368068030"
+      },
+      {
+        "line": 21829,
+        "copyOfLine": 19005,
+        "mmsi": "367127110"
+      },
+      {
+        "line": 21832,
+        "copyOfLine": 21292,
+        "mmsi": "367656820"
+      },
+      {
+        "line": 21859,
+        "copyOfLine": 21856,
+        "mmsi": "563104200"
+      },
+      {
+        "line": 21866,
+        "copyOfLine": 20201,
+        "mmsi": "367395270"
+      },
+      {
+        "line": 21870,
+        "copyOfLine": 21782,
+        "mmsi": "366952360"
+      },
+      {
+        "line": 21901,
+        "copyOfLine": 5409,
+        "mmsi": "368029450"
+      },
+      {
+        "line": 21930,
+        "copyOfLine": 4240,
+        "mmsi": "367074840"
+      },
+      {
+        "line": 21944,
+        "copyOfLine": 15006,
+        "mmsi": "367578080"
+      },
+      {
+        "line": 21955,
+        "copyOfLine": 8648,
+        "mmsi": "368047580"
+      },
+      {
+        "line": 21959,
+        "copyOfLine": 20438,
+        "mmsi": "368070660"
+      },
+      {
+        "line": 21965,
+        "copyOfLine": 11136,
+        "mmsi": "368044440"
+      },
+      {
+        "line": 21979,
+        "copyOfLine": 20972,
+        "mmsi": "367602350"
+      },
+      {
+        "line": 21996,
+        "copyOfLine": 18082,
+        "mmsi": "367584520"
+      },
+      {
+        "line": 22018,
+        "copyOfLine": 21138,
+        "mmsi": "368148790"
+      },
+      {
+        "line": 22021,
+        "copyOfLine": 3345,
+        "mmsi": "367784160"
+      },
+      {
+        "line": 22032,
+        "copyOfLine": 10930,
+        "mmsi": "215517000"
+      },
+      {
+        "line": 22051,
+        "copyOfLine": 21369,
+        "mmsi": "367534680"
+      },
+      {
+        "line": 22054,
+        "copyOfLine": 21837,
+        "mmsi": "338327664"
+      },
+      {
+        "line": 22066,
+        "copyOfLine": 17275,
+        "mmsi": "367505780"
+      },
+      {
+        "line": 22112,
+        "copyOfLine": 21836,
+        "mmsi": "538007786"
+      },
+      {
+        "line": 22113,
+        "copyOfLine": 21867,
+        "mmsi": "636018714"
+      },
+      {
+        "line": 22121,
+        "copyOfLine": 20615,
+        "mmsi": "367437150"
+      },
+      {
+        "line": 22128,
+        "copyOfLine": 18325,
+        "mmsi": "367688580"
+      },
+      {
+        "line": 22138,
+        "copyOfLine": 20675,
+        "mmsi": "368169710"
+      },
+      {
+        "line": 22146,
+        "copyOfLine": 22010,
+        "mmsi": "366804020"
+      },
+      {
+        "line": 22181,
+        "copyOfLine": 1485,
+        "mmsi": "367396140"
+      },
+      {
+        "line": 22194,
+        "copyOfLine": 16329,
+        "mmsi": "319103800"
+      },
+      {
+        "line": 22197,
+        "copyOfLine": 22185,
+        "mmsi": "367616040"
+      },
+      {
+        "line": 22200,
+        "copyOfLine": 20692,
+        "mmsi": "367186360"
+      },
+      {
+        "line": 22202,
+        "copyOfLine": 22195,
+        "mmsi": "367505780"
+      },
+      {
+        "line": 22210,
+        "copyOfLine": 22073,
+        "mmsi": "367779890"
+      },
+      {
+        "line": 22234,
+        "copyOfLine": 22091,
+        "mmsi": "367590270"
+      },
+      {
+        "line": 22238,
+        "copyOfLine": 21413,
+        "mmsi": "367404910"
+      },
+      {
+        "line": 22254,
+        "copyOfLine": 5533,
+        "mmsi": "367495480"
+      },
+      {
+        "line": 22257,
+        "copyOfLine": 8925,
+        "mmsi": "367730910"
+      },
+      {
+        "line": 22271,
+        "copyOfLine": 20887,
+        "mmsi": "367551680"
+      },
+      {
+        "line": 22272,
+        "copyOfLine": 22251,
+        "mmsi": "366899290"
+      },
+      {
+        "line": 22275,
+        "copyOfLine": 19389,
+        "mmsi": "338308639"
+      },
+      {
+        "line": 22290,
+        "copyOfLine": 22284,
+        "mmsi": "368080950"
+      },
+      {
+        "line": 22293,
+        "copyOfLine": 22263,
+        "mmsi": "368140540"
+      },
+      {
+        "line": 22298,
+        "copyOfLine": 22233,
+        "mmsi": "370030000"
+      }
+    ]
+  },
+  "silentVessel": {
+    "mmsi": "367683020",
+    "name": "CAPT JIM",
+    "suitableVessels": 45,
+    "silentFromUtc": "2023-01-01T00:21:00Z",
+    "silentUntilUtc": "2023-01-01T00:41:00Z",
+    "lastReportBeforeUtc": "2023-01-01T00:20:17Z",
+    "firstReportAfterUtc": "2023-01-01T00:41:28Z",
+    "removedRows": [
+      {
+        "cleanLine": 7439,
+        "original": "367683020,2023-01-01T00:21:18,29.25028,-95.00471,6.5,37.6,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 7762,
+        "original": "367683020,2023-01-01T00:22:26,29.25188,-95.00318,6.5,38.5,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 8315,
+        "original": "367683020,2023-01-01T00:24:37,29.25497,-95.00028,6.5,40.7,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 9038,
+        "original": "367683020,2023-01-01T00:26:47,29.25802,-94.99751,6.4,36.8,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 9323,
+        "original": "367683020,2023-01-01T00:25:46,29.25659,-94.99878,6.4,39.2,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 9687,
+        "original": "367683020,2023-01-01T00:27:57,29.25969,-94.99601,6.4,37.8,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 9776,
+        "original": "367683020,2023-01-01T00:29:17,29.26155,-94.99429,6.4,41.2,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 10645,
+        "original": "367683020,2023-01-01T00:31:27,29.26448,-94.99151,6.4,40.6,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 11255,
+        "original": "367683020,2023-01-01T00:33:38,29.26751,-94.98863,6.3,36.8,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 11613,
+        "original": "367683020,2023-01-01T00:34:48,29.26914,-94.98719,6.2,43.1,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 11846,
+        "original": "367683020,2023-01-01T00:35:57,29.27066,-94.98569,6.3,47.1,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 12947,
+        "original": "367683020,2023-01-01T00:38:08,29.27338,-94.98260,6.5,42.1,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 13258,
+        "original": "367683020,2023-01-01T00:37:07,29.27212,-94.98406,6.3,54.3,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 13369,
+        "original": "367683020,2023-01-01T00:40:18,29.27629,-94.97951,6.4,40.6,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 13944,
+        "original": "367683020,2023-01-01T00:39:17,29.27492,-94.98087,6.5,45.0,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 20295,
+        "original": "367683020,2023-01-01T00:23:27,29.25336,-95.00185,6.5,37.8,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 20578,
+        "original": "367683020,2023-01-01T00:30:21,29.26287,-94.99291,6.4,45.0,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      },
+      {
+        "cleanLine": 20727,
+        "original": "367683020,2023-01-01T00:32:37,29.26613,-94.98996,6.4,37.2,511.0,CAPT JIM,,WDI2911,31,15,16,6,,52,A\r\n"
+      }
+    ]
+  },
+  "wrongTimeZone": {
+    "mmsi": "566969000",
+    "name": "THOR FEARLESS",
+    "suitableVessels": 389,
+    "shiftMinutes": 330,
+    "rows": [
+      {
+        "line": 242,
+        "trueTime": "2023-01-01T00:00:08",
+        "writtenTime": "2023-01-01T05:30:08",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 738,
+        "trueTime": "2023-01-01T00:01:09",
+        "writtenTime": "2023-01-01T05:31:09",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 741,
+        "trueTime": "2023-01-01T00:02:18",
+        "writtenTime": "2023-01-01T05:32:18",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 1305,
+        "trueTime": "2023-01-01T00:03:28",
+        "writtenTime": "2023-01-01T05:33:28",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 1639,
+        "trueTime": "2023-01-01T00:04:38",
+        "writtenTime": "2023-01-01T05:34:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 1823,
+        "trueTime": "2023-01-01T00:05:49",
+        "writtenTime": "2023-01-01T05:35:49",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 2608,
+        "trueTime": "2023-01-01T00:06:58",
+        "writtenTime": "2023-01-01T05:36:58",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 2874,
+        "trueTime": "2023-01-01T00:08:09",
+        "writtenTime": "2023-01-01T05:38:09",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 2981,
+        "trueTime": "2023-01-01T00:09:19",
+        "writtenTime": "2023-01-01T05:39:19",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 3739,
+        "trueTime": "2023-01-01T00:10:21",
+        "writtenTime": "2023-01-01T05:40:21",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 4130,
+        "trueTime": "2023-01-01T00:11:28",
+        "writtenTime": "2023-01-01T05:41:28",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 4812,
+        "trueTime": "2023-01-01T00:14:48",
+        "writtenTime": "2023-01-01T05:44:48",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 5376,
+        "trueTime": "2023-01-01T00:13:47",
+        "writtenTime": "2023-01-01T05:43:47",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 5527,
+        "trueTime": "2023-01-01T00:15:58",
+        "writtenTime": "2023-01-01T05:45:58",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 6020,
+        "trueTime": "2023-01-01T00:17:08",
+        "writtenTime": "2023-01-01T05:47:08",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 6660,
+        "trueTime": "2023-01-01T00:19:28",
+        "writtenTime": "2023-01-01T05:49:28",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 6664,
+        "trueTime": "2023-01-01T00:18:18",
+        "writtenTime": "2023-01-01T05:48:18",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 7224,
+        "trueTime": "2023-01-01T00:20:37",
+        "writtenTime": "2023-01-01T05:50:37",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 7392,
+        "trueTime": "2023-01-01T00:21:38",
+        "writtenTime": "2023-01-01T05:51:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 7665,
+        "trueTime": "2023-01-01T00:22:49",
+        "writtenTime": "2023-01-01T05:52:49",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 8233,
+        "trueTime": "2023-01-01T00:23:58",
+        "writtenTime": "2023-01-01T05:53:58",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 8348,
+        "trueTime": "2023-01-01T00:25:08",
+        "writtenTime": "2023-01-01T05:55:08",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 9175,
+        "trueTime": "2023-01-01T00:27:28",
+        "writtenTime": "2023-01-01T05:57:28",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 9532,
+        "trueTime": "2023-01-01T00:28:29",
+        "writtenTime": "2023-01-01T05:58:29",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 9778,
+        "trueTime": "2023-01-01T00:29:37",
+        "writtenTime": "2023-01-01T05:59:37",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 10429,
+        "trueTime": "2023-01-01T00:30:38",
+        "writtenTime": "2023-01-01T06:00:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 10965,
+        "trueTime": "2023-01-01T00:32:48",
+        "writtenTime": "2023-01-01T06:02:48",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 11084,
+        "trueTime": "2023-01-01T00:33:49",
+        "writtenTime": "2023-01-01T06:03:49",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 11337,
+        "trueTime": "2023-01-01T00:31:47",
+        "writtenTime": "2023-01-01T06:01:47",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 11821,
+        "trueTime": "2023-01-01T00:34:57",
+        "writtenTime": "2023-01-01T06:04:57",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 12020,
+        "trueTime": "2023-01-01T00:35:59",
+        "writtenTime": "2023-01-01T06:05:59",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 12027,
+        "trueTime": "2023-01-01T00:12:38",
+        "writtenTime": "2023-01-01T05:42:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 12636,
+        "trueTime": "2023-01-01T00:38:18",
+        "writtenTime": "2023-01-01T06:08:18",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 12910,
+        "trueTime": "2023-01-01T00:37:08",
+        "writtenTime": "2023-01-01T06:07:08",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 13122,
+        "trueTime": "2023-01-01T00:39:28",
+        "writtenTime": "2023-01-01T06:09:28",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 14296,
+        "trueTime": "2023-01-01T00:42:48",
+        "writtenTime": "2023-01-01T06:12:48",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 14306,
+        "trueTime": "2023-01-01T00:40:38",
+        "writtenTime": "2023-01-01T06:10:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 14680,
+        "trueTime": "2023-01-01T00:41:47",
+        "writtenTime": "2023-01-01T06:11:47",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 15211,
+        "trueTime": "2023-01-01T00:44:58",
+        "writtenTime": "2023-01-01T06:14:58",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 15787,
+        "trueTime": "2023-01-01T00:43:57",
+        "writtenTime": "2023-01-01T06:13:57",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 15978,
+        "trueTime": "2023-01-01T00:47:18",
+        "writtenTime": "2023-01-01T06:17:18",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 16520,
+        "trueTime": "2023-01-01T00:49:29",
+        "writtenTime": "2023-01-01T06:19:29",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 16810,
+        "trueTime": "2023-01-01T00:48:19",
+        "writtenTime": "2023-01-01T06:18:19",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 17110,
+        "trueTime": "2023-01-01T00:50:38",
+        "writtenTime": "2023-01-01T06:20:38",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 17479,
+        "trueTime": "2023-01-01T00:51:42",
+        "writtenTime": "2023-01-01T06:21:42",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 18240,
+        "trueTime": "2023-01-01T00:54:59",
+        "writtenTime": "2023-01-01T06:24:59",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 18580,
+        "trueTime": "2023-01-01T00:52:48",
+        "writtenTime": "2023-01-01T06:22:48",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 18589,
+        "trueTime": "2023-01-01T00:53:58",
+        "writtenTime": "2023-01-01T06:23:58",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 19846,
+        "trueTime": "2023-01-01T00:58:19",
+        "writtenTime": "2023-01-01T06:28:19",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 19985,
+        "trueTime": "2023-01-01T00:59:29",
+        "writtenTime": "2023-01-01T06:29:29",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 20732,
+        "trueTime": "2023-01-01T00:26:17",
+        "writtenTime": "2023-01-01T05:56:17",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 21685,
+        "trueTime": "2023-01-01T00:46:08",
+        "writtenTime": "2023-01-01T06:16:08",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 22108,
+        "trueTime": "2023-01-01T00:56:09",
+        "writtenTime": "2023-01-01T06:26:09",
+        "isRepeatedCopy": false
+      },
+      {
+        "line": 22186,
+        "trueTime": "2023-01-01T00:57:11",
+        "writtenTime": "2023-01-01T06:27:11",
+        "isRepeatedCopy": false
+      }
+    ]
+  }
+}
