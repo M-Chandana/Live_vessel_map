@@ -1,0 +1,138 @@
+{
+  "status": "complete",
+  "file": {
+    "name": "houston_2023-01-01T00.csv",
+    "sizeBytes": 2347185,
+    "sha256": "eda85117ec6ddaede037a8482769573d2bf021a310cee679f88ac4adca3b1559",
+    "matchesManifest": true
+  },
+  "source": {
+    "from": "houston_2023-01-01T00.manifest.json",
+    "rowsRead": 1013010,
+    "kept": 21896,
+    "outside": 991114,
+    "setAsideAsBad": 0
+  },
+  "rows": {
+    "read": 21896,
+    "accepted": 21896,
+    "rejected": 0,
+    "rejectedByReason": {}
+  },
+  "vessels": {
+    "distinctIds": 672,
+    "rowsWithIdNot9Digits": 0,
+    "reportsPerVessel": {
+      "fewest": 1,
+      "median": 20,
+      "most": 57
+    }
+  },
+  "time": {
+    "firstUtc": "2023-01-01T00:00:00Z",
+    "lastUtc": "2023-01-01T00:59:59Z"
+  },
+  "coordinates": {
+    "latitude": {
+      "min": 29.20076,
+      "max": 29.81734
+    },
+    "longitude": {
+      "min": -95.29226,
+      "max": -94.50037
+    },
+    "invalid": {
+      "unreadable": 0,
+      "outsideTheGlobe": 0
+    }
+  },
+  "missingValues": {
+    "MMSI": {
+      "empty": 0,
+      "notAvailable": 0
+    },
+    "BaseDateTime": {
+      "empty": 0,
+      "notAvailable": 0
+    },
+    "LAT": {
+      "empty": 0,
+      "notAvailable": 0
+    },
+    "LON": {
+      "empty": 0,
+      "notAvailable": 0
+    },
+    "SOG": {
+      "empty": 0,
+      "notAvailable": 1
+    },
+    "COG": {
+      "empty": 0,
+      "notAvailable": 1825
+    },
+    "Heading": {
+      "empty": 0,
+      "notAvailable": 8362
+    },
+    "VesselName": {
+      "empty": 1,
+      "notAvailable": 0
+    },
+    "IMO": {
+      "empty": 13518,
+      "notAvailable": 0
+    },
+    "CallSign": {
+      "empty": 870,
+      "notAvailable": 0
+    },
+    "VesselType": {
+      "empty": 1,
+      "notAvailable": 0
+    },
+    "Status": {
+      "empty": 1462,
+      "notAvailable": 0
+    },
+    "Length": {
+      "empty": 1014,
+      "notAvailable": 0
+    },
+    "Width": {
+      "empty": 4121,
+      "notAvailable": 0
+    },
+    "Draft": {
+      "empty": 14492,
+      "notAvailable": 0
+    },
+    "Cargo": {
+      "empty": 1463,
+      "notAvailable": 0
+    },
+    "TransceiverClass": {
+      "empty": 0,
+      "notAvailable": 0
+    }
+  },
+  "duplicates": {
+    "exactRepeats": 0,
+    "sameVesselAndTimeButDifferent": 0
+  },
+  "targetCheck": {
+    "latitude": {
+      "min": 29.2,
+      "max": 29.9
+    },
+    "longitude": {
+      "min": -95.3,
+      "max": -94.5
+    },
+    "fromUtc": "2023-01-01T00:00:00Z",
+    "beforeUtc": "2023-01-01T01:00:00Z",
+    "acceptedRowsOutsideArea": 0,
+    "acceptedRowsOutsideHour": 0,
+    "allInside": true
+  }
+}

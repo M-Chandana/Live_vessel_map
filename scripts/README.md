@@ -27,6 +27,12 @@ To cut a different hour, give its UTC start. The result goes to `data/other/`, w
 npm run data:prepare -- --start 2023-01-01T01:00:00
 ```
 
+## Profile the clean hour
+
+`npm run data:profile` counts what is in the clean hour: rows, vessels, times, bounds, missing values and repeats. It also checks that every row is inside the area and hour. It stops with an error if one is not. If the clean file is missing, the report says "pending" and holds no numbers.
+
+The result is [a page to read](../data/houston_2023-01-01T00.profile.md) and a JSON file beside it. `lib/profile.js` does the counting.
+
 ## Damage a copy on purpose
 
 `npm run data:damage` reads the clean hour and writes two files. The clean file is never changed.
