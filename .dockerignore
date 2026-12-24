@@ -1,0 +1,10 @@
+# Send only what the images need.
+*
+!package.json
+!package-lock.json
+!api
+!web
+**/node_modules
+**/dist
+**/.env*
+**/*.log

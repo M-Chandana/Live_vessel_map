@@ -1,0 +1,101 @@
+# Starts the website, API and database: docker compose up
+# Works without a .env file. See docs/DOCKER.md.
+name: live-vessel-map
+
+services:
+  # Runs once and exits. Stores the database password in a private volume,
+  # creating a random one if POSTGRES_PASSWORD is not set.
+  db-secret:
+    # Same image the API is built on. The postgres image would leave an unused volume behind.
+    image: node:24.24.0-alpine
+    network_mode: none
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - db_secret:/run/db-secret
+    entrypoint: ["sh", "-euc"]
+    command:
+      - |
+        file=/run/db-secret/password
+        if [ ! -s "$$file" ]; then
+          if [ -n "$$POSTGRES_PASSWORD" ]; then
+            printf '%s' "$$POSTGRES_PASSWORD" > "$$file.new"
+          else
+            head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$$file.new"
+          fi
+          # Readable by the database and API users. Only their containers mount this volume.
+          chmod 444 "$$file.new"
+          mv "$$file.new" "$$file"
+          echo "Database password saved."
+        elif [ -n "$$POSTGRES_PASSWORD" ] && [ "$$POSTGRES_PASSWORD" != "$$(cat "$$file")" ]; then
+          echo "POSTGRES_PASSWORD was changed after first start and is ignored. See docs/DOCKER.md." >&2
+        fi
+
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vessel_map}
+      POSTGRES_USER: ${POSTGRES_USER:-vessel_map}
+      POSTGRES_PASSWORD_FILE: /run/db-secret/password
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - db_secret:/run/db-secret:ro
+    depends_on:
+      db-secret:
+        condition: service_completed_successfully
+    healthcheck:
+      # Checking over TCP avoids reporting healthy during first-time setup,
+      # when PostgreSQL briefly listens on a local socket only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    init: true
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "3000"
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-vessel_map}
+      PGUSER: ${POSTGRES_USER:-vessel_map}
+      DB_PASSWORD_FILE: /run/db-secret/password
+    volumes:
+      - db_secret:/run/db-secret:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    # The only published port, and only on this computer.
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  db_data:
+  db_secret:
