@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clipCsv } from '../lib/clip.js';
 import { CLIP } from '../lib/config.js';
-import { parseUtc } from '../lib/time.js';
+import { parseUtc } from '../../shared/time.js';
 import { HEADER, row } from './helpers.js';
 
 const clip = (...rows) => clipCsv(HEADER + rows.join(''), CLIP);
@@ -52,7 +52,7 @@ test('bad rows are set aside with their reason, line and original text', () => {
     'unreadable time': row({ time: '2023-02-30T00:00:00' }),
     'unreadable position': row({ lat: '' }),
     'position outside the globe': row({ lat: '91.0' }),
-    'line break inside a value': row({ name: '"TWO\r\nLINES"' }),
+    'quote that is never closed': row({ name: '"OPEN' }),
   };
   const { counts, rejects } = clip(good, ...Object.values(bad));
   assert.equal(counts.recordsRead, 6);
@@ -68,13 +68,9 @@ test('a longitude outside the globe is set aside too', () => {
 
 test('stray quotes never hide good rows', () => {
   const stray = row({ name: '"STRAY' });
-  // Two stray quotes join the rows between them. All of that text must be set aside, not lost.
-  const joined = stray + good + good + row({ name: '"STRAY' });
-  const { csv, rejects } = clip(good, joined, good);
-  assert.equal(csv, HEADER + good + good);
-  assert.equal(rejects.map((r) => r.original).join(''), joined);
-  // One stray quote near the end would swallow every row after it.
-  assert.throws(() => clip(good, stray, good, good), /line 3 never ends/);
+  const { csv, rejects } = clip(good, stray, good, good, stray, good);
+  assert.equal(csv, HEADER + good.repeat(4));
+  assert.deepEqual(rejects.map((r) => [r.line, r.original]), [[3, stray], [6, stray]]);
 });
 
 test('unusual values are kept unchanged and counted', () => {

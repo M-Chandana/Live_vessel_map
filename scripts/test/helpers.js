@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
-import { COLUMNS } from '../lib/config.js';
+import { COLUMNS } from '../../shared/ais.js';
 import { sha256 } from '../lib/download.js';
 
 export const HEADER = `${COLUMNS.join(',')}\r\n`;

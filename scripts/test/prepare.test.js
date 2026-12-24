@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { CLIP, COLUMNS, MEASURED } from '../lib/config.js';
+import { COLUMNS } from '../../shared/ais.js';
+import { CLIP, createClip, MEASURED } from '../lib/config.js';
 import { sha256 } from '../lib/download.js';
 import { prepareData } from '../lib/prepare.js';
 import { buildZip, fakeNoaa, HEADER, manyRows, row, tempDir } from './helpers.js';
@@ -59,6 +60,14 @@ test('the result is the same on computers set to UTC and to Indian time', async 
     results[zone] = await readAll(outDir);
   }
   assert.deepEqual(results.UTC, results['Asia/Kolkata']);
+});
+
+test('the hour can be chosen, and a bad start is refused', () => {
+  assert.equal(CLIP.name, 'houston_2023-01-01T00');
+  const clip = createClip('2023-01-01T23:30:00');
+  assert.equal(clip.endUtc, '2023-01-02T00:30:00');
+  assert.equal(clip.name, 'houston_2023-01-01T233000');
+  assert.throws(() => createClip('2023-01-01 01:00'), /start must look like/);
 });
 
 test('a result that differs from the measured values stops the run and saves nothing', async (t) => {

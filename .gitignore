@@ -13,6 +13,9 @@ build/
 # Raw downloaded data
 data/raw/
 
+# Hours other than the demo hour
+data/other/
+
 # Logs
 logs/
 *.log

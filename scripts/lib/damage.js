@@ -1,7 +1,7 @@
-import { COLUMNS } from './config.js';
-import { findColumns, readRecords } from './csv.js';
+import { COLUMNS } from '../../shared/ais.js';
+import { findColumns, readRecords } from '../../shared/csv.js';
+import { formatUtc, parseUtc } from '../../shared/time.js';
 import { createRandom } from './random.js';
-import { formatUtc, parseUtc } from './time.js';
 
 const MINUTE = 60_000;
 
@@ -96,9 +96,9 @@ function readRows(text) {
   const [first, ...records] = readRecords(text);
   if (!first) throw new Error('The clean file is empty');
   const column = findColumns(first.fields, COLUMNS);
-  const rows = records.map(({ fields, raw, line, complete }, index) => {
+  const rows = records.map(({ fields, raw, line, complete, problem }, index) => {
     const time = parseUtc(fields[column.BaseDateTime] ?? '');
-    if (!complete || fields.length !== first.fields.length || time === null || line !== index + 2) {
+    if (problem || !complete || fields.length !== first.fields.length || time === null || line !== index + 2) {
       throw new Error(`The clean file has an unexpected row at line ${line}`);
     }
     return {

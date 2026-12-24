@@ -10,8 +10,7 @@
 | `lib/config.js` | Source file, area, hour and measured values |
 | `lib/download.js` | Downloads the first 40 MB and checks it |
 | `lib/zip.js` | Opens the cut-off ZIP |
-| `lib/csv.js` | Reads CSV records |
-| `lib/time.js` | Reads times as UTC |
+| `../shared/` | Reads CSV records and UTC times, and checks rows. The API uses the same code |
 | `lib/clip.js` | Keeps one area and one hour, and counts every record |
 | `lib/prepare.js` | Joins the steps and saves the files |
 | `lib/files.js` | Saves files safely |
@@ -20,6 +19,12 @@ The raw download is kept in `data/raw/`, which Git ignores. To use a copy saved 
 
 ```
 npm run data:prepare -- --raw D:/some-folder/AIS_2023_01_01.first-40MB.bin
+```
+
+To cut a different hour, give its UTC start. The result goes to `data/other/`, which Git ignores:
+
+```
+npm run data:prepare -- --start 2023-01-01T01:00:00
 ```
 
 ## Damage a copy on purpose

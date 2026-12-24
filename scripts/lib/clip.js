@@ -1,9 +1,6 @@
-import { COLUMNS } from './config.js';
-import { findColumns, readRecords } from './csv.js';
-import { parseUtc } from './time.js';
-
-const NUMBER = /^-?\d+(\.\d+)?$/;
-const NOT_AVAILABLE = { SOG: '102.3', COG: '360.0', Heading: '511.0' };
+import { COLUMNS, findProblem, NOT_AVAILABLE } from '../../shared/ais.js';
+import { findColumns, readRecords } from '../../shared/csv.js';
+import { parseUtc } from '../../shared/time.js';
 
 // Reads every record and keeps those inside the area and the hour, unchanged and in order.
 // Every record is counted exactly once: kept, outside, or set aside with a reason.
@@ -35,19 +32,16 @@ export function clipCsv(text, clip) {
   let cutOffText = '';
   let charactersRead = first.raw.length;
 
-  for (const { fields, raw, line, complete } of records) {
+  for (const { fields, raw, line, complete, problem } of records) {
     charactersRead += raw.length;
     // The download stops mid-record. A half-written value can look valid, so never use it.
     if (!complete) {
-      if (raw.includes('\n')) {
-        throw new Error(`The record starting at line ${line} never ends. A closing quote is probably missing`);
-      }
       cutOffText = raw;
       break;
     }
     recordsRead++;
 
-    const reason = findProblem(fields, header, column);
+    const reason = problem ?? findProblem(fields, header, column);
     if (reason) {
       setAside[reason] = (setAside[reason] ?? 0) + 1;
       rejects.push({ line, reason, original: raw });
@@ -108,18 +102,6 @@ export function clipCsv(text, clip) {
     firstTime,
     lastTime,
   };
-}
-
-function findProblem(fields, header, column) {
-  if (fields.length !== header.length) return 'wrong number of columns';
-  // No AIS value has a line break. One usually means a stray quote has joined several rows together.
-  if (fields.some((value) => value.includes('\n'))) return 'line break inside a value';
-  if (parseUtc(fields[column.BaseDateTime]) === null) return 'unreadable time';
-  const latitude = fields[column.LAT];
-  const longitude = fields[column.LON];
-  if (!NUMBER.test(latitude) || !NUMBER.test(longitude)) return 'unreadable position';
-  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return 'position outside the globe';
-  return null;
 }
 
 const isBetween = (value, { min, max }) => value >= min && value <= max;

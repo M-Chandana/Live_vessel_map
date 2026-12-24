@@ -106,7 +106,7 @@ Plain ASCII text with Windows line endings (CRLF), a header row and 17 columns:
 | `TransceiverClass` | `A` or `B` | B is the simpler kind, common on small craft |
 
 - Check the header by name. Stop if a needed column is missing.
-- Do not treat every line break as the end of a record. A quoted value may contain one.
+- Treat every line as one record. No AIS value contains a line break, and a stray quote must not hide the rows after it.
 - 461 rows have a quote in the middle of a name, such as `BIG "D"`. A quote is special only at the start of a value; many strict CSV readers would reject these rows.
 - NOAA says this data is already reduced to about one report per minute per vessel.
 
