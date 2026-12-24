@@ -1,0 +1,79 @@
+{
+  "source": {
+    "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip",
+    "byteRange": "0-40000000",
+    "partSizeBytes": 40000001,
+    "partSha256": "51c34e8562fb80a9e3381c176f03fb2f35e21d6540b18927187e2f8a4d1205da",
+    "fullSizeBytes": 319037508,
+    "whenFirstChecked": {
+      "etag": "\"13042044-5fcec051b7ff8\"",
+      "lastModified": "Tue, 30 May 2023 16:51:51 GMT"
+    },
+    "credit": "NOAA Office for Coastal Management. (2023). AIS Data for 2023. Marine Cadastre. https://marinecadastre.gov."
+  },
+  "extraction": {
+    "fileName": "AIS_2023_01_01.csv",
+    "dataOffset": 48,
+    "decompressedBytes": 109168284,
+    "cutOffText": "366978690"
+  },
+  "filter": {
+    "latitude": {
+      "min": 29.2,
+      "max": 29.9,
+      "endsIncluded": true
+    },
+    "longitude": {
+      "min": -95.3,
+      "max": -94.5,
+      "endsIncluded": true
+    },
+    "time": {
+      "startUtc": "2023-01-01T00:00:00Z",
+      "startIncluded": true,
+      "endUtc": "2023-01-01T01:00:00Z",
+      "endIncluded": false
+    }
+  },
+  "counts": {
+    "recordsRead": 1013010,
+    "kept": 21896,
+    "outside": {
+      "areaOnly": 331362,
+      "hourOnly": 39724,
+      "areaAndHour": 620028
+    },
+    "setAside": {
+      "total": 0,
+      "byReason": {}
+    },
+    "recordsByHour": {
+      "2023-01-01T00": 353258,
+      "2023-01-01T01": 304796,
+      "2023-01-01T02": 299133,
+      "2023-01-01T03": 55500,
+      "2023-01-01T06": 22,
+      "2023-01-01T07": 38,
+      "2023-01-01T08": 7,
+      "2023-01-01T09": 10,
+      "2023-01-01T15": 228,
+      "2023-01-01T19": 18
+    },
+    "vessels": 672,
+    "exactRepeatsInKept": 0,
+    "oddMmsi": 1005,
+    "oddMmsiInKept": 0,
+    "notAvailableInKept": {
+      "SOG": 1,
+      "COG": 1825,
+      "Heading": 8362
+    }
+  },
+  "output": {
+    "file": "houston_2023-01-01T00.csv",
+    "sizeBytes": 2347185,
+    "sha256": "eda85117ec6ddaede037a8482769573d2bf021a310cee679f88ac4adca3b1559",
+    "firstTimeUtc": "2023-01-01T00:00:00Z",
+    "lastTimeUtc": "2023-01-01T00:59:59Z"
+  }
+}

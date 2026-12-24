@@ -3,18 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "workspaces": [
-    "api",
-    "web"
-  ],
+  "engines": { "node": ">=22.12.0" },
+  "workspaces": ["api", "web"],
   "scripts": {
     "dev:api": "npm run dev --workspace api",
     "dev:web": "npm run dev --workspace web",
     "start:api": "npm start --workspace api",
     "build": "npm run build --workspace web",
-    "test": "npm test --workspace api"
+    "data:prepare": "node scripts/prepare-data.js",
+    "test": "npm run test:scripts && npm run test:api",
+    "test:api": "npm test --workspace api",
+    "test:scripts": "node --test \"scripts/test/*.test.js\""
   }
 }

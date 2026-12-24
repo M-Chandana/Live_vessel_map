@@ -1,0 +1,2 @@
+# Keep data files exactly as they are. Changed line endings would change their SHA-256.
+data/** -text
