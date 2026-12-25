@@ -90,7 +90,7 @@ One import is one transaction, sent 5,000 rows at a time. If anything fails, all
 | Repeated rows, wrong time zone | `positions.mark` | They are facts about a row. A marked row stays, but every query for the map skips it |
 | Unreadable rows | `rejected_rows` | They lack a usable vessel number, time or position |
 | Silences, and how old a position is | Not stored. Worked out when asked | A later file can fill a silence. A stored finding would then be wrong |
-| Planted faults | Not in the database at all. A separate file in `data/` | The checks never read it. Only `score.js` does, after the faults were found |
+| Planted faults | Not in the database at all. A separate file in `data/` | The checks never read it. Only `score.js` does, to compare |
 
 **The cost:** the fault report is worked out again on every request, and there is no history of old findings. A row has one mark, so a copy of a wrong-clock row is marked only as a copy.
 

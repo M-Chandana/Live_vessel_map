@@ -35,6 +35,8 @@ Precision is the share of findings that were planted. Recall is the share of pla
 - Five other seeds gave the same numbers.
 - This is an easy test. The faults were planted by our own script, exactly as the checks expect. The silent vessel was chosen from vessels that report often.
 
+The checks never read the list of planted faults. Without that list, the same faults are found and only the scores are missing.
+
 The score counts only the rows of the demo file. The list of faults covers everything that is loaded. After loading the clean hour as well, CAPT JIM's silence is filled and leaves the list, and THOR FEARLESS appears on the map from its good rows. Its wrong rows stay marked.
 
 ## What the checks cannot find

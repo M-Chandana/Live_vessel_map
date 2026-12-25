@@ -1,8 +1,8 @@
 # Project status
 
-Updated: 24 December 2026
+Updated: 25 December 2026
 
-**Stage:** all parts of the product are built. Measurements, scaling answers and the video remain.
+**Stage:** all parts of the product are built and measured, the scaling answers are written, and the code is on GitHub. The video remains.
 
 **Deadline:** 26 December 2026.
 
@@ -13,15 +13,16 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | Milestone | State |
 |---|---|
 | Plan | Written |
-| M0. Project skeleton | Done, except GitHub Actions |
+| M0. Project skeleton | Done. The [GitHub test file](../.github/workflows/test.yml) runs all tests after every push |
 | M1. Real hour of data | Done. See [DATA_PREPARATION.md](DATA_PREPARATION.md) and the [data profile](../data/houston_2023-01-01T00.profile.md) |
 | M2. Damage script | Done. See [scripts/README.md](../scripts/README.md) |
 | M3. Import | Done, reviewed twice. See [IMPORTS.md](IMPORTS.md) |
 | M4. Fault finding and scoring | Built, reviewed twice, findings fixed. See [FAULTS.md](FAULTS.md) |
 | M5. Position at a time | Built, reviewed twice, findings fixed. See [API.md](API.md) |
 | M6. Replay stream | Built, reviewed twice, findings fixed. See [API.md](API.md) |
-| M7. Map, M8. Fault page | Built, reviewed twice, findings fixed. Not tested yet with a new person |
-| M9, M10 | Not started |
+| M7. Map, M8. Fault page | Built, redesigned twice and reviewed, findings fixed. See [WEBSITE.md](WEBSITE.md). Not tested yet with a new person |
+| M9. Hardening | Done on this laptop: fresh copy, another hour, broken rules, measurements. See [SCALING.md](SCALING.md). Not tested yet on another computer |
+| M10. Submission | README, [code guide](CODE_GUIDE.md) and scaling answers written. The video is missing |
 
 ## Decisions
 
@@ -35,8 +36,13 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | Imports run one at a time, in their own thread | A large file cannot freeze or stop the API |
 | Jump = play | One function, `shared/picture.js`, builds the picture in the API and in the browser |
 | Database changes | Numbered files in `api/src/migrations/`, run when the API starts. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) |
+| Silences on the timeline | They come from the whole recording, also from later than the clock, and the page says so. Status and age never do |
+| Dark design | Navy and electric blue. Each kind of vessel has its own colour and shape, and every number comes from the API and has an explanation beside it. See [WEBSITE.md](WEBSITE.md) |
+| Tiles instead of a legend | The five tiles above the map show the numbers, explain the signs and filter the list. One thing does the work of three |
+| Colours changed after measuring | The old green and coral looked the same to people with red-green colour blindness. "Not shown" is now grey |
+| Safety limits | File type and size, lines in a file, waiting files, connected browsers, messages from one browser, size of logs. No CORS headers are sent, because the website and API share one address |
 | Silences are not stored | A later file can fill one, so they are worked out when asked |
-| Planted list | Shipped with the demo so the fault page can show the score. Only `score.js` reads it, after the faults were found |
+| Planted list | Shipped with the demo so the fault page can show the score. Only `score.js` reads it, to compare. The checks never get it |
 | D4. Commit the clipped demo hour | Decided: yes, about 2.3 MB |
 | Default damage seed | `20230101`, chosen before seeing any result |
 
@@ -45,13 +51,13 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 - `api/`: Express backend. `src/app.js` builds the app, `src/server.js` starts it, `src/config.js` checks settings, `src/migrate.js` keeps the tables up to date.
 - `api/src/imports/`: `route.js` receives a file, `queue.js` makes files wait their turn, `run.js` and `worker.js` load each one in a separate thread, `parse.js` reads it, `store.js` saves it.
 - `api/src/faults/`: `clock.js` finds wrong clocks during an import, `silence.js` finds silences, `score.js` compares with the planted list, `report.js` joins them.
-- `api/src/replay/`: `positions.js` reads positions, `session.js` is the clock of one browser, `socket.js` connects browsers.
+- `api/src/replay/`: `positions.js` reads positions, `summary.js` counts vessels over time for the chart, `session.js` is the clock of one browser, `socket.js` connects browsers.
 - `shared/`: code used in more than one place. `picture.js` decides what the map shows at a time, for both the API and the website.
-- `web/`: React frontend built with Vite. In development, Vite forwards the API addresses, so the browser uses one address. `src/map/` is the map page, `src/faults/` the fault page, `src/replay/` the connection to the API.
+- `web/`: React frontend built with Vite. In development, Vite forwards the API addresses, so the browser uses one address. `src/map/` is the map page, `src/faults/` the fault page, `src/replay/` the connection to the API, and `src/styles/` the look.
 - `scripts/`: creates the one-hour file. It uses no extra packages. `data/` holds the result and its manifest.
 - One root `package.json` manages both apps through npm workspaces.
 - `compose.yaml`: starts `db`, `api` and `web` in that order, each waiting for the one before to be healthy. A one-time `db-secret` step stores the password first.
-- In Docker, nginx serves the site and forwards `/health`, `/imports`, `/vessels`, `/faults` and `/replay` to the API. Only the website port is published. New API addresses must be added to both `web/nginx.conf` and `web/vite.config.js`.
+- In Docker, nginx serves the site and forwards `/health`, `/imports`, `/vessels`, `/faults`, `/summary` and `/replay` to the API. Only the website port is published. New API addresses must be added to both `web/nginx.conf` and `web/vite.config.js`.
 
 ## Verified facts
 
@@ -64,6 +70,10 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 - The API restarts by itself after a crash.
 - Jumping to 00:40 gives exactly the same picture as playing there at 1x and 10x, trails included. The picture was also worked out separately from the file.
 - All planted faults were caught for the demo seed and five others.
+- 38 rules were broken on purpose, one at a time. For each of them a test fails.
+- Another hour (01:00 to 02:00, 18,669 rows), not used before, loaded without changes to the code. The vessel numbers at 01:30 match a separate count from the files: 677 on the map, 563 current.
+- The website was checked in Chrome at 17 screen sizes from 320 to 1920 pixels wide: nothing is cut off, nothing covers something else, and the map opens with every vessel in sight. It works in Firefox too. Every control works with the keyboard and has a name for screen readers.
+- With 12,894 vessels the browser drops from 60 to 20 frames a second at 10x, and 50 people opening a replay at the same moment overload the API. With the demo hour both are fine.
 
 ## How work is done
 

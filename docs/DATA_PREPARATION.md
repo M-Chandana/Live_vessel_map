@@ -2,7 +2,7 @@
 
 **Status:** built on 24 December 2026. The real run matches every measured value below.
 
-**Run it:** `npm run data:prepare`. The result is already in `data/`, so this is only needed to rebuild it.
+**Run it:** `npm run data:prepare`. The result is already in `data/`, so this is only needed to rebuild it. It needs Node.js, and the internet the first time.
 
 **Test it:** `npm run test:scripts`
 
