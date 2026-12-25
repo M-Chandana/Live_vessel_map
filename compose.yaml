@@ -100,6 +100,16 @@ services:
       dockerfile: web/Dockerfile
     <<: *limits
     security_opt: ["no-new-privileges:true"]
+    # Says where the map is, as soon as the website, the API and the database all answer.
+    command:
+      - sh
+      - -c
+      - |
+        (
+          until wget -q -O /dev/null http://127.0.0.1:8080/health/database 2>/dev/null; do sleep 1; done
+          echo "Live Vessel Map is ready: open http://localhost:${WEB_PORT:-8080}"
+        ) &
+        exec nginx -g 'daemon off;'
     # The only published port, and only on this computer.
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"

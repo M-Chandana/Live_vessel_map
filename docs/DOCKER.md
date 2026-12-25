@@ -6,7 +6,9 @@
 
 1. Start Docker Desktop and wait until it says it is running.
 2. In the project folder, run `docker compose up`.
-3. Open http://localhost:8080 when lines starting with `web-1` appear. The demo hour is loaded before that.
+3. When the window says "Live Vessel Map is ready", open http://localhost:8080. The demo hour is loaded before that.
+
+The window stays busy while the map runs, and Ctrl+C stops everything. If the map was already running, the line does not come again: just open the address.
 
 After changing code, use `docker compose up --build` so the images are rebuilt.
 

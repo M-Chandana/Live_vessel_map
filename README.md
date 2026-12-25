@@ -12,7 +12,7 @@ cd Live_vessel_map
 docker compose up
 ```
 
-Open http://localhost:8080 when lines starting with `web-1` appear. The first start takes some minutes. The demo hour loads by itself. More commands are in [DOCKER.md](docs/DOCKER.md).
+When the window says "Live Vessel Map is ready", open http://localhost:8080. The first start takes some minutes. The demo hour loads by itself. More commands are in [DOCKER.md](docs/DOCKER.md).
 
 **Try this:** type `00:40` in "Go to time", press Go, and search for `CAPT JIM`. It has been silent for 19 minutes, so the map shows where it last was and how old that is. The fault report lists every fault it found, with a link to each ship. To see a file go wrong, load `data/samples/missing-column.csv`.
 

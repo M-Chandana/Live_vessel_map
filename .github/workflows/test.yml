@@ -38,6 +38,10 @@ jobs:
       - name: Loading the demo file again adds nothing
         run: |
           curl --fail --silent --form file=@data/houston_2023-01-01T00.damaged.csv http://localhost:8080/imports | jq --exit-status '.added == 0'
+      - name: The window says where the map is, and does not repeat Docker's own questions
+        run: |
+          docker compose logs web | grep 'Live Vessel Map is ready: open http://localhost:8080'
+          [ "$(docker compose logs web | grep --count '127.0.0.1')" = 0 ]
       - name: Show the logs if something failed
         if: failure()
         run: docker compose logs

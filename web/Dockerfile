@@ -12,5 +12,7 @@ COPY web web
 RUN npm run build --workspace web
 
 FROM ghcr.io/nginx/nginx-unprivileged:1.30.9-alpine
+# Only warnings and errors. Many lines about a normal start would hide the one that says "ready".
+RUN sed -i 's/error.log notice;/error.log warn;/' /etc/nginx/nginx.conf
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/web/dist /usr/share/nginx/html
