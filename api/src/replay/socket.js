@@ -23,6 +23,7 @@ export function serveReplay(server, pool, { maxBrowsers = MAX_BROWSERS } = {}) {
   };
 
   server.on('upgrade', (req, socket, head) => {
+    socket.on('error', () => {}); // The browser left before the answer. Without this, the API would stop.
     const url = URL.parse(req.url, 'http://localhost');
     if (url?.pathname !== '/replay') return socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
     if (isFromOtherWebsite(req)) return socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
