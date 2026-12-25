@@ -1,5 +1,7 @@
 import '../styles/load-file.css';
 import { useId, useRef, useState } from 'react';
+import { placeLink } from '../text/links.js';
+import { clockText, dateText, openingTime } from '../text/time.js';
 import { countText } from '../text/words.js';
 import Icon from './Icon.jsx';
 import { MAX_MB, sendFile } from './sendFile.js';
@@ -12,8 +14,9 @@ const RESULTS = [
   { key: 'marked', label: 'Marked', meaning: 'added rows with a problem, not used' },
 ];
 
-// The "Load a file" button and its window.
-export default function LoadFile({ onLoaded }) {
+// The "Load a file" button and its window. `hasMap` says whether this page has the map, which then
+// goes to the vessels of the file by itself.
+export default function LoadFile({ onLoaded, hasMap }) {
   const id = useId();
   const dialog = useRef(null);
   const [file, setFile] = useState(null);
@@ -25,7 +28,7 @@ export default function LoadFile({ onLoaded }) {
     setAnswer({ loading: true });
     const outcome = await sendFile(file);
     setAnswer(outcome);
-    if (outcome.result?.added > 0) onLoaded();
+    if (outcome.result) onLoaded(outcome.result);
   }
 
   function choose(event) {
@@ -55,14 +58,14 @@ export default function LoadFile({ onLoaded }) {
         <div role="status">
           {answer.loading && <p>Loading. A large file can take a minute.</p>}
           {answer.error && <p className="error"><strong>Not loaded.</strong> {answer.error}</p>}
-          {answer.result && <Result result={answer.result} />}
+          {answer.result && <Result result={answer.result} hasMap={hasMap} />}
         </div>
       </dialog>
     </>
   );
 }
 
-function Result({ result }) {
+function Result({ result, hasMap }) {
   return (
     <>
       <p><strong>{result.added > 0 ? 'Loaded.' : 'Nothing new in this file.'}</strong></p>
@@ -73,6 +76,13 @@ function Result({ result }) {
           </li>
         ))}
       </ul>
+      {result.covers && <Place covers={result.covers} hasMap={hasMap} />}
     </>
   );
+}
+
+function Place({ covers, hasMap }) {
+  if (!hasMap) return <p className="load-place"><a href={placeLink(covers)}>Show this file on the map</a></p>;
+  const time = openingTime(covers);
+  return <p className="load-place">The map now shows this file, at {clockText(time)} UTC on {dateText(time)}.</p>;
 }

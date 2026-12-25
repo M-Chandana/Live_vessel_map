@@ -26,7 +26,7 @@ export default function SiteHeader({ path, onLoaded }) {
           </a>
         ))}
       </nav>
-      <LoadFile onLoaded={onLoaded} />
+      <LoadFile onLoaded={onLoaded} hasMap={path !== '/fault-report'} />
     </header>
   );
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addSeconds, clockText, dateText, keepInRange, momentText, readJump, readTime } from '../src/text/time.js';
+import { addSeconds, clockText, dateText, keepInRange, momentText, openingTime, readJump, readTime } from '../src/text/time.js';
 
 const range = { from: '2023-01-01T00:00:00Z', to: '2023-01-01T00:59:59Z' };
 const at = '2023-01-01T00:10:00Z';
@@ -48,4 +48,9 @@ test('a time outside the data moves to the nearest end', () => {
   assert.equal(keepInRange('2024-01-01T00:00:00Z', range), range.to);
   assert.equal(keepInRange(at, range), at);
   assert.equal(keepInRange(at, null), at);
+});
+
+test('a recording opens 10 minutes after its start, or at the end if it is shorter', () => {
+  assert.equal(openingTime(range), '2023-01-01T00:10:00Z');
+  assert.equal(openingTime({ from: range.from, to: '2023-01-01T00:04:00Z' }), '2023-01-01T00:04:00Z');
 });

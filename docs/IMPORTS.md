@@ -24,7 +24,8 @@ For `some-bad-rows.csv`, loaded after the demo hour:
     { "line": 6, "reason": "position outside the globe" },
     { "line": 7, "reason": "wrong number of columns" }
   ],
-  "unusableValues": 0, "ignoredColumns": [] }
+  "unusableValues": 0, "ignoredColumns": [],
+  "covers": { "from": "2023-01-01T00:10:00Z", "to": "2023-01-01T00:12:00Z", "south": 29.5, "west": -95, "north": 29.5, "east": -95 } }
 ```
 
 | Field | Meaning |
@@ -38,6 +39,7 @@ For `some-bad-rows.csv`, loaded after the demo hour:
 | `unreadableExamples` | The first unreadable rows, at most five, each with its line and the reason |
 | `unusableValues` | Speeds, courses, headings and vessel types in this file that are impossible, such as course -5. They are stored as unknown |
 | `ignoredColumns` | Columns this project does not use |
+| `covers` | When and where the replay has the vessels of this file. The website goes there after loading it. A file can have breaks of an hour or more, or a row with a wrong date, so only the part with the most vessels counts. `null` if the replay has none of them |
 
 `rowsRead` always equals the sum of `breakdown`, and the database refuses to save an import where it does not. Silent vessels are not counted here, because no row of theirs is wrong. They are in the fault report: see [FAULTS.md](FAULTS.md).
 

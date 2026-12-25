@@ -1,5 +1,6 @@
-// Links from the fault report to the map: /?vessel=MMSI&at=TIME
-import { addSeconds, readTime } from './time.js';
+// Links to the map: /?vessel=MMSI&at=TIME for a fault, and /?at=TIME&area=SOUTH,WEST,NORTH,EAST for a
+// loaded file.
+import { addSeconds, openingTime, readTime } from './time.js';
 
 const WELL_OUT_OF_DATE = 15 * 60;
 
@@ -18,10 +19,24 @@ export function mapLink(fault) {
   return `/?${query}`;
 }
 
+// `covers` is the time and the area of a loaded file, as POST /imports gives it.
+export function placeLink(covers) {
+  const { south, west, north, east } = covers;
+  return `/?${new URLSearchParams({ at: openingTime(covers), area: [south, west, north, east].join() })}`;
+}
+
 // Reads the address of the map page. A time that cannot be read is reported, not guessed.
 export function readMapAddress(search) {
   const query = new URLSearchParams(search);
   const text = query.get('at');
   const at = text ? readTime(text) : null;
-  return { vessel: query.get('vessel') || null, at, badTime: Boolean(text) && at === null };
+  return { vessel: query.get('vessel') || null, at, area: readArea(query.get('area')), badTime: Boolean(text) && at === null };
+}
+
+// Null if this is no area. The map then shows all vessels, as it always does.
+function readArea(text) {
+  const numbers = text ? text.split(',').map((part) => (part.trim() === '' ? NaN : Number(part))) : [];
+  const [south, west, north, east] = numbers;
+  const isArea = numbers.length === 4 && -90 <= south && south <= north && north <= 90 && -180 <= west && west <= east && east <= 180;
+  return isArea ? { south, west, north, east } : null;
 }

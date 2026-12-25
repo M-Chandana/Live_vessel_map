@@ -38,6 +38,10 @@ test('the demo file loads: every row counted, repeats marked, nothing lost', asy
   assert.deepEqual(result.breakdown, {
     clean: planted.rows.damaged - result.marked, repeatedInFile: planted.repeatedRows.count, wrongTimeZone: shifted, alreadyLoaded: 0, unreadable: 0,
   });
+  // Counted by a separate program. The vessel with the wrong clock would stretch it to 06:29:29.
+  assert.deepEqual(result.covers, {
+    from: '2023-01-01T00:00:00Z', to: '2023-01-01T00:59:59Z', south: 29.20076, west: -95.29226, north: 29.81734, east: -94.50037,
+  });
 
   // The marked rows are exactly the planted ones, and the whole file can be rebuilt from the table.
   const marked = await query("SELECT line FROM positions WHERE mark = 'repeated' ORDER BY line");
@@ -55,7 +59,29 @@ test('loading the same file twice changes no table at all', async () => {
   const second = await load(text, 'renamed.csv');
   assert.deepEqual([second.added, second.repeated, second.marked], [0, 4, 0]);
   assert.equal(second.sameFileAsBefore, true);
+  assert.deepEqual(second.covers, first.covers, 'the map can go there again');
   assert.deepEqual(await snapshot(), before);
+});
+
+test('a file leads the map to its busiest time and to its own vessels', async () => {
+  await load(HEADER + row({ mmsi: '1', lat: '10', lon: '10' })); // Another file, with the same time.
+  const { covers } = await load(HEADER + row({ mmsi: '2', time: '2001-01-01T00:00:00', lat: '60', lon: '60' })
+    + row({ mmsi: '2', time: '2023-01-01T00:10:00', lat: '29.6', lon: '-94.9' })
+    + row({ mmsi: '2', time: '2023-01-01T00:12:00', lat: '29.5', lon: '-94.8' }));
+  assert.deepEqual(covers, {
+    from: '2023-01-01T00:10:00Z', to: '2023-01-01T00:12:00Z', south: 29.5, west: -94.9, north: 29.6, east: -94.8,
+  });
+});
+
+test('a file leads nowhere if the replay does not have its vessels', async () => {
+  const rowsAt = (mmsi, ...clocks) => clocks.map((clock) => row({ mmsi, time: `2023-01-01T${clock}:00` })).join('');
+  const wrongClock = rowsAt('4', '07:00', '07:05', '07:10'); // 5:30 ahead of the others, so it is marked.
+  await load(HEADER + ['1', '2', '3'].map((mmsi) => rowsAt(mmsi, '01:30', '01:35', '01:40')).join('') + wrongClock);
+  await load(HEADER + rowsAt('5', '08:00')); // The replay goes on until then, but still without vessel 4.
+
+  // Alone in a file, the same rows look right. But they are stored already, and still not used.
+  const { added, covers } = await load(HEADER + wrongClock);
+  assert.deepEqual([added, covers], [0, null]);
 });
 
 test('the same rows with other line endings add nothing', async () => {

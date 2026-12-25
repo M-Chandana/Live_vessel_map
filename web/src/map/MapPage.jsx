@@ -8,6 +8,7 @@ import Overview from '../overview/Overview.jsx';
 import { useReplay } from '../replay/useReplay.js';
 import { PATH, PATH_TITLE } from '../text/explain.js';
 import { readMapAddress } from '../text/links.js';
+import { openingTime } from '../text/time.js';
 import Controls from './Controls.jsx';
 import { countFleet } from './fleet.js';
 import FleetTiles from './FleetTiles.jsx';
@@ -18,14 +19,16 @@ import VesselDetails from './VesselDetails.jsx';
 import VesselList, { focusRow } from './VesselList.jsx';
 import VesselMap from './VesselMap.jsx';
 
-// The first page. It holds what the reader chose, and hands the replay on to every part.
-export default function MapPage() {
+// The first page. It holds what the reader chose, and hands the replay on to every part. `loaded` is
+// the time and the area of the file loaded last on this page, or null.
+export default function MapPage({ loaded }) {
   const [address] = useState(() => readMapAddress(window.location.search));
   const [view, replay] = useReplay(address.at);
   const [kind, setKind] = useState('all'); // The tile that is pressed.
   // The open vessel, or null. `centre` says whether the map has to go there. This is one value, so
   // the map can never go to a vessel that is not open any more.
   const [chosen, setChosen] = useState(address.vessel && { mmsi: address.vessel, centre: true });
+  const [area, setArea] = useState(address.area); // Where the map goes. A new object does that again.
   const [badTime, setBadTime] = useState(address.badTime);
   const [hasBackground, setHasBackground] = useState(true);
   const [showPanels, setShowPanels] = useState(true);
@@ -59,6 +62,17 @@ export default function MapPage() {
     replay.jump(time);
   }
 
+  // A loaded file takes the map to its own vessels, once, as soon as the replay has heard of them.
+  const visited = useRef(null);
+  useEffect(() => {
+    const isKnown = loaded && range && range.from <= loaded.from && loaded.to <= range.to;
+    if (!isKnown || visited.current === loaded) return;
+    visited.current = loaded;
+    chooseKind('all'); // A pressed tile or an open vessel would hide them.
+    setArea(loaded);
+    jump(openingTime(loaded));
+  }, [loaded, range]);
+
   // On a phone the examples are far below the details, so a vessel opened there is brought into sight.
   const page = useRef(null);
   const reveal = useRef(false);
@@ -85,6 +99,7 @@ export default function MapPage() {
           kind={kind}
           selected={selected}
           focus={chosen?.centre ? chosen : null}
+          area={area}
           onSelect={(mmsi) => setChosen({ mmsi, centre: false })}
           onBackground={setHasBackground}
         />

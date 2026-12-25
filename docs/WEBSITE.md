@@ -7,7 +7,7 @@ React and Leaflet, in `web/`. It has two pages: the map at `/` and the fault rep
 1. The page opens `WS /replay` and gets a `picture`: every vessel at one time.
 2. While playing, it gets `reports` and adds them with `advance()` from `shared/picture.js`. The server builds pictures with the same function, so jumping to a time and playing to it show the same thing.
 3. A marker stays exactly where the last report was. Nothing is drawn between two reports that are more than 5 minutes apart.
-4. Pressing "Load a file" uses `POST /imports`. Selecting a vessel also reads `GET /faults?mmsi=...`, which gives the striped silences on the timeline.
+4. Pressing "Load a file" uses `POST /imports`. The answer says when and where the vessels of the file are, and the map goes there by itself, once. Selecting a vessel also reads `GET /faults?mmsi=...`, which gives the striped silences on the timeline.
 5. The panels under the map read `GET /summary` and `GET /faults`, again after each loaded file.
 
 Which file draws which part of the page is in [CODE_GUIDE.md](CODE_GUIDE.md).
@@ -71,5 +71,6 @@ About five minutes. Start with only the demo data.
 | Rest the pointer on a vessel | Its name, number, and when it last reported |
 | Fault report, then "Open this vessel" for any entry | The map page opens with that vessel |
 | Load a file: `data/samples/missing-column.csv` | A clear message, and nothing changes |
+| Load a file: `data/samples/some-bad-rows.csv` | 6 rows added, 1 repeated and 4 marked. The map goes to the vessel SAMPLE ONE, at 00:12:00. To remove it again, run `docker compose down -v` and start again |
 | Run `docker compose stop api`, wait, then `docker compose start api` | "Connection lost", then the page continues at the same time by itself. A page opened in between says that the server cannot be reached, and its tiles have a dash |
 | Use only the Tab, Enter and arrow keys | Every control can be reached, and the current one has a white outline |

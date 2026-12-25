@@ -349,7 +349,8 @@
           "breakdown",
           "unreadableExamples",
           "unusableValues",
-          "ignoredColumns"
+          "ignoredColumns",
+          "covers"
         ],
         "properties": {
           "importId": {
@@ -447,8 +448,60 @@
             "items": {
               "type": "string"
             }
+          },
+          "covers": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Cover"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "So that a map can go to the vessels of this file. Null if the replay has none of them."
           }
         }
+      },
+      "Cover": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "south",
+          "west",
+          "north",
+          "east"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "south": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "west": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "north": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "east": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "description": "When and where the replay has the vessels of one file. If the file has breaks of an hour or more, or a row with a wrong date, only the part with the most vessels counts."
       },
       "Range": {
         "type": "object",

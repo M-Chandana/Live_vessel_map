@@ -1,7 +1,6 @@
-import { addSeconds, keepInRange } from '../text/time.js';
+import { keepInRange, openingTime } from '../text/time.js';
 import { applyMessage, EMPTY_VIEW } from './messages.js';
 
-const OPENING_SECONDS = 10 * 60; // Most vessels have not reported yet in the first minutes.
 const JUMP_INTERVAL_MS = 200; // Dragging the slider sends at most one jump in this time.
 const RETRY_MS = [1000, 2000, 5000, 10000];
 
@@ -67,7 +66,7 @@ export function createReplay({ openSocket, at = null }) {
       jump(missed);
     } else if (chooseOpening && view.range) {
       chooseOpening = false;
-      jump(addSeconds(view.range.from, OPENING_SECONDS));
+      jump(openingTime(view.range));
     }
   }
 

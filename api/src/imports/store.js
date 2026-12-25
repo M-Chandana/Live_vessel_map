@@ -1,5 +1,6 @@
 import { UserError } from '../errors.js';
 import { findWrongClocks } from '../faults/clock.js';
+import { readCover } from './covers.js';
 import { explain, parsePositionFile, sha256 } from './parse.js';
 
 const BATCH_SIZE = 5000;
@@ -24,8 +25,9 @@ export async function importFile(pool, { name, bytes }) {
 
     const { rows: [earlier] } = await client.query('SELECT id FROM imports WHERE file_hash = $1', [fileHash]);
     if (earlier) {
+      const covers = await readCover(client, rows);
       await client.query('COMMIT');
-      return report({ importId: earlier.id, sameFileAsBefore: true, rowsRead, alreadyLoaded: rowsRead, unreadable, notes });
+      return report({ importId: earlier.id, sameFileAsBefore: true, rowsRead, alreadyLoaded: rowsRead, unreadable, covers, notes });
     }
 
     const { rows: [{ id: importId }] } = await client.query(
@@ -41,8 +43,9 @@ export async function importFile(pool, { name, bytes }) {
       'UPDATE imports SET clean = $2, repeated_in_file = $3, wrong_time_zone = $4, already_loaded = $5, unreadable = $6 WHERE id = $1',
       [importId, clean, repeatedInFile, wrongTimeZone, alreadyLoaded, newUnreadable],
     );
+    const covers = await readCover(client, rows);
     await client.query('COMMIT');
-    return report({ importId, rowsRead, clean, repeatedInFile, wrongTimeZone, alreadyLoaded, newUnreadable, unreadable, notes });
+    return report({ importId, rowsRead, clean, repeatedInFile, wrongTimeZone, alreadyLoaded, newUnreadable, unreadable, covers, notes });
   } catch (err) {
     await client.query('ROLLBACK').catch((rollbackError) => { broken = rollbackError; });
     if (broken) databaseLost(broken); // Nothing was saved. Trying again is always safe.
@@ -60,7 +63,7 @@ function databaseLost(err) {
 
 function report({
   importId, sameFileAsBefore = false, rowsRead, clean = 0, repeatedInFile = 0, wrongTimeZone = 0, alreadyLoaded, newUnreadable = 0,
-  unreadable, notes,
+  unreadable, covers, notes,
 }) {
   return {
     importId,
@@ -72,6 +75,7 @@ function report({
     // Counts every row read exactly once.
     breakdown: { clean, repeatedInFile, wrongTimeZone, alreadyLoaded, unreadable: newUnreadable },
     unreadableExamples: unreadable.slice(0, 5).map(({ line, reason }) => ({ line, reason: explain(reason) })),
+    covers,
     ...notes, // unusableValues and ignoredColumns
   };
 }

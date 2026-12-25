@@ -10,9 +10,9 @@ const HOUSTON = [[29.2, -95.3], [29.9, -94.5]]; // Shown until the first vessels
 const CLOSE_ZOOM = 13;
 
 // Joins React and Leaflet. React says what to show, and Leaflet draws it and moves the map.
-// `kind` is the tile that is pressed. `focus` is { mmsi } for the vessel to put in the middle. A new
-// object does that again.
-export default function VesselMap({ vessels, ready, kind, selected, focus, onSelect, onBackground }) {
+// `kind` is the tile that is pressed. `focus` is { mmsi } for the vessel to put in the middle, and
+// `area` is { south, west, north, east } for a place to show. A new object does that again.
+export default function VesselMap({ vessels, ready, kind, selected, focus, area, onSelect, onBackground }) {
   const box = useRef(null);
   const mapRef = useRef(null);
   const layerRef = useRef(null);
@@ -48,7 +48,13 @@ export default function VesselMap({ vessels, ready, kind, selected, focus, onSel
     layerRef.current.update(vessels, { selected, kind });
   }, [vessels, selected, kind]);
 
-  // Shows the whole area once, when the first vessels arrive.
+  useEffect(() => {
+    if (!area) return;
+    fitted.current = true; // This is the first view, if there was none yet.
+    fit(mapRef.current, [[area.south, area.west], [area.north, area.east]]);
+  }, [area]);
+
+  // Shows all vessels once, when the first ones arrive.
   useEffect(() => {
     if (!ready || vessels.size === 0 || fitted.current) return;
     fitted.current = true;
@@ -75,10 +81,13 @@ export default function VesselMap({ vessels, ready, kind, selected, focus, onSel
   );
 }
 
+function showAll(map, vessels) {
+  fit(map, [...vessels.values()].map(({ latitude, longitude }) => [latitude, longitude]));
+}
+
 // On a phone, the buttons above and the path key and scale below take the whole width of the map, so
 // the vessels get their place in between. A very low map has no room for that.
-function showAll(map, vessels) {
-  const positions = [...vessels.values()].map(({ latitude, longitude }) => [latitude, longitude]);
+function fit(map, positions) {
   const { x: width, y: height } = map.getSize();
   const [above, below] = width < 500 && height > 220 ? [46, 62] : [24, 24];
   map.fitBounds(positions, { paddingTopLeft: [24, above], paddingBottomRight: [24, below], maxZoom: CLOSE_ZOOM, animate: false });

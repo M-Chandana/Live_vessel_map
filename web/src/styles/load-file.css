@@ -69,3 +69,7 @@
   font-size: var(--text-note);
   line-height: 1.35;
 }
+
+.load-place {
+  margin-top: 0.9rem;
+}

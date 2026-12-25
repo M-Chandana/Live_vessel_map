@@ -2,6 +2,7 @@
 import { formatUtc, parseUtc } from '../../../shared/time.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const OPENING_SECONDS = 10 * 60; // Most vessels have not reported yet in the first minutes.
 const DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const toTime = (ms) => `${formatUtc(ms)}Z`;
@@ -27,6 +28,9 @@ export function keepInRange(time, range) {
   const ms = Math.min(Math.max(Date.parse(time), Date.parse(range.from)), Date.parse(range.to));
   return toTime(ms);
 }
+
+// The time at which a recording opens.
+export const openingTime = (range) => keepInRange(addSeconds(range.from, OPENING_SECONDS), range);
 
 // Reads a full time such as 2023-01-01T00:40:00Z. Without a zone it is UTC. Returns null if unreadable.
 export function readTime(text) {

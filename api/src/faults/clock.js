@@ -7,11 +7,7 @@ const MIN_REPORTS = 3; // Reports at different times. Fewer are too little evide
 
 // `rows` are all readable rows of one file. Returns the vessel numbers as a Set.
 export function findWrongClocks(rows) {
-  const timesOf = new Map();
-  for (const { mmsi, reportedAt } of rows) {
-    if (!timesOf.has(mmsi)) timesOf.set(mmsi, []);
-    timesOf.get(mmsi).push(Date.parse(reportedAt));
-  }
+  const timesOf = timesByVessel(rows);
   const main = findMainBlock(timesOf);
   if (!main) return new Set();
 
@@ -19,18 +15,35 @@ export function findWrongClocks(rows) {
   return new Set([...timesOf].filter(([, times]) => new Set(times).size >= MIN_REPORTS && times.every(isShifted)).map(([mmsi]) => mmsi));
 }
 
-// The block of time in which more than half of the vessels reported. Null if there is none.
-function findMainBlock(timesOf) {
+// A Map from vessel number to the times of its reports.
+export function timesByVessel(rows) {
+  const timesOf = new Map();
+  for (const { mmsi, reportedAt } of rows) {
+    if (!timesOf.has(mmsi)) timesOf.set(mmsi, []);
+    timesOf.get(mmsi).push(Date.parse(reportedAt));
+  }
+  return timesOf;
+}
+
+// The block of time in which more than half of the vessels reported. Undefined if there is none.
+const findMainBlock = (timesOf) => blocksOf(timesOf).find(({ vessels }) => vessels > timesOf.size / 2);
+
+// The blocks of time between the breaks, oldest first. Each says how many vessels reported in it, and
+// how often: { from, to, reports, vessels }.
+export function blocksOf(timesOf) {
   const times = Float64Array.from([...timesOf.values()].flat()).sort();
   const blocks = [];
   for (const time of times) {
-    if (blocks.length > 0 && time - blocks.at(-1).to < BREAK_MINUTES * 60_000) blocks.at(-1).to = time;
-    else blocks.push({ from: time, to: time, vessels: 0 });
+    const last = blocks.at(-1);
+    if (last && time - last.to < BREAK_MINUTES * 60_000) {
+      last.to = time;
+      last.reports++;
+    } else blocks.push({ from: time, to: time, reports: 1, vessels: 0 });
   }
   for (const own of timesOf.values()) {
     for (const block of new Set(own.map((time) => blockAt(blocks, time)))) block.vessels++;
   }
-  return blocks.find(({ vessels }) => vessels > timesOf.size / 2) ?? null;
+  return blocks;
 }
 
 // Halves the search each time, because a file can have thousands of blocks.

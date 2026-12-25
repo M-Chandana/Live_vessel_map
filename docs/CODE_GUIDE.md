@@ -84,7 +84,9 @@ sequenceDiagram
 | 4 | `api/src/imports/parse.js` | Turns the text into rows. A row that cannot be read gets a reason. Every row gets a fingerprint |
 | 5 | `api/src/faults/clock.js` | Finds ships whose clock is 5:30 ahead |
 | 6 | `api/src/imports/store.js` | Saves everything together, or nothing at all. A row with a known fingerprint is not saved again, so loading a file twice changes nothing |
-| 7 | `api/src/replay/socket.js` | Tells every open page that there is new data |
+| 7 | `api/src/imports/covers.js` | Asks the database when and where the ships of the file are now, for the answer |
+| 8 | `api/src/replay/socket.js` | Tells every open page that there is new data |
+| 9 | `web/src/map/MapPage.jsx` | Takes the map and the clock to the ships of the file, once |
 
 The demo file goes the same way from step 4 on. `api/src/setup.js` loads it when the API starts.
 
@@ -191,7 +193,7 @@ A name that ends in `.jsx` is a part of the page, made with React. A name that e
 | `text/` | All words |
 |---|---|
 | `words.js`, `explain.js` | The words for ships and numbers, and the words behind the "i" buttons |
-| `time.js`, `links.js`, `answers.js` | Times, links from the fault report to the map, and answers of the API |
+| `time.js`, `links.js`, `answers.js` | Times, links to a ship or a loaded file on the map, and answers of the API |
 
 `styles/` has one style file for each part of the page. `tokens.css` has every colour, letter size and corner, and `base.css` the plain buttons and texts.
 

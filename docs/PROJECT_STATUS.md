@@ -38,6 +38,7 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | Database changes | Numbered files in `api/src/migrations/`, run when the API starts. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) |
 | Silences on the timeline | They come from the whole recording, also from later than the clock, and the page says so. Status and age never do |
 | Dark design | Navy and electric blue. Each kind of vessel has its own colour and shape, and every number comes from the API and has an explanation beside it. See [WEBSITE.md](WEBSITE.md) |
+| A loaded file takes the map along | The map and the clock go to the vessels of the file by themselves, once. Before, a file from another port seemed to change nothing |
 | Tiles instead of a legend | The five tiles above the map show the numbers, explain the signs and filter the list. One thing does the work of three |
 | Colours changed after measuring | The old green and coral looked the same to people with red-green colour blindness. "Not shown" is now grey |
 | Safety limits | File type and size, lines in a file, waiting files, connected browsers, messages from one browser, size of logs. No CORS headers are sent, because the website and API share one address |
@@ -49,7 +50,7 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 ## Current structure
 
 - `api/`: Express backend. `src/app.js` builds the app, `src/server.js` starts it, `src/config.js` checks settings, `src/migrate.js` keeps the tables up to date.
-- `api/src/imports/`: `route.js` receives a file, `queue.js` makes files wait their turn, `run.js` and `worker.js` load each one in a separate thread, `parse.js` reads it, `store.js` saves it.
+- `api/src/imports/`: `route.js` receives a file, `queue.js` makes files wait their turn, `run.js` and `worker.js` load each one in a separate thread, `parse.js` reads it, `store.js` saves it, `covers.js` works out when and where its vessels are.
 - `api/src/faults/`: `clock.js` finds wrong clocks during an import, `silence.js` finds silences, `score.js` compares with the planted list, `report.js` joins them.
 - `api/src/replay/`: `positions.js` reads positions, `summary.js` counts vessels over time for the chart, `session.js` is the clock of one browser, `socket.js` connects browsers.
 - `shared/`: code used in more than one place. `picture.js` decides what the map shows at a time, for both the API and the website.
