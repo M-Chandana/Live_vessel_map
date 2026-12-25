@@ -10,7 +10,7 @@ const clock = (minute, jump = 0) => ({ jump, at: time(minute), playing: true, ra
 const reports = (minute, list, jump) => ({ type: 'reports', reports: list, ...clock(minute, jump) });
 
 const started = applyMessage(EMPTY_VIEW, {
-  type: 'picture', range, vessels: [], ...clock(0),
+  type: 'picture', range, imports: 1, vessels: [], ...clock(0),
   notShown: [{ mmsi: '1', name: 'SHIP 1', reason: 'notHeardYet' }, { mmsi: '9', name: null, reason: 'clockNotTrusted' }],
 }, 0);
 
@@ -19,6 +19,7 @@ test('a vessel leaves the not-shown list when its first report arrives', () => {
   assert.deepEqual([...view.vessels.keys()], ['1']);
   assert.deepEqual(view.notShown.map(({ mmsi }) => mmsi), ['9']);
   assert.equal(view.range, range);
+  assert.equal(view.imports, 1);
 });
 
 test('a vessel stays exactly where it reported while time passes, and then goes out of date', () => {

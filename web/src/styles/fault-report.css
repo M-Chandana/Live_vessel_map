@@ -1,31 +1,214 @@
-.report { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-.report h1 { font-size: 1.75rem; }
-.report h2 { margin: 2rem 0 0.4rem; font-size: 1.3rem; }
-.intro { color: var(--soft-ink); }
-.report-error { margin-top: 1rem; padding: 0.7rem 0.9rem; border-left: 4px solid var(--red); background: var(--red-paper); }
+/* The fault report page. */
+.report {
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2.6rem 1.4rem 4rem;
+}
 
-.table-box { margin-top: 0.75rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
-.table-note { margin-top: 0.6rem; color: var(--soft-ink); font-size: 0.9rem; }
-.report table { width: 100%; border-collapse: collapse; }
-.report th, .report td { padding: 0.6rem 0.9rem; text-align: right; }
-.report th:first-child { text-align: left; }
-.report thead { background: #e8eef7; font-size: 0.9rem; }
-.report tbody tr { border-top: 1px solid var(--line); }
-.report tbody th span { display: block; color: var(--soft-ink); font-size: 0.8rem; font-weight: 400; }
-.report td { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.report h1 {
+  font-size: var(--text-page);
+}
 
-.group { margin-top: 0.9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
-.group h3 { font-size: 1.1rem; }
-.group-count { margin-left: 0.3rem; color: var(--soft-ink); font-size: 0.875rem; font-weight: 400; }
-.none { margin-top: 0.5rem; color: var(--soft-ink); }
-.faults { margin: 0.6rem 0; }
-.faults li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-.faults a { flex: none; }
-.fault-number, .fault-time { color: var(--soft-ink); font-size: 0.875rem; }
-.tag { margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 4px; background: var(--navy); color: #fff; font-size: 0.75rem; }
-.limits { padding-left: 1.2rem; list-style: disc; }
-.limits li { margin-top: 0.35rem; }
+.report h2 {
+  font-size: var(--text-heading);
+}
+
+.report-about {
+  margin: 0.4rem 0 1.6rem;
+  color: var(--soft-ink);
+}
+
+.report small {
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.report section {
+  margin-top: 3rem;
+}
+
+.report section > p {
+  max-width: 48rem;
+  margin-top: 0.4rem;
+}
+
+/* One tile for each type of fault. It goes to the part of the page about it. */
+.report-tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* How well the checks work */
+.table-box {
+  margin-top: 1.1rem;
+  overflow-x: auto;
+  border-radius: var(--corner-large);
+  background: var(--surface);
+}
+
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report th,
+.report td {
+  padding: 0.85rem 1.3rem;
+  text-align: right;
+}
+
+.report th:first-child {
+  text-align: left;
+}
+
+.report th small {
+  display: block;
+}
+
+.report thead {
+  background: var(--raised);
+}
+
+.report thead th {
+  font-size: var(--text-label);
+  font-weight: 500;
+  vertical-align: top;
+}
+
+.report tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+
+.report tbody th {
+  font-weight: 600;
+}
+
+.report td {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.report td .icon {
+  margin-right: 0.5rem;
+  color: var(--moving);
+  vertical-align: -0.1rem;
+}
+
+/* What was found: the meaning on the left, the places on the right. */
+.group {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  margin-top: 1.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-subheading);
+}
+
+.group-about .note {
+  margin-top: 0.4rem;
+}
+
+.faults {
+  margin-bottom: 0.8rem;
+  border-radius: var(--corner-large);
+  background: var(--surface);
+}
+
+.faults li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.85rem 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.faults li + li {
+  border-top: 1px solid var(--line);
+}
+
+.faults a {
+  flex: none;
+}
+
+.tag {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--corner-small);
+  background: var(--raised);
+  font-size: var(--text-note);
+  font-weight: 500;
+}
+
+/* What these checks cannot find, by subject. */
+.limits {
+  columns: 2;
+  column-gap: var(--gap);
+  margin-top: 1.1rem;
+}
+
+.limits div {
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+  padding: 1rem 1.3rem 1.1rem;
+  border-radius: var(--corner-large);
+  background: var(--surface);
+}
+
+.limits h3 {
+  font-size: var(--text-title);
+}
+
+.limits li {
+  margin-top: 0.5rem;
+  color: var(--soft-ink);
+}
+
+@media (max-width: 1000px) {
+  .report-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .limits {
+    columns: 1;
+  }
+}
 
 @media (max-width: 760px) {
-  .report th, .report td { padding: 0.5rem; font-size: 0.85rem; }
+  .report {
+    padding: 1.4rem 1rem 3rem;
+  }
+
+  .report th,
+  .report td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  .report td {
+    font-size: var(--text-subheading);
+  }
+
+  .report td .icon {
+    margin-right: 0.2rem;
+  }
+
+  .report thead small {
+    display: none;
+  }
+
+  .group {
+    grid-template-columns: 1fr;
+  }
 }

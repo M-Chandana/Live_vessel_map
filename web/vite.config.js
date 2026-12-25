@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       fs: { allow: [folder('.'), folder('../shared'), folder('../node_modules')] },
       proxy: {
         // Patterns, so that the page /fault-report is not sent to the API.
-        '^/(health|imports|vessels|faults)(/|\\?|$)': target,
+        '^/(health|imports|vessels|faults|summary)(/|\\?|$)': target,
         '^/replay(\\?|$)': { target, ws: true },
       },
     },

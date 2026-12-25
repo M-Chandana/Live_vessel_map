@@ -1,13 +1,18 @@
+import '../styles/load-file.css';
 import { useId, useRef, useState } from 'react';
 import { countText } from '../text/words.js';
-import { sendFile } from './sendFile.js';
+import Icon from './Icon.jsx';
+import { MAX_MB, sendFile } from './sendFile.js';
 
-const RESULT_ROWS = [
-  ['added', 'Rows added', 'not seen before'],
-  ['repeated', 'Rows repeated', 'seen before'],
-  ['marked', 'Rows marked', 'have a problem, kept but not used'],
+// The numbers of the answer. A repeated row inside a new file is added and marked too, so these
+// three do not add up to the number of rows.
+const RESULTS = [
+  { key: 'added', label: 'Added', meaning: 'new rows stored' },
+  { key: 'repeated', label: 'Repeated', meaning: 'exact copies of earlier rows' },
+  { key: 'marked', label: 'Marked', meaning: 'added rows with a problem, not used' },
 ];
 
+// The "Load a file" button and its window.
 export default function LoadFile({ onLoaded }) {
   const id = useId();
   const dialog = useRef(null);
@@ -30,11 +35,17 @@ export default function LoadFile({ onLoaded }) {
 
   return (
     <>
-      <button type="button" className="load-open" onClick={() => dialog.current.showModal()}>Load a file</button>
+      <button type="button" className="load-open menu-item" onClick={() => dialog.current.showModal()}>
+        <Icon name="load" />
+        Load a file
+      </button>
       <dialog ref={dialog} className="load" aria-labelledby={`${id}-title`}>
         <h2 id={`${id}-title`}>Load a file</h2>
+        <p className="load-about">
+          Every row is checked and kept. A row with a problem is marked, and loading a file twice adds nothing.
+        </p>
         <form onSubmit={submit}>
-          <label htmlFor={id}>CSV file of vessel positions, up to 60 MB</label>
+          <label htmlFor={id}>CSV file of vessel positions, up to {MAX_MB} MB</label>
           <input id={id} type="file" accept=".csv,text/csv" onChange={choose} disabled={answer.loading} />
           <div className="load-buttons">
             <button type="submit" className="primary" disabled={answer.loading}>Load</button>
@@ -43,7 +54,7 @@ export default function LoadFile({ onLoaded }) {
         </form>
         <div role="status">
           {answer.loading && <p>Loading. A large file can take a minute.</p>}
-          {answer.error && <p className="load-error"><strong>Not loaded.</strong> {answer.error}</p>}
+          {answer.error && <p className="error"><strong>Not loaded.</strong> {answer.error}</p>}
           {answer.result && <Result result={answer.result} />}
         </div>
       </dialog>
@@ -54,14 +65,14 @@ export default function LoadFile({ onLoaded }) {
 function Result({ result }) {
   return (
     <>
-      <p className="load-done"><strong>{result.added > 0 ? 'Loaded.' : 'Nothing new in this file.'}</strong></p>
-      <table>
-        <tbody>
-          {RESULT_ROWS.map(([key, label, meaning]) => (
-            <tr key={key}><th scope="row">{label}</th><td className="number">{countText(result[key])}</td><td>{meaning}</td></tr>
-          ))}
-        </tbody>
-      </table>
+      <p><strong>{result.added > 0 ? 'Loaded.' : 'Nothing new in this file.'}</strong></p>
+      <ul className="load-results">
+        {RESULTS.map(({ key, label, meaning }) => (
+          <li key={key}>
+            <span>{label}</span> <strong>{countText(result[key])}</strong> <small>{meaning}</small>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

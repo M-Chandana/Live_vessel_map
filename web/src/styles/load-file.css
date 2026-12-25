@@ -1,0 +1,71 @@
+/* The "Load a file" window. Its button is in header.css. */
+.load {
+  width: min(33rem, calc(100vw - 2rem));
+  padding: 1.7rem;
+  border: 0;
+  border-radius: var(--corner-large);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 70px var(--shade);
+}
+
+.load::backdrop {
+  background: var(--curtain);
+}
+
+.load h2 {
+  font-size: var(--text-heading);
+}
+
+.load-about {
+  margin: 0.4rem 0 1.2rem;
+  color: var(--soft-ink);
+}
+
+.load input {
+  width: 100%;
+  margin: 0.4rem 0 1rem;
+}
+
+.load ::file-selector-button {
+  margin-right: 0.7rem;
+  padding: 0.25rem 0.7rem;
+  border: 0;
+  border-radius: var(--corner-small);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.load-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.load-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.load-results li {
+  display: grid;
+  align-content: start;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--corner);
+  background: var(--raised);
+  font-size: var(--text-label);
+}
+
+.load-results strong {
+  font-size: var(--text-heading);
+  line-height: 1.3;
+}
+
+.load-results small {
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+  line-height: 1.35;
+}

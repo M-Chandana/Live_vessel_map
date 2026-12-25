@@ -1,0 +1,98 @@
+/* One vessel, in place of the list. */
+.details {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.7rem 1rem 1.1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+
+.back {
+  margin-left: -0.5rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.4rem;
+  background: none;
+  color: var(--link);
+  font-size: var(--text-label);
+}
+
+.details h2 {
+  margin-top: 0.35rem;
+  font-size: var(--text-heading);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+  font-weight: 600;
+}
+
+/* What the vessel said, two by two. */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.facts div {
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: var(--corner);
+  background: var(--raised);
+}
+
+.facts dt {
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+}
+
+.facts dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts small {
+  display: block;
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+  font-weight: 400;
+}
+
+.silences {
+  margin-top: 1rem;
+}
+
+.silences h3 {
+  font-size: var(--text-label);
+}
+
+.silences li {
+  font-variant-numeric: tabular-nums;
+}
+
+.silences .note {
+  margin-top: 0.2rem;
+  font-size: var(--text-note);
+}
+
+/* Low laptop screens */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 820px) {
+  .details {
+    padding-top: 0.4rem;
+  }
+
+  .status {
+    margin: 0.4rem 0;
+  }
+
+  .facts {
+    margin-top: 0.5rem;
+  }
+
+  .facts div {
+    padding-block: 0.3rem 0.35rem;
+  }
+}

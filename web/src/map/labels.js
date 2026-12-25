@@ -13,7 +13,12 @@ export function placeLabels(items, first) {
   const placed = new Map();
   const boxes = [];
 
-  const box = ({ x, y, text }) => ({ left: x + LABEL_LEFT, right: x + LABEL_LEFT + labelWidth(text), top: y - HALF_HEIGHT, bottom: y + HALF_HEIGHT });
+  const box = ({ x, y, text }) => ({
+    left: x + LABEL_LEFT,
+    right: x + LABEL_LEFT + labelWidth(text),
+    top: y - HALF_HEIGHT,
+    bottom: y + HALF_HEIGHT,
+  });
   const coversLabel = (a) => boxes.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
   const coversMarker = (a) => items.some(({ x, y }) =>
     x > a.left - MARKER_RADIUS && x < a.right + MARKER_RADIUS && y > a.top - MARKER_RADIUS && y < a.bottom + MARKER_RADIUS);

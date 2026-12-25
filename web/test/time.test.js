@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addSeconds, clockText, dateText, keepInRange, readJump, readTime } from '../src/text/time.js';
+import { addSeconds, clockText, dateText, keepInRange, momentText, readJump, readTime } from '../src/text/time.js';
 
 const range = { from: '2023-01-01T00:00:00Z', to: '2023-01-01T00:59:59Z' };
 const at = '2023-01-01T00:10:00Z';
@@ -9,6 +9,11 @@ test('times are shown in UTC, whatever zone the computer uses', () => {
   assert.equal(clockText('2023-01-01T00:40:07Z'), '00:40:07');
   assert.equal(dateText('2023-01-01T23:59:59Z'), '1 January 2023');
   assert.equal(addSeconds('2023-01-01T23:59:59Z', 1), '2023-01-02T00:00:00Z');
+});
+
+test('the day is written only if the data covers more than one', () => {
+  assert.equal(momentText(at, range), '00:10:00');
+  assert.equal(momentText(at, { ...range, to: '2023-01-02T00:10:00Z' }), '00:10:00 on 1 January');
 });
 
 test('a full time is read as UTC, with or without the Z', () => {

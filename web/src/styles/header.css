@@ -1,0 +1,130 @@
+/* The menu. First as a bar above the page, then for wide screens beside the page. */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  min-height: 3.7rem;
+  padding: 0.4rem var(--gap) 0;
+}
+
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-name svg {
+  flex: none;
+  width: 2.2rem;
+}
+
+.site-name rect {
+  fill: var(--accent);
+}
+
+.site-name path {
+  fill: var(--on-accent);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--corner);
+  background: none;
+  color: var(--soft-ink);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu-item:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.menu-item[aria-current] {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.menu-item[aria-current] .icon {
+  color: var(--link);
+}
+
+.load-open {
+  margin-left: auto;
+}
+
+/* Phones: the name and the file button first, the pages below. */
+@media (max-width: 760px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-header nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+/* Wide screens: a slim column that stays in sight. */
+@media (min-width: 1100px) and (min-height: 481px) {
+  #root {
+    display: grid;
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.6rem;
+    height: 100dvh;
+    padding: 0.9rem 0 0.9rem var(--gap);
+  }
+
+  .site-name {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--text-note);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .site-name svg {
+    width: 2.5rem;
+  }
+
+  .site-header nav {
+    flex-direction: column;
+  }
+
+  .menu-item {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.65rem 0.2rem 0.55rem;
+    font-size: var(--text-note);
+  }
+
+  .menu-item .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .load-open {
+    margin: auto 0 0;
+  }
+}

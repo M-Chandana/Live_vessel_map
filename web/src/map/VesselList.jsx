@@ -1,26 +1,32 @@
+import '../styles/vessel-list.css';
 import { memo, useMemo, useState } from 'react';
-import { countText, nameText, STATUS_TEXT } from '../text/words.js';
-import { countRows, filterRows, vesselRows } from './vesselRows.js';
+import Mark from '../components/Mark.jsx';
+import { countText, nameText } from '../text/words.js';
+import { filterRows, vesselRows } from './vesselRows.js';
 
-const FILTERS = [['current', STATUS_TEXT.current], ['outOfDate', STATUS_TEXT.outOfDate], ['notShown', STATUS_TEXT.notShown], ['all', 'All']];
+// The places where the keyboard can go on.
+const TITLE_ID = 'vessels-title';
+const rowId = (mmsi) => `vessel-${mmsi}`;
 
-// The counts, which also filter the list, the search box and the list itself.
-export default function VesselList({ vessels, notShown, selected, onSelect }) {
-  const [status, setStatus] = useState('all');
+// All vessels as text. `kind` is the tile that is pressed above the map. While one vessel is open,
+// the list is hidden but keeps its search and its place.
+export default function VesselList({ vessels, notShown, kind, hidden, onKind, onSelect }) {
   const [search, setSearch] = useState('');
   const rows = useMemo(() => vesselRows(vessels, notShown), [vessels, notShown]);
-  const counts = useMemo(() => countRows(rows), [rows]);
-  const found = filterRows(rows, { status, search });
+  const found = filterRows(rows, { kind, search });
+
+  // The button goes away when it is pressed, so the keyboard goes on from the title.
+  function showAll() {
+    onKind('all');
+    document.getElementById(TITLE_ID).focus();
+  }
 
   return (
-    <section className="vessels" aria-label="Vessels">
-      <div className="counts" role="group" aria-label="Show in the list">
-        {FILTERS.map(([value, label]) => (
-          <button key={value} type="button" className={`count count-${value}`} aria-pressed={status === value} onClick={() => setStatus(value)}>
-            <strong>{countText(counts[value])}</strong> {label}
-          </button>
-        ))}
-      </div>
+    <section className="vessels" aria-label="Vessels" hidden={hidden}>
+      <header>
+        <h2 id={TITLE_ID} tabIndex={-1}>{titleOf(found.length, rows.length)}</h2>
+        {kind !== 'all' && <button type="button" onClick={showAll}>Show all</button>}
+      </header>
       <input
         type="search"
         className="search"
@@ -29,25 +35,33 @@ export default function VesselList({ vessels, notShown, selected, onSelect }) {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
+      <p className="list-head" aria-hidden="true"><span>Name and number</span><span>Status</span><span>Last report</span></p>
       {found.length === 0 && <p className="empty">{rows.length === 0 ? 'No vessels yet.' : 'No vessel matches.'}</p>}
       <ul className="rows">
-        {found.map((row) => (
-          <VesselRow key={row.mmsi} {...row} selected={row.mmsi === selected} onSelect={onSelect} />
-        ))}
+        {found.map((row) => <VesselRow key={row.mmsi} {...row} onSelect={onSelect} />)}
       </ul>
     </section>
   );
 }
 
+function titleOf(found, all) {
+  if (all === 0) return 'Vessels';
+  return found === all ? `All ${countText(all)} vessels` : `${countText(found)} of ${countText(all)} vessels`;
+}
+
+// Moves the keyboard to the row of a vessel, or to the title when the search or a tile hides that row.
+export function focusRow(mmsi) {
+  (document.getElementById(rowId(mmsi)) ?? document.getElementById(TITLE_ID)).focus();
+}
+
 // Memoised: each second only the few rows whose text changed are drawn again.
-const VesselRow = memo(function VesselRow({ mmsi, name, status, note, selected, onSelect }) {
+const VesselRow = memo(function VesselRow({ mmsi, name, mark, label, note, onSelect }) {
   return (
     <li>
-      <button type="button" className="row" aria-pressed={selected} onClick={() => onSelect(mmsi)}>
-        <span className={`dot dot-${status}`} aria-hidden="true" />
-        <span className="row-name">{nameText(name)}</span>
-        <span className="row-number">{mmsi}</span>
-        <span className="row-status">{STATUS_TEXT[status]}, {note}</span>
+      <button type="button" id={rowId(mmsi)} className="row" onClick={() => onSelect(mmsi)}>
+        <span className="row-vessel"><strong>{nameText(name)}</strong> <span>{mmsi}</span></span>
+        <span className="row-status"><Mark type={mark} />{label}</span>
+        <span className="row-note">{note}</span>
       </button>
     </li>
   );

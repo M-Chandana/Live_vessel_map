@@ -10,6 +10,12 @@ export const addSeconds = (time, seconds) => toTime(Date.parse(time) + seconds *
 export const secondsBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / 1000;
 export const clockText = (time) => time.slice(11, 19);
 export const dateText = (time) => DATE.format(Date.parse(time));
+export const dayText = (time) => dateText(time).replace(/ \d{4}$/, '');
+
+// A clock time, with the day as well if the data covers more than one day.
+export function momentText(time, range) {
+  return dateText(range.from) === dateText(range.to) ? clockText(time) : `${clockText(time)} on ${dayText(time)}`;
+}
 
 function rangeText({ from, to }) {
   if (dateText(from) === dateText(to)) return `${clockText(from)} to ${clockText(to)} UTC on ${dateText(from)}`;

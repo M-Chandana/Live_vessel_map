@@ -1,0 +1,256 @@
+/* Play, the clock, the timeline, "Go to time" and the speed. */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem 1.7rem;
+  padding: 0.8rem 1.1rem 0.7rem;
+  border-radius: var(--corner-large);
+  background: var(--surface);
+}
+
+.play {
+  min-width: 7.4rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--corner);
+}
+
+.play svg {
+  width: 1.15rem;
+  fill: currentColor;
+}
+
+.clock {
+  display: grid;
+  white-space: nowrap;
+}
+
+.clock-time {
+  font-size: var(--text-number);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-time abbr {
+  color: var(--soft-ink);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.clock-date {
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+}
+
+/* The timeline. The slider's handle never leaves the track, so everything drawn beside it starts and
+   ends half a handle further in. Silences are amber, like a vessel that is out of date. */
+.timeline {
+  --handle: 18px;
+  position: relative;
+  flex: 1;
+  min-width: 12rem;
+  padding-top: 0.6rem;
+}
+
+.track,
+.time-marks {
+  position: relative;
+  margin: 0 calc(var(--handle) / 2);
+}
+
+.track {
+  height: 8px;
+  border-radius: var(--corner-round);
+  background: var(--line);
+}
+
+.track-played {
+  height: 100%;
+  border-radius: var(--corner-round);
+  background: var(--running);
+}
+
+.track-silence {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  min-width: 3px;
+  border: solid var(--out-of-date);
+  border-width: 0 2px;
+  background: repeating-linear-gradient(-45deg, var(--out-of-date) 0 2px, var(--surface) 2px 7px);
+}
+
+.timeline input {
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.timeline input::-webkit-slider-runnable-track {
+  height: 8px;
+}
+
+.timeline input::-webkit-slider-thumb {
+  width: var(--handle);
+  height: 24px;
+  margin-top: -8px;
+  border: 3px solid var(--surface);
+  border-radius: var(--corner-round);
+  background: var(--ink);
+  appearance: none;
+}
+
+.timeline input::-moz-range-track {
+  height: 8px;
+  background: none;
+}
+
+.timeline input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--handle);
+  height: 24px;
+  border: 3px solid var(--surface);
+  border-radius: var(--corner-round);
+  background: var(--ink);
+}
+
+.time-marks {
+  height: 1.6rem;
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-marks span {
+  position: absolute;
+  top: 0.45rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.jump {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-label);
+}
+
+.jump input {
+  width: 5.2rem;
+}
+
+.field-error {
+  position: absolute;
+  z-index: 1002;
+  right: 0;
+  bottom: calc(100% + 0.7rem);
+  width: 18rem;
+  box-shadow: 0 8px 26px var(--shade);
+}
+
+/* The two speeds look like one switch. */
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-label);
+}
+
+.speed-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--corner);
+  background: var(--page);
+}
+
+.speed button {
+  min-width: 3rem;
+  padding-block: 0.35rem;
+  background: none;
+  color: var(--soft-ink);
+}
+
+.speed button[aria-pressed='true'],
+.speed button[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* Smaller laptops and tablets: the timeline gets a row of its own. */
+@media (max-width: 1150px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .timeline {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .jump {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 760px), (max-height: 480px) {
+  .controls {
+    gap: 0.6rem 0.9rem;
+    margin: 0 calc(-1 * var(--gap)) calc(-1 * var(--gap));
+    border-radius: var(--corner-large) var(--corner-large) 0 0;
+    box-shadow: 0 -8px 26px var(--shade);
+  }
+
+  .play {
+    min-width: 6.4rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .jump,
+  .speed {
+    order: 2;
+  }
+
+  .jump {
+    margin: 0;
+  }
+
+  .field-error {
+    right: auto;
+    left: 0;
+  }
+
+  .speed {
+    margin-left: auto;
+  }
+
+  .speed > span {
+    display: none;
+  }
+
+  .speed button {
+    min-width: 2.6rem;
+  }
+}
+
+/* Low laptop screens */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 820px) {
+  .controls {
+    padding-block: 0.45rem 0.3rem;
+  }
+
+  .play {
+    padding-block: 0.55rem;
+  }
+}

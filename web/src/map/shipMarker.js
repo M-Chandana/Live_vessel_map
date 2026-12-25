@@ -1,14 +1,16 @@
 import L from 'leaflet';
+import { COLOURS } from './colours.js';
 import { LABEL_LEFT, labelWidth } from './labels.js';
 
-const LABEL_FONT = '600 12px system-ui, "Segoe UI", sans-serif';
+const LABEL_FONT = '600 12px "IBM Plex Sans", system-ui, sans-serif';
+const FAINT = 0.22; // How much is left of a vessel of another kind than the tile that is pressed.
+const SELECTION_GAP = 6; // Between the open vessel and the white ring around it.
 
-export const COLOURS = { current: '#0b57d0', outOfDate: '#4b5563', edge: '#ffffff', selected: '#d9480f' };
-
-// One vessel on the canvas: an arrow, a dot, or a hollow ring when out of date.
+// One vessel on the canvas: an arrow, a diamond if it moves but did not say where to, a dot if it does
+// not move, or a hollow ring when out of date.
 // Leaflet's circle marker does the positioning and the clicking; only the drawing is different.
 export const ShipMarker = L.CircleMarker.extend({
-  options: { radius: 7, weight: 2, outOfDate: false, direction: null, label: '', selected: false },
+  options: { radius: 7, weight: 2, mark: undefined, direction: null, label: '', selected: false, faint: false },
 
   // Leaflet redraws only this rectangle, so it has to include the label. Twice the usual width
   // leaves room for wide letters.
@@ -21,27 +23,30 @@ export const ShipMarker = L.CircleMarker.extend({
   _updatePath() {
     if (!this._renderer._drawing || this._empty()) return;
     const ctx = this._renderer._ctx;
-    const { outOfDate, direction, label, selected } = this.options;
+    const { mark, direction, label, selected, faint } = this.options;
     ctx.save();
     ctx.translate(this._point.x, this._point.y);
+    if (faint) ctx.globalAlpha = FAINT;
     if (selected) drawSelection(ctx, this._radius);
-    if (outOfDate) drawRing(ctx, this._radius);
-    else if (direction === null) drawDot(ctx, this._radius - 1.5);
+    if (mark === 'outOfDate') drawRing(ctx, this._radius);
+    else if (mark === 'still') drawDot(ctx, this._radius - 1.5);
+    else if (direction === null) drawDiamond(ctx, this._radius);
     else drawArrow(ctx, this._radius, direction);
-    if (label) drawLabel(ctx, label);
+    const left = selected ? this._radius + SELECTION_GAP + 6 : LABEL_LEFT;
+    if (label) drawLabel(ctx, { text: label, left, colour: mark === 'outOfDate' ? COLOURS.outOfDate : COLOURS.ink });
     ctx.restore();
   },
 });
 
 function drawSelection(ctx, radius) {
   ctx.beginPath();
-  ctx.arc(0, 0, radius + 6, 0, 2 * Math.PI);
+  ctx.arc(0, 0, radius + SELECTION_GAP, 0, 2 * Math.PI);
   ctx.strokeStyle = COLOURS.selected;
   ctx.lineWidth = 3;
   ctx.stroke();
 }
 
-// White inside, so the ring stays visible on top of other vessels and any background.
+// Dark inside, so the ring stays visible on top of other vessels and any background.
 function drawRing(ctx, radius) {
   ctx.beginPath();
   ctx.arc(0, 0, radius - 1.5, 0, 2 * Math.PI);
@@ -55,19 +60,29 @@ function drawRing(ctx, radius) {
   ctx.stroke();
 }
 
-function fillWithEdge(ctx) {
+function fillWithEdge(ctx, colour) {
   ctx.lineJoin = 'round';
   ctx.strokeStyle = COLOURS.edge;
   ctx.lineWidth = 2.5;
   ctx.stroke();
-  ctx.fillStyle = COLOURS.current;
+  ctx.fillStyle = colour;
   ctx.fill();
 }
 
 function drawDot(ctx, radius) {
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, 2 * Math.PI);
-  fillWithEdge(ctx);
+  fillWithEdge(ctx, COLOURS.still);
+}
+
+function drawDiamond(ctx, radius) {
+  ctx.beginPath();
+  ctx.moveTo(0, -radius);
+  ctx.lineTo(radius, 0);
+  ctx.lineTo(0, radius);
+  ctx.lineTo(-radius, 0);
+  ctx.closePath();
+  fillWithEdge(ctx, COLOURS.moving);
 }
 
 function drawArrow(ctx, radius, degrees) {
@@ -79,17 +94,17 @@ function drawArrow(ctx, radius, degrees) {
   ctx.lineTo(0, radius - 4);
   ctx.lineTo(-radius, radius);
   ctx.closePath();
-  fillWithEdge(ctx);
+  fillWithEdge(ctx, COLOURS.moving);
   ctx.restore();
 }
 
-function drawLabel(ctx, text) {
+function drawLabel(ctx, { text, left, colour }) {
   ctx.font = LABEL_FONT;
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = COLOURS.edge;
   ctx.lineWidth = 4;
-  ctx.strokeText(text, LABEL_LEFT, 0);
-  ctx.fillStyle = '#1f2937';
-  ctx.fillText(text, LABEL_LEFT, 0);
+  ctx.strokeText(text, left, 0);
+  ctx.fillStyle = colour;
+  ctx.fillText(text, left, 0);
 }

@@ -1,30 +1,36 @@
-import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import '../styles/map.css';
+import L from 'leaflet';
 import { useEffect, useRef } from 'react';
-import { addTiles } from './tiles.js';
+import Icon from '../components/Icon.jsx';
+import { addBackground } from './background.js';
 import { createVesselLayer } from './vesselLayer.js';
 
 const HOUSTON = [[29.2, -95.3], [29.9, -94.5]]; // Shown until the first vessels arrive.
 const CLOSE_ZOOM = 13;
 
-// `focus` is { mmsi } for the vessel to centre. A new object centres it again.
-export default function VesselMap({ vessels, ready, selected, focus, onSelect, onTiles }) {
+// Joins React and Leaflet. React says what to show, and Leaflet draws it and moves the map.
+// `kind` is the tile that is pressed. `focus` is { mmsi } for the vessel to put in the middle. A new
+// object does that again.
+export default function VesselMap({ vessels, ready, kind, selected, focus, onSelect, onBackground }) {
   const box = useRef(null);
   const mapRef = useRef(null);
   const layerRef = useRef(null);
-  const latest = useRef(null);
+  const latest = useRef(null); // What Leaflet's own events need to know.
   const fitted = useRef(false);
   const centred = useRef(null);
-  latest.current = { vessels, selected, onSelect, onTiles };
+  latest.current = { vessels, kind, selected, onSelect, onBackground };
 
+  // Makes the map once, and takes it away with the page.
   useEffect(() => {
-    const map = L.map(box.current, { zoomSnap: 0.5 }).fitBounds(HOUSTON);
+    const wantsLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const map = L.map(box.current, { zoomSnap: 0.5, zoomAnimation: !wantsLessMotion }).fitBounds(HOUSTON);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.control.scale({ position: 'bottomright' }).addTo(map);
-    addTiles(map, (available) => latest.current.onTiles(available));
+    const scale = L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 60 }).addTo(map);
+    scale.getContainer().title = 'Map scale: the line is as long as this distance on the map.';
+    addBackground(map, (available) => latest.current.onBackground(available));
     const layer = createVesselLayer(map, (mmsi) => latest.current.onSelect(mmsi));
-    // How many labels fit depends on the zoom.
-    map.on('zoomend', () => layer.update(latest.current.vessels, latest.current.selected));
+    map.on('zoomend', () => layer.update(latest.current.vessels, latest.current)); // More labels fit when zoomed in.
     const resized = new ResizeObserver(() => map.invalidateSize());
     resized.observe(box.current);
     mapRef.current = map;
@@ -37,10 +43,12 @@ export default function VesselMap({ vessels, ready, selected, focus, onSelect, o
     };
   }, []);
 
+  // Draws the vessels again when the replay brings something new, or the reader chooses something.
   useEffect(() => {
-    layerRef.current.update(vessels, selected);
-  }, [vessels, selected]);
+    layerRef.current.update(vessels, { selected, kind });
+  }, [vessels, selected, kind]);
 
+  // Shows the whole area once, when the first vessels arrive.
   useEffect(() => {
     if (!ready || vessels.size === 0 || fitted.current) return;
     fitted.current = true;
@@ -60,13 +68,18 @@ export default function VesselMap({ vessels, ready, selected, focus, onSelect, o
     <>
       <div ref={box} className="map" role="region" aria-label="Map of vessels. The vessel list has the same information as text." />
       <button type="button" className="show-all" disabled={vessels.size === 0} onClick={() => showAll(mapRef.current, vessels)}>
+        <Icon name="wholeArea" />
         Show all vessels
       </button>
     </>
   );
 }
 
+// On a phone, the buttons above and the path key and scale below take the whole width of the map, so
+// the vessels get their place in between. A very low map has no room for that.
 function showAll(map, vessels) {
   const positions = [...vessels.values()].map(({ latitude, longitude }) => [latitude, longitude]);
-  map.fitBounds(positions, { padding: [24, 24], maxZoom: CLOSE_ZOOM, animate: false });
+  const { x: width, y: height } = map.getSize();
+  const [above, below] = width < 500 && height > 220 ? [46, 62] : [24, 24];
+  map.fitBounds(positions, { paddingTopLeft: [24, above], paddingBottomRight: [24, below], maxZoom: CLOSE_ZOOM, animate: false });
 }

@@ -1,0 +1,174 @@
+/* One number with its name and meaning, and the explanation that opens beside any "i" button. */
+.tiles {
+  display: grid;
+  gap: var(--gap);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  anchor-name: --tile;
+  anchor-scope: --tile;
+}
+
+.tile-action {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+  gap: 0.1rem 0.75rem;
+  padding: 0.6rem 0.95rem 0.65rem;
+  border-radius: var(--corner);
+  background: var(--surface);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.tile-action:hover {
+  background: var(--raised);
+}
+
+.tile-action[aria-pressed='true'] {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1.5px var(--running);
+}
+
+.tile-label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1.5rem; /* Room for the "i". */
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.tile-value {
+  font-size: var(--text-number);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tile-meaning {
+  color: var(--soft-ink);
+  font-size: var(--text-note);
+  line-height: 1.3;
+}
+
+/* Phones: smaller, so that more of them fit on the screen. */
+@media (max-width: 760px) {
+  .tile-action {
+    padding: 0.4rem 0.75rem 0.45rem;
+  }
+}
+
+/* Low laptop screens: the name and the meaning stand beside the number, which leaves more room for
+   the map. A narrower window has no room for that. */
+@media (min-width: 1240px) and (min-height: 620px) and (max-height: 820px) {
+  .fleet .tile-action {
+    grid-template-rows: auto auto;
+    row-gap: 0;
+    padding-block: 0.45rem;
+  }
+
+  .fleet .tile-value {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .fleet .tile-label {
+    grid-area: 1 / 2;
+  }
+
+  .fleet .tile-meaning {
+    grid-area: 2 / 2;
+  }
+
+  /* The bar moves beside the text below it. */
+  .fleet .tile:first-child .tile-meaning {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .fleet .shares {
+    flex: 1;
+    margin: 0;
+  }
+}
+
+.explain {
+  position: relative;
+  padding: 0.2rem;
+  border-radius: var(--corner-round);
+  background: none;
+  color: var(--soft-ink);
+}
+
+/* Easier to hit with a finger: the edge around it works as well. */
+.explain::after {
+  content: '';
+  position: absolute;
+  inset: -0.4rem;
+}
+
+.explain:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.explain .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.tile .explain {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+}
+
+/* The browser puts it below its button, or on another side where there is more room. A browser that
+   cannot do that shows it in the middle of the screen. */
+.explanation {
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.9rem 1.05rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--corner);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: 400;
+  text-align: left;
+  box-shadow: 0 18px 50px var(--shade);
+}
+
+/* The explanation of a tile opens below the whole tile, and so it covers no other number. */
+.tile .explanation {
+  position-anchor: --tile;
+  position-area: bottom span-left;
+  margin-top: 0.4rem;
+}
+
+.explanation strong {
+  font-size: var(--text-title);
+}
+
+.explanation p {
+  margin-top: 0.45rem;
+}
+
+/* On a phone it lies at the bottom of the screen. */
+@media (max-width: 760px) {
+  .explanation,
+  .tile .explanation {
+    position-area: none;
+    inset: auto 1rem 1rem;
+    width: auto;
+    margin: 0;
+  }
+}

@@ -1,82 +1,198 @@
+/* Plain elements, buttons, boxes to type in, and the small signs. Used on every page. */
 :root {
-  --ink: #17212e;
-  --soft-ink: #4b5563;
-  --line: #d5dce5;
-  --paper: #ffffff;
-  --page: #f2f5f9;
-  --navy: #0d2338;
-  --blue: #0b57d0; /* The same blue as current vessels. */
-  --grey: #4b5563; /* The same grey as vessels that are out of date. */
-  --amber: #8a4b00;
-  --amber-paper: #fff4dc;
-  --red: #a61b1b;
-  --red-paper: #fdeceb;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.45;
+  color-scheme: dark;
+  font: var(--text-ordinary)/1.5 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--page);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
-ul { list-style: none; }
-button, input { font: inherit; color: inherit; }
-abbr { text-decoration: none; }
-a { color: var(--blue); }
-
-button {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #8793a3;
-  border-radius: 6px;
-  background: var(--paper);
-  cursor: pointer;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-button:hover:not(:disabled) { background: #e8eef7; }
-button:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }
-input { padding: 0.4rem 0.6rem; border: 1px solid #8793a3; border-radius: 6px; background: var(--paper); }
-.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
-.primary:hover:not(:disabled) { background: #0946a8; }
 
-:focus-visible { outline: 3px solid #d9480f; outline-offset: 2px; }
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+abbr {
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--selected);
+  outline-offset: 2px;
+}
 
 /* For screen readers only. */
-.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.25rem;
-  padding: 0.5rem 1rem;
-  background: var(--navy);
-  color: #fff;
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.site-name { font-size: 1.1rem; font-weight: 700; }
-.site-name span { margin-left: 0.5rem; font-size: 0.875rem; font-weight: 400; color: #c3d0de; }
-.site-header nav { display: flex; gap: 0.25rem; margin-left: auto; }
-.site-header nav a { padding: 0.35rem 0.75rem; border-radius: 6px; color: #fff; text-decoration: none; }
-.site-header nav a:hover { background: #24405c; }
-.site-header nav a[aria-current] { background: #fff; color: var(--navy); font-weight: 600; }
-.site-header :focus-visible { outline-color: #ffb27a; }
-.load-open { background: transparent; border-color: #8fa5bb; }
-.load-open:hover:not(:disabled) { background: #24405c; }
 
-.load { width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem; border: 0; border-radius: 10px; color: var(--ink); }
-.load::backdrop { background: rgb(13 35 56 / 55%); }
-.load h2 { margin-bottom: 0.75rem; font-size: 1.2rem; }
-.load input { width: 100%; margin: 0.35rem 0 0.9rem; }
-.load ::file-selector-button { margin-right: 0.6rem; font: inherit; }
-.load-buttons { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
-.load-error { padding: 0.6rem 0.75rem; border-left: 4px solid var(--red); background: var(--red-paper); overflow-wrap: anywhere; }
-.load table { width: 100%; border-collapse: collapse; }
-.load th, .load td { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--line); text-align: left; }
-.load .number { font-weight: 700; text-align: right; padding-right: 0.9rem; }
+/* Buttons and boxes to type in */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
 
-@media (max-width: 760px) {
-  .site-name span { display: none; }
-  .site-name { font-size: 1rem; width: 100%; }
-  .site-header nav { margin-left: 0; }
-  .load-open { margin-left: auto; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: var(--corner-small);
+  background: var(--raised);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition: background-color 0.12s;
+  }
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+input {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--corner-small);
+  background: var(--page);
+}
+
+input::placeholder {
+  color: var(--soft-ink);
+  opacity: 1;
+}
+
+.icon {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The small signs. The shapes differ too, so nobody has to tell the colours apart. */
+.mark {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mark-moving {
+  fill: var(--moving);
+}
+
+.mark-still {
+  fill: var(--still);
+}
+
+.mark-outOfDate {
+  fill: none;
+  stroke: var(--out-of-date);
+  stroke-width: 3.4;
+}
+
+.mark-notShown {
+  stroke: var(--not-shown);
+  stroke-width: 3.4;
+}
+
+.mark-copies {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.mark-path {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 3;
+}
+
+/* Text that explains something next to it. */
+.note {
+  color: var(--soft-ink);
+  font-size: var(--text-label);
+}
+
+/* A message that needs attention: old positions, or something that failed. */
+.warning,
+.error {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--out-of-date);
+  border-radius: var(--corner-small);
+  background: var(--warning-paper);
+  font-size: var(--text-label);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  border-color: var(--error);
+  background: var(--error-paper);
 }

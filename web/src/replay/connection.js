@@ -11,6 +11,7 @@ export function createReplay({ openSocket, at = null }) {
   // `target` is a time asked for but not on screen yet. `problem` is the last error from the server.
   let state = { ...EMPTY_VIEW, status: 'connecting', target: at, problem: null };
   let socket = null;
+  let requested = null; // The time in the address of the current connection.
   let latestJump = 0;
   let failures = 0;
   let retryTimer = null;
@@ -29,6 +30,7 @@ export function createReplay({ openSocket, at = null }) {
     const query = new URLSearchParams();
     const time = state.target ?? state.at;
     if (time) query.set('at', time);
+    requested = time;
     if (state.rate !== 1) query.set('rate', state.rate);
     if (!state.playing) query.set('paused', 'true');
     latestJump = 0; // The server counts from 0 on every connection.
@@ -56,9 +58,14 @@ export function createReplay({ openSocket, at = null }) {
     const view = applyMessage(state, message, latestJump);
     if (!isAnswer) return update(view);
 
+    // A jump asked for while this connection was being made is not in its address.
+    const missed = state.status !== 'open' && state.target !== requested ? state.target : null;
     failures = 0;
     update({ ...view, status: 'open', target: jumpWaiting ? state.target : null, problem: null });
-    if (chooseOpening && view.range) {
+    if (missed) {
+      chooseOpening = false;
+      jump(missed);
+    } else if (chooseOpening && view.range) {
       chooseOpening = false;
       jump(addSeconds(view.range.from, OPENING_SECONDS));
     }

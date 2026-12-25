@@ -1,0 +1,73 @@
+/* Every colour, letter size and corner of the website. Change one here, and all pages follow. Only
+   the signs on the map cannot read this file: their colours are in map/colours.js, and the letters
+   beside them in map/shipMarker.js.
+
+   The idea is a ship's bridge at night: calm navy surfaces, one electric blue for what can be
+   pressed, and bright marks that each have one meaning. */
+:root {
+  /* Surfaces, from the back to the front. */
+  --page: #0a1222;
+  --surface: #111c31;
+  --raised: #1a2a45;
+  --hover: #223658;
+  --water: #0f2f5c; /* Behind the pictures of the map. */
+  --glass: rgb(10 18 34 / 90%); /* On top of the map. */
+  --shade: rgb(0 0 0 / 50%); /* The shadow under what lies on top. */
+  --curtain: rgb(3 8 18 / 74%); /* Over the page while a window is open. */
+
+  /* Lines. */
+  --line: #24344f; /* Between two things. */
+  --edge: #6079a3; /* Around a box to type in. */
+
+  /* Text. */
+  --ink: #f2f6fd;
+  --soft-ink: #a9b8d2;
+  --link: #8dbdff;
+
+  /* What can be pressed, and what is running. White text on the accent is easy to read. */
+  --accent: #2563eb;
+  --accent-hover: #1d55d0;
+  --on-accent: #ffffff;
+  --running: #4d8bff;
+
+  /* The meanings. A test compares them with the colours on the map. */
+  --moving: #2db888;
+  --still: #5b9df0;
+  --out-of-date: #f6b23c;
+  --not-shown: #c0c7d4;
+  --path: #a99af0;
+  --selected: #ffffff;
+
+  /* Messages. */
+  --warning-paper: #2f2718;
+  --error: #ff8b78;
+  --error-paper: #38222a;
+
+  /* Letters. Ordinary text is 15 pixels, unless the reader chose another size in the browser. The
+     others are measured from it: 1rem is one time that size. */
+  --text-ordinary: 93.75%;
+  --text-note: 0.8rem; /* Small print beside something. */
+  --text-label: 0.87rem; /* Names of things, and buttons. */
+  --text-title: 1rem; /* The title of a panel. */
+  --text-subheading: 1.1rem;
+  --text-heading: 1.45rem; /* Also the numbers inside a panel. */
+  --text-number: 1.95rem; /* The numbers of the tiles, and the clock. */
+  --text-page: 2.2rem; /* The title of a page. */
+
+  /* Corners: the bigger the thing, the rounder. */
+  --corner-small: 7px;
+  --corner: 10px;
+  --corner-large: 14px;
+  --corner-round: 99px; /* The ends of bars and handles. */
+
+  --gap: 0.7rem; /* Between two surfaces. */
+}
+
+/* Phones, and low laptop screens: the large letters are a little smaller. */
+@media (max-width: 760px), (max-height: 480px),
+  (min-width: 1100px) and (min-height: 620px) and (max-height: 820px) {
+  :root {
+    --text-heading: 1.3rem;
+    --text-number: 1.7rem;
+  }
+}

@@ -118,3 +118,16 @@ test('stopping does not connect again', () => {
   mock.timers.tick(60_000);
   assert.equal(sockets.length, 1);
 });
+
+test('a jump asked for while a new connection is being made is not lost', () => {
+  const socket = open({ at: at('00:20:00') });
+  socket.say('picture', at('00:20:00'), 0);
+  socket.close();
+  mock.timers.tick(1000);
+  replay.jump(at('00:50:00')); // The new connection already asked for 00:20.
+  sockets[1].say('picture', at('00:20:00'), 0);
+  assert.deepEqual(sockets[1].sent, [{ type: 'jump', at: at('00:50:00'), jump: 1 }]);
+  assert.equal(replay.getState().target, at('00:50:00'));
+  sockets[1].say('picture', at('00:50:00'), 1);
+  assert.deepEqual([replay.getState().at, replay.getState().target], [at('00:50:00'), null]);
+});
