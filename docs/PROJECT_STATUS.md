@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 25 December 2026
+Updated: 26 December 2026
 
 **Stage:** all parts of the product are built and measured, the scaling answers are written, and the code is on GitHub. The video remains.
 
@@ -75,7 +75,7 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 - 38 rules were broken on purpose, one at a time. For each of them a test fails.
 - Another hour (01:00 to 02:00, 18,669 rows), not used before, loaded without changes to the code. The vessel numbers at 01:30 match a separate count from the files: 677 on the map, 563 current.
 - The website was checked in Chrome at 17 screen sizes from 320 to 1920 pixels wide: nothing is cut off, nothing covers something else, and the map opens with every vessel in sight. It works in Firefox too. Every control works with the keyboard and has a name for screen readers.
-- With 12,894 vessels the browser drops from 60 to 20 frames a second at 10x, and 50 people opening a replay at the same moment overload the API. With the demo hour both are fine.
+- With 12,894 vessels the browser drops from 60 to between 13 and 21 frames a second at 10x, and 50 people opening a replay at the same moment overload the API. With the demo hour both are fine.
 
 ## How work is done
 

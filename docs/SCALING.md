@@ -1,6 +1,6 @@
 # Five scaling answers
 
-None of these changes are built. The numbers were measured on 24 December 2026 on a Dell Inspiron 14 5425 (Ryzen 5 5625U, 16 GB), with everything running in Docker on that one laptop. How they were measured is at the end.
+None of these changes are built. The numbers were measured on 24 and 25 December 2026 on a Dell Inspiron 14 5425 (Ryzen 5 5625U, 16 GB), with everything running in Docker on that one laptop. How they were measured is at the end.
 
 ## 1. A year of positions
 
@@ -35,7 +35,7 @@ I played one real hour of the whole country, 12,894 vessels, at 10x.
 |---|---|
 | Database | 4.5 ms to read ten seconds of reports |
 | Stream | 181 KB a second for one person |
-| Browser | From 60 down to **20 frames a second**, busy 80% of the time |
+| Browser | From 60 down to **13 to 21 frames a second** in three runs, busy 77 to 90% of the time |
 
 **The browser breaks first.** With my demo's 664 vessels it stays at 60. My page checks every vessel for every message. The first picture is also heavy: up to 5.4 MB. For 15,000 vessels, 181 × 15,000 / 12,894 = 211 KB a second.
 
@@ -101,6 +101,6 @@ Six late hours also make six hourly snapshots wrong. I would add new versions an
 - **The one-day table** is that hour copied 24 times, without its 6 exact copies, so it has 8,478,048 rows. Real days vary more. Each query ran twice with `EXPLAIN ANALYZE`, and both times are given.
 - **Table sizes** come from `pg_table_size` and `pg_indexes_size`. The 474 bytes were measured with 372,419 rows. The smaller demo has other text lengths and gives a slightly different number.
 - **Replays.** A small program opened the WebSocket connections and compared the time in each message with a real clock. It ran on the same laptop, so there was no network delay.
-- **Browser.** Chrome without a window, 1440 × 900, using the graphics chip, with all vessels in view, over 8 seconds. Without the graphics chip it was 3 frames a second. This was before the website became dark, and was not measured again.
+- **Browser.** Chrome without a window, 1440 × 900, using the graphics chip, with all vessels in view. Three runs of 8 seconds with the current website gave 13.3, 20.9 and 15.3 frames a second. Without the graphics chip it was 3 frames a second, measured before the new design.
 - **First picture.** 5.4 MB at 00:40. The 50 replays got 4.8 MB on average, because early pictures have shorter trails.
 - **Tiles.** 24 tiles seen while opening the map near Houston, 23.0 KB on average. Zoomed out to the whole country they were 13.1 KB.
