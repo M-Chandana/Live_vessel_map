@@ -21,7 +21,7 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | M5. Position at a time | Built, reviewed twice, findings fixed. See [API.md](API.md) |
 | M6. Replay stream | Built, reviewed twice, findings fixed. See [API.md](API.md) |
 | M7. Map, M8. Fault page | Built, redesigned twice and reviewed, findings fixed. See [WEBSITE.md](WEBSITE.md). Not tested yet with a new person |
-| M9. Hardening | Done on this laptop: fresh copy, another hour, broken rules, measurements. See [SCALING.md](SCALING.md). Not tested yet on another computer |
+| M9. Hardening | Done: fresh clone from GitHub, another hour, broken rules, measurements. See [SCALING.md](SCALING.md). GitHub also starts the project on its own Linux computer after every push |
 | M10. Submission | README, [code guide](CODE_GUIDE.md) and scaling answers written. The video is missing |
 
 ## Decisions

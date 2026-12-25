@@ -47,7 +47,7 @@ The ship with the wrong clock is **left off the map** and listed with the reason
 
 ## Tests
 
-Run `npm install`, then `npm test`. You need Node.js 24, version 24.15 or newer, and Docker must be running. The tests cover the cleaning rules, loading a file twice, and that jumping to 00:40 gives exactly the same picture as playing to it.
+Run `npm install`, then `npm test`. You need Node.js 24, version 24.15 or newer, and Docker must be running. The tests cover the cleaning rules, loading a file twice, and that jumping to 00:40 gives exactly the same picture as playing to it. GitHub runs them after every push, and also starts the project with the command above.
 
 ## What still fails
 

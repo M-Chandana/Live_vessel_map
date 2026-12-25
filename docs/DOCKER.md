@@ -1,6 +1,6 @@
 # Running with Docker
 
-**Status:** tested on 24 December 2026 with Docker Desktop 29.10.2 on Windows 11, from a fresh copy of the project with no `.env` file. It was ready after 44 seconds, with PostgreSQL and part of the build already downloaded. A first start also has to download them. Not yet tested in GitHub Codespaces or on another computer.
+**Status:** tested on 25 December 2026 with a fresh clone from GitHub and no `.env` file. It was ready after 29 seconds with Docker 29.10.2 on Windows 11, where PostgreSQL and part of the build were already downloaded, and after 33 seconds on GitHub's Linux computer. GitHub repeats that start after every push. A first start at home also has to download everything, which takes some minutes. Not yet tested in GitHub Codespaces.
 
 ## On your own computer
 
