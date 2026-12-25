@@ -1,12 +1,12 @@
 # Running with Docker
 
-**Status:** tested on 24 December 2026 with Docker Desktop 29.10.2 on Windows 11, from a fresh copy of the project with no `.env` file. All checks below passed. Not yet tested in GitHub Codespaces or on another computer.
+**Status:** tested on 24 December 2026 with Docker Desktop 29.10.2 on Windows 11, from a fresh copy of the project with no `.env` file. It was ready after 44 seconds, with PostgreSQL and part of the build already downloaded. A first start also has to download them. Not yet tested in GitHub Codespaces or on another computer.
 
 ## On your own computer
 
 1. Start Docker Desktop and wait until it says it is running.
 2. In the project folder, run `docker compose up`.
-3. Open http://localhost:8080.
+3. Open http://localhost:8080 when lines starting with `web-1` appear. The demo hour is loaded before that.
 
 After changing code, use `docker compose up --build` so the images are rebuilt.
 
@@ -38,6 +38,7 @@ Stop the codespace when finished, because running time uses the free allowance. 
 
 No `.env` file is needed. To change a setting, copy `.env.example` to `.env`.
 
+- `WEB_PORT` is the port of the website. Set another one if 8080 is already in use.
 - A random database password is created on first start and kept in the `db_secret` volume. It is not in the repository or in the logs.
 - Set `POSTGRES_*` values before the first start. Changing the user or database name later breaks the API's connection, and a changed password is ignored. To apply a change, run `docker compose down -v`, which deletes the data, and start again.
 - Do not remove only one of the two volumes. The password would stop matching the database.
@@ -80,5 +81,9 @@ curl -i http://localhost:8080/health
 ```
 
 Expected: check 2 prints exit code 0, check 3 returns 200 three times, check 4 prints 42, check 5 returns 503 and then 200, and check 6 returns 200.
+
+**If the demo file is missing**, the API stops and its log says: "the demo file is missing. It belongs at data/houston_2023-01-01T00.damaged.csv in the project folder", with the commands that bring it back. This was tested.
+
+Logs are limited to three files of 10 MB for each service. The API writes one line for each import, never the rows themselves.
 
 If something fails, `docker compose ps -a` and `docker compose logs` show which service and why.

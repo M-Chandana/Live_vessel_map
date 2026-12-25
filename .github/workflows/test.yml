@@ -1,0 +1,43 @@
+# Runs on GitHub for every push: all tests, then the same start that a new user makes.
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # Also stops when the first part of a pipe fails.
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start everything with one command
+        run: docker compose up -d --wait
+      - name: The website, the map data and the fault report answer
+        run: |
+          curl --fail --silent http://localhost:8080/ | grep --quiet 'Live Vessel Map'
+          curl --fail --silent 'http://localhost:8080/vessels?at=2023-01-01T00:40:00Z' | jq --exit-status '.vessels | length == 664'
+          curl --fail --silent http://localhost:8080/faults | jq --exit-status '[.scores[].caught] == [438, 1, 1]'
+      - name: Loading the demo file again adds nothing
+        run: |
+          curl --fail --silent --form file=@data/houston_2023-01-01T00.damaged.csv http://localhost:8080/imports | jq --exit-status '.added == 0'
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose logs

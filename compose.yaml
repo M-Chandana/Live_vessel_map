@@ -2,6 +2,15 @@
 # Works without a .env file. See docs/DOCKER.md.
 name: live-vessel-map
 
+# Docker keeps every log line for ever unless it is told to stop.
+x-limits: &limits
+  restart: on-failure:5
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
 services:
   # Runs once and exits. Stores the database password in a private volume,
   # creating a random one if POSTGRES_PASSWORD is not set.
@@ -33,7 +42,7 @@ services:
 
   db:
     image: postgres:17.12-alpine
-    restart: on-failure:5
+    <<: *limits
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-vessel_map}
       POSTGRES_USER: ${POSTGRES_USER:-vessel_map}
@@ -59,8 +68,9 @@ services:
     build:
       context: .
       dockerfile: api/Dockerfile
+    <<: *limits
     init: true
-    restart: on-failure:5
+    security_opt: ["no-new-privileges:true"]
     environment:
       API_HOST: 0.0.0.0
       API_PORT: "3000"
@@ -88,7 +98,8 @@ services:
     build:
       context: .
       dockerfile: web/Dockerfile
-    restart: on-failure:5
+    <<: *limits
+    security_opt: ["no-new-privileges:true"]
     # The only published port, and only on this computer.
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"
