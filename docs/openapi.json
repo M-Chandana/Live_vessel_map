@@ -228,6 +228,35 @@
         }
       }
     },
+    "/summary": {
+      "get": {
+        "summary": "Totals and activity",
+        "operationId": "getSummary",
+        "description": "What is loaded, and how many vessels were moving, not moving and out of date over the whole recording, by the same rules as the map.",
+        "responses": {
+          "200": {
+            "description": "The totals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Is the API running?",
@@ -574,6 +603,7 @@
         "required": [
           "at",
           "range",
+          "imports",
           "vessels",
           "notShown"
         ],
@@ -591,6 +621,11 @@
               }
             ],
             "description": "Null if no data is loaded."
+          },
+          "imports": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many files are loaded. When it changes, the faults may have changed too."
           },
           "vessels": {
             "type": "array",
@@ -696,6 +731,7 @@
           "name",
           "from",
           "to",
+          "dataStopsAt",
           "rows",
           "explanation",
           "planted"
@@ -735,6 +771,17 @@
               }
             ],
             "description": "Null if the vessel did not come back before the data stops."
+          },
+          "dataStopsAt": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the data stops, for a vessel that did not come back before then. Otherwise null."
           },
           "rows": {
             "type": "integer",
@@ -826,6 +873,75 @@
           },
           "error": {
             "type": "string"
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rows",
+          "marked",
+          "vessels",
+          "range",
+          "activity"
+        ],
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows kept in the database, with the marked ones"
+          },
+          "marked": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows kept but not used"
+          },
+          "vessels": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "range": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Range"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null if no data is loaded."
+          },
+          "activity": {
+            "type": "array",
+            "maxItems": 61,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at",
+                "moving",
+                "notMoving",
+                "outOfDate"
+              ],
+              "properties": {
+                "at": {
+                  "$ref": "#/components/schemas/Time"
+                },
+                "moving": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notMoving": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "outOfDate": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
           }
         }
       }

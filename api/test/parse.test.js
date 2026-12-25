@@ -48,6 +48,13 @@ test('unreadable rows are returned with line, reason and original text', () => {
   assert.equal(unreadable[5].original, 'too,short');
 });
 
+test('a time more than a day in the future is kept as unreadable, so it cannot stretch the timeline', () => {
+  const now = Date.parse('2023-01-01T00:00:00Z');
+  const { rows, unreadable } = parsePositionFile(Buffer.from(HEADER + row({ time: '2023-01-01T05:30:00' }) + row({ time: '2023-01-02T00:00:01' }) + row({ time: '2099-01-01T00:00:00' })), now);
+  assert.deepEqual(rows.map((r) => r.reportedAt), ['2023-01-01T05:30:00Z']);
+  assert.deepEqual(unreadable.map((r) => r.reason), ['time in the future', 'time in the future']);
+});
+
 test('text that is not UTF-8 is still read', () => {
   const { rows } = parsePositionFile(Buffer.from(HEADER + row({ name: 'CAF\xe9' }), 'latin1'));
   assert.equal(rows[0].name, 'CAF\xe9');

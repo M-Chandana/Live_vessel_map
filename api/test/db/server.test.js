@@ -24,7 +24,8 @@ before(async () => {
     env: { ...process.env, API_PORT: PORT, DEMO_FILE: fileURLToPath(dataUrl('.damaged.csv')), PLANTED_FILE: fileURLToPath(dataUrl('.planted-faults.json')) },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
-  for await (const text of server.stdout.setEncoding('utf8')) if (text.includes('listening')) break;
+  // The log is read to the end, because the program would stop if nobody took its lines.
+  await new Promise((resolve) => { server.stdout.setEncoding('utf8').on('data', (text) => { if (text.includes('listening')) resolve(); }); });
 });
 after(async () => {
   server.kill();
@@ -62,6 +63,7 @@ test('the answers are exactly what docs/openapi.json says', { timeout: 30_000 },
   await check('/faults', 200);
   await check('/faults?type=wrongTimeZone&mmsi=566969000', 200);
   await check('/faults?type=other', 400);
+  await check('/summary', 200);
   await check('/imports', 201, upload);
   await check('/imports', 200, upload);
   await check('/imports', 400, { method: 'POST', body: 'a,b\n1,2\n' });

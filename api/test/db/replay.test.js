@@ -178,6 +178,28 @@ test('a plain connection with no options receives positions, and other addresses
   assert.match(err.message, /404/);
 });
 
+test('over a real connection, reports come in order, none twice, none early, and 10x is ten times as fast', async () => {
+  const ws = new WebSocket(`${url}?rate=10&at=2023-01-01T00:30:00Z`);
+  const messages = [];
+  ws.on('message', (data) => messages.push({ ...JSON.parse(data), received: performance.now() }));
+  await new Promise((resolve) => { setTimeout(resolve, 3000); });
+  ws.close();
+
+  const [picture, ...steps] = messages;
+  assert.equal(picture.type, 'picture');
+  let previous = picture.at;
+  for (const { type, at, reports } of steps) {
+    assert.equal(type, 'reports');
+    const times = reports.map((report) => report.reportedAt);
+    assert.deepEqual(times, times.toSorted());
+    assert.ok(times.every((reported) => reported > previous && reported <= at), `${previous} to ${at}`);
+    previous = at;
+  }
+  const last = steps.at(-1);
+  const speed = (Date.parse(last.at) - Date.parse(picture.at)) / (last.received - picture.received);
+  assert.ok(speed > 9 && speed < 11, `${speed.toFixed(1)} times as fast`);
+});
+
 test('every open browser gets a new picture when a file is loaded', async () => {
   const ws = new WebSocket(`${url}?paused=true&at=2023-01-01T00:30:00Z`);
   const [first] = await once(ws, 'message');
@@ -185,7 +207,28 @@ test('every open browser gets a new picture when a file is loaded', async () => 
   const [second] = await once(ws, 'message');
   assert.deepEqual(JSON.parse(second), JSON.parse(first));
   assert.equal(JSON.parse(second).at, '2023-01-01T00:30:00Z');
+  assert.equal(JSON.parse(second).imports, 1);
   ws.close();
+});
+
+test('too many browsers are refused, and one that floods the server with messages is disconnected', { timeout: 20_000 }, async () => {
+  const small = createServer().listen(0, '127.0.0.1');
+  serveReplay(small, pool, { maxBrowsers: 1 });
+  await once(small, 'listening');
+  const address = `ws://127.0.0.1:${small.address().port}/replay?paused=true`;
+  const first = new WebSocket(address);
+  await once(first, 'message');
+  const [err] = await once(new WebSocket(address), 'error');
+  assert.match(err.message, /503/);
+
+  for (let i = 0; i < 5000; i++) first.send('{"type":"pause"}');
+  const [code] = await once(first, 'close');
+  assert.equal(code, 1008);
+  const next = new WebSocket(address); // The place is free again.
+  await once(next, 'message');
+  for (let i = 0; i < 50; i++) next.send('nonsense');
+  assert.equal((await once(next, 'close'))[0], 1008);
+  small.close();
 });
 
 test('a page on another website is refused, and a very long message ends the connection', async () => {
@@ -214,7 +257,7 @@ test('of two reports in the same second, the later one in the file counts, howev
 
 test('one vessel at every kind of moment: before, exact, between, silent, back, and with bad rows', async () => {
   await pool.query('TRUNCATE imports, vessels, positions, rejected_rows RESTART IDENTITY');
-  assert.deepEqual(await pictureAt(pool, time('00:10:00')), { at: '2023-01-01T00:10:00Z', range: null, vessels: [], notShown: [] });
+  assert.deepEqual(await pictureAt(pool, time('00:10:00')), { at: '2023-01-01T00:10:00Z', range: null, imports: 0, vessels: [], notShown: [] });
 
   const report = (clock, lat, more = {}) => row({ mmsi: '7', time: `2023-01-01T${clock}`, lat, ...more });
   const copy = report('00:12:00', '29.2');

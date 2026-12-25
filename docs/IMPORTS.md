@@ -14,12 +14,28 @@ On Mac or Linux, use `curl` instead of `curl.exe`. The CSV can also be sent as t
 
 ## The answer
 
+For `some-bad-rows.csv`, loaded after the demo hour:
+
+```json
+{ "importId": 2, "sameFileAsBefore": false, "rowsRead": 6, "added": 6, "repeated": 1, "marked": 4,
+  "breakdown": { "clean": 2, "repeatedInFile": 1, "wrongTimeZone": 0, "alreadyLoaded": 0, "unreadable": 3 },
+  "unreadableExamples": [
+    { "line": 5, "reason": "unreadable time, expected a form like 2023-01-01T00:40:00" },
+    { "line": 6, "reason": "position outside the globe" },
+    { "line": 7, "reason": "wrong number of columns" }
+  ],
+  "unusableValues": 0, "ignoredColumns": [] }
+```
+
 | Field | Meaning |
 |---|---|
+| `importId` | The number of this import |
+| `sameFileAsBefore` | `true` if exactly this file was loaded before |
 | `added` | Rows newly stored, including marked ones |
 | `repeated` | Readable rows identical to one earlier in this file, plus any row loaded from an earlier file |
 | `marked` | Newly stored rows with a problem: repeats inside this file, rows with a wrong time zone, and unreadable rows |
 | `breakdown` | Every row read, counted exactly once: `clean`, `repeatedInFile`, `wrongTimeZone`, `alreadyLoaded`, `unreadable` |
+| `unreadableExamples` | The first unreadable rows, at most five, each with its line and the reason |
 | `unusableValues` | Speeds, courses, headings and vessel types in this file that are impossible, such as course -5. They are stored as unknown |
 | `ignoredColumns` | Columns this project does not use |
 
@@ -42,7 +58,7 @@ On Mac or Linux, use `curl` instead of `curl.exe`. The CSV can also be sent as t
 4. **Original text is kept** for every row, next to the values read from it.
 5. **"Not available" codes** are stored as unknown, never as real values.
 6. **Needed columns:** `MMSI`, `BaseDateTime`, `LAT`, `LON`, in any order and any letter case. Other known columns are optional. Unknown ones are listed in `ignoredColumns`.
-7. **Times** must look like `2023-01-01T00:40:00` and are read as UTC. A space instead of the `T`, or a `Z` at the end, is also accepted.
+7. **Times** must look like `2023-01-01T00:40:00` and are read as UTC. A space instead of the `T`, or a `Z` at the end, is also accepted. A time before 1990, or more than a day in the future, cannot be right: the row is kept as unreadable.
 8. **One file at a time.** Files sent together wait for their turn. Each is loaded in a separate thread, so the rest of the API keeps answering.
 
 The tables, and why loading twice is safe, are explained in [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
@@ -53,4 +69,5 @@ The tables, and why loading twice is safe, are explained in [DATABASE_DESIGN.md]
 - Up to 50 files or 200 MB can wait. An upload is held in memory while it arrives, before this limit applies.
 - If the sender disconnects after the whole file has arrived, the file is still loaded. A file cut off while being sent stores nothing.
 - If two files give different details for one vessel, the first known name stays.
+- One row with a wrong date in the past stretches the timeline to that date.
 - The demo contains planted faults. Loading the clean hour on top adds the 18 removed rows and the 54 rows with changed times, so the silent vessel is no longer silent and the wrong-clock vessel appears on the map. Use `docker compose down -v` to start again.

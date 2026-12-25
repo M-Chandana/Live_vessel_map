@@ -48,6 +48,7 @@ async function buildReport(client, plantedFile, { type, mmsi } = {}) {
       name: known.get(fault.mmsi).name,
       from: toUtc(fault.from),
       to: fault.to && toUtc(fault.to),
+      dataStopsAt: fault.dataStopsAt ? toUtc(fault.dataStopsAt) : null,
       rows: fault.rows,
       explanation: explain(fault, known.get(fault.mmsi)),
       planted: isPlanted(fault),
@@ -58,7 +59,7 @@ async function buildReport(client, plantedFile, { type, mmsi } = {}) {
 
 function explain({ type, rows, minutes }, { onMap }) {
   switch (type) {
-    case 'repeatedRows': return `${rows} exact cop${rows === 1 ? 'y' : 'ies'} of rows already in the file. The first of each is used, the copies are not.`;
+    case 'repeatedRows': return `${rows} exact cop${rows === 1 ? 'y' : 'ies'} of rows already in the file. Only the first of each is used.`;
     case 'wrongTimeZone': return `${rows} reports are 5:30 ahead of the rest of their file, which fits Indian time. They are kept but not used. ${
       onMap ? 'The map shows other reports of this vessel, whose times do fit.' : 'The vessel is left off the map.'}`;
     case 'silentVessel': return `No report for ${minutes} minutes, then it came back. Its path in between is not known.`;

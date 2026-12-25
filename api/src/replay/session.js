@@ -34,7 +34,7 @@ export function createSession({ source, send, isBehind = () => false, onFailure,
   const withinRange = (time) => Math.min(Math.max(time, range.from), range.to);
 
   async function sendPicture() {
-    const picture = range ? await source.picture(at) : { range: null, vessels: [], notShown: [] };
+    const picture = range ? await source.picture(at) : { range: null, imports: 0, vessels: [], notShown: [] };
     send({ type: 'picture', ...picture, ...clock() });
     wasBehind = false;
     startClock(); // Reading the picture must not use up replay time.
@@ -85,6 +85,8 @@ export function createSession({ source, send, isBehind = () => false, onFailure,
   };
 
   return {
+    waiting: () => waiting, // Steps not carried out yet.
+
     start: (options) => run(async () => {
       range = await source.range();
       if (range) at = withinRange(options.at ?? range.from);

@@ -5,6 +5,7 @@ import { formatUtc, parseUtc } from '../../../shared/time.js';
 import { UserError } from '../errors.js';
 
 const REQUIRED = ['MMSI', 'BaseDateTime', 'LAT', 'LON'];
+const DAY = 24 * 60 * 60 * 1000; // A clock may be some hours wrong. More than that is no time at all.
 const MAX_LINES = 600_000; // About 60 MB of real rows. Stops a file of tiny lines from using up the memory.
 
 // The largest real value. The smallest is 0.
@@ -16,7 +17,8 @@ const KNOWN_NAMES = new Map(COLUMNS.map((name) => [name.toLowerCase(), name]));
 export const sha256 = (content) => createHash('sha256').update(content).digest();
 
 // Turns an uploaded file into rows ready to store. Rows that cannot be read are returned with a reason.
-export function parsePositionFile(bytes) {
+export function parsePositionFile(bytes, now = Date.now()) {
+  const latest = formatUtc(now + DAY);
   const records = readRecords(decode(bytes));
   const { header, column, unknown } = readHeader(records);
   const rows = [];
@@ -46,7 +48,8 @@ export function parsePositionFile(bytes) {
 
     const reason = problem ?? findProblem(fields, header, column)
       ?? (/^\d{1,9}$/.test(value('MMSI')) ? null : 'unreadable MMSI')
-      ?? (value('BaseDateTime') >= '1990' ? null : 'time before AIS existed');
+      ?? (value('BaseDateTime') >= '1990' ? null : 'time before AIS existed')
+      ?? (value('BaseDateTime') <= latest ? null : 'time in the future');
     if (reason) {
       unreadable.push({ line, reason, original, ...identify(`unreadable:${original}`) });
       continue;

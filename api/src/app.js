@@ -1,13 +1,13 @@
 import express from 'express';
 import { isConnectionLoss } from './db.js';
-import { UserError } from './errors.js';
+import { logText, UserError } from './errors.js';
 import { FAULT_TYPES } from './faults/report.js';
 import { importRoute } from './imports/route.js';
 import { isFromOtherWebsite } from './origin.js';
 import { readTime } from './times.js';
 
 // Builds the app without starting it, so tests can run it on any free port.
-export function createApp({ checkDatabase, importFile, getPicture, getFaults }) {
+export function createApp({ checkDatabase, importFile, getPicture, getFaults, getSummary }) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -45,6 +45,10 @@ export function createApp({ checkDatabase, importFile, getPicture, getFaults }) 
     res.json(await getFaults({ type, mmsi }));
   });
 
+  app.get('/summary', async (req, res) => {
+    res.json(await getSummary());
+  });
+
   app.use((req, res) => {
     res.status(404).json({ error: 'Not found' });
   });
@@ -58,7 +62,7 @@ export function createApp({ checkDatabase, importFile, getPicture, getFaults }) 
     }
     if (err instanceof UserError) return res.status(err.status).json({ error: err.message });
     const status = err.status ?? 500;
-    if (status >= 500) console.error(err);
+    if (status >= 500) console.error(`${req.method} ${req.path} failed: ${logText(err)}`);
     res.status(status).json({ error: status >= 500 ? 'Internal server error' : 'Bad request' });
   });
 

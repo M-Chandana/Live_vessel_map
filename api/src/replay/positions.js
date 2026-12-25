@@ -44,11 +44,13 @@ async function readPicture(client, at) {
     `SELECT mmsi, name, EXISTS (SELECT FROM positions p WHERE p.mmsi = v.mmsi AND p.mark IS NULL) AS "hasUsableReports"
      FROM vessels v ORDER BY name NULLS LAST, mmsi`,
   );
+  const { rows: [{ imports }] } = await client.query('SELECT count(*)::integer AS imports FROM imports');
 
   const vessels = advance(new Map(), [...before.map(toReport), ...recent], toUtc(at));
   return {
     at: toUtc(at),
     range: range && { from: toUtc(range.from), to: toUtc(range.to) },
+    imports,
     vessels: [...vessels.values()],
     notShown: all.filter(({ mmsi }) => !vessels.has(mmsi)).map(({ mmsi, name, hasUsableReports }) => (
       { mmsi, name, reason: hasUsableReports ? 'notHeardYet' : 'clockNotTrusted' })),

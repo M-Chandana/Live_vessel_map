@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { findSilences } from './silence.js';
 
 // Compares what was found with the list of planted faults. This is the only file in the API that
-// reads that list, and it does so after the faults were found. The checks never see it.
+// reads that list. The checks never get it.
 export async function score(client, plantedFile) {
-  const planted = plantedFile && JSON.parse(await readFile(plantedFile, 'utf8'));
+  const planted = plantedFile ? await readPlanted(plantedFile) : null;
   const { rows: [demo] } = planted
     ? await client.query('SELECT id FROM imports WHERE file_hash = $1', [Buffer.from(planted.damagedFile.sha256, 'hex')])
     : { rows: [] };
@@ -34,6 +34,16 @@ export async function score(client, plantedFile) {
       return false;
     },
   };
+}
+
+// Without the list, faults are still found. Only the scores are then unknown.
+async function readPlanted(plantedFile) {
+  try {
+    return JSON.parse(await readFile(plantedFile, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
 }
 
 const COUNTED_IN = { repeatedRows: 'rows', silentVessel: 'gaps', wrongTimeZone: 'vessels' };

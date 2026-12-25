@@ -5,6 +5,10 @@ export const CURRENT_SECONDS = 5 * 60; // Older than this is out of date.
 export const TRAIL_SECONDS = 10 * 60; // How far back a trail goes.
 export const GAP_SECONDS = 5 * 60; // A line is never drawn across a longer silence.
 
+export const MOVING_KNOTS = 0.5; // A moored ship drifts a little and its course then means nothing.
+
+export const isMoving = ({ speed }) => speed !== null && speed >= MOVING_KNOTS;
+
 const seconds = (from, to) => (Date.parse(to) - Date.parse(from)) / 1000;
 
 export function ageAt(reportedAt, at) {

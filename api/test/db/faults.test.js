@@ -67,7 +67,7 @@ test('a silence counts from exactly 20 minutes', async () => {
 test('a vessel that never came back is listed as stopped, not as silent', async () => {
   await load(steady, reports('2', '00:05:00', '00:39:00'), reports('3', '00:40:00'));
   const { faults } = await faultReport(pool, null);
-  assert.deepEqual(faults.map((f) => [f.type, f.mmsi, f.to]), [['silentVessel', '2', '2023-01-01T00:39:00Z'], ['stoppedReporting', '2', null]]);
+  assert.deepEqual(faults.map((f) => [f.type, f.mmsi, f.to, f.dataStopsAt]), [['silentVessel', '2', '2023-01-01T00:39:00Z', null], ['stoppedReporting', '2', null, '2023-01-01T00:59:00Z']]);
 });
 
 test('files from different days do not make vessels silent in between', async () => {
@@ -103,6 +103,8 @@ test('after an hour with no report from anyone, the data is missing, not the ves
 test('a vessel that stopped before a break in the data is listed with the time until that break', async () => {
   await load(steady, reports('2', '00:10:00'), steady.replaceAll('T00:', 'T05:'), reports('2', '05:45:00'));
   assert.deepEqual(await silences(), [['2', false, 49]]);
+  const { faults: [fault] } = await faultReport(pool, null);
+  assert.deepEqual([fault.to, fault.dataStopsAt], [null, '2023-01-01T00:59:00Z'], 'not the end of the second file');
 });
 
 test('when another file has good times for a wrong-clock vessel, the report says that it is on the map', async () => {
@@ -110,6 +112,15 @@ test('when another file has good times for a wrong-clock vessel, the report says
   await importFile(pool, { name: 'clean.csv', bytes: await dataFile('.csv') });
   const { faults } = await faultReport(pool, plantedFile);
   assert.match(faults.find((f) => f.type === 'wrongTimeZone').explanation, /The map shows other reports of this vessel/);
+});
+
+test('without the planted list, the same faults are found and only the scores are missing', async () => {
+  await importFile(pool, { name: 'demo.csv', bytes: await dataFile('.damaged.csv') });
+  const withList = await faultReport(pool, plantedFile);
+  const without = await faultReport(pool, `${plantedFile}.missing`);
+  assert.ok(without.scores.every(({ planted, caught }) => planted === null && caught === null));
+  const found = ({ faults }) => faults.map(({ planted, ...rest }) => rest);
+  assert.deepEqual(found(without), found(withList));
 });
 
 // Everything the checks find is really there, but only part of it was planted.

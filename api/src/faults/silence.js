@@ -5,7 +5,8 @@ const MINUTE = 60_000;
 
 // Finds silences of 20 minutes or more, counting usable rows only. No row is marked: the reports
 // on both sides of a silence are good. With an import number, looks at that file's rows only.
-// `to` is null if the vessel did not come back before the data stopped.
+// `to` is null if the vessel did not come back before the data stopped, and `dataStopsAt` then says
+// when that was.
 export async function findSilences(client, importId = null) {
   const usable = 'mark IS NULL AND ($1::integer IS NULL OR import_id = $1)';
   const { rows: steps } = await client.query(
@@ -35,6 +36,6 @@ export async function findSilences(client, importId = null) {
     const stop = stops[next].at;
     const cameBack = to !== null && to <= stop;
     const minutes = Math.floor(((cameBack ? to : stop) - from) / MINUTE);
-    return minutes >= SILENT_MINUTES ? [{ mmsi, from, to: cameBack ? to : null, minutes }] : [];
+    return minutes >= SILENT_MINUTES ? [{ mmsi, from, to: cameBack ? to : null, dataStopsAt: cameBack ? null : stop, minutes }] : [];
   });
 }

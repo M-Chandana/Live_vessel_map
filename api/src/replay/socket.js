@@ -7,10 +7,13 @@ import { createSession } from './session.js';
 const TICK_MS = 250;
 const PING_MS = 30_000;
 const MAX_WAITING_BYTES = 1024 * 1024;
+const MAX_BROWSERS = 200;
+const MAX_MISTAKES = 20;
+const MAX_WAITING_MESSAGES = 100; // The website sends at most five a second.
 
 // Answers WS /replay on an existing web server. Returns a function that tells every open
 // browser that the data has changed.
-export function serveReplay(server, pool) {
+export function serveReplay(server, pool, { maxBrowsers = MAX_BROWSERS } = {}) {
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 1000 });
   const sessions = new Set();
   const source = {
@@ -23,11 +26,17 @@ export function serveReplay(server, pool) {
     const url = URL.parse(req.url, 'http://localhost');
     if (url?.pathname !== '/replay') return socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
     if (isFromOtherWebsite(req)) return socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
+    if (sessions.size >= maxBrowsers) return socket.end('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');
     return sockets.handleUpgrade(req, socket, head, (ws) => connect(ws, url.searchParams));
   });
 
   function connect(ws, options) {
-    const send = (message) => { if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(message)); };
+    let mistakes = 0;
+    const send = (message) => {
+      if (ws.readyState !== ws.OPEN) return;
+      ws.send(JSON.stringify(message));
+      if (message.type === 'error' && ++mistakes >= MAX_MISTAKES) ws.close(1008, 'Too many mistakes');
+    };
     const session = createSession({
       source,
       send,
@@ -47,7 +56,10 @@ export function serveReplay(server, pool) {
       return ws.ping();
     }, PING_MS);
     ws.on('pong', () => { answered = true; });
-    ws.on('message', (data) => session.receive(data.toString()));
+    ws.on('message', (data) => {
+      if (session.waiting() >= MAX_WAITING_MESSAGES) return ws.close(1008, 'Too many messages');
+      return session.receive(data.toString());
+    });
     ws.on('error', (err) => console.error(`Replay connection: ${err.message}`));
     ws.on('close', () => {
       clearInterval(ticking);
