@@ -31,6 +31,19 @@ test('each tile has its own number, its meaning and an explanation', async () =>
   assert.deepEqual(html.match(/aria-pressed="\w+"/g).map((found) => found.includes('true')), [false, false, false, true, false]);
 });
 
+test('no part of a small sign is cut off', async () => {
+  for (const type of ['moving', 'still', 'outOfDate']) {
+    const svg = decodeURIComponent(/src="data:image\/svg\+xml,([^"]+)"/.exec(await draw('/src/components/Mark.jsx', { type }))[1]);
+    const [left, top, width, height] = /viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number);
+    for (const [, path, thickness] of svg.matchAll(/ d="([^"]+)"[^>]* stroke-width="([^"]+)"/g)) {
+      for (const [, x, y] of path.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)) {
+        const room = Math.min(x - left, y - top, left + width - x, top + height - y);
+        assert.ok(room >= thickness / 2, `${type}: ${x} ${y}`);
+      }
+    }
+  }
+});
+
 test('before the first answer the tiles show a dash, because not known is not the same as 0', async () => {
   const html = await draw('/src/map/FleetTiles.jsx', { fleet: null, kind: 'all', onKind() {} });
   assert.match(textOf(html), /^All vessels – No data yet Moving – 0\.5 knots or faster /);

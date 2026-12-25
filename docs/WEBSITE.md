@@ -30,13 +30,15 @@ On the map, on the timeline and in the vessel list, each colour has one meaning.
 
 | Meaning | Colour | Shape |
 |---|---|---|
-| Moving: 0.5 knots or more | Green | Arrow that points where it is going. A diamond if it did not say where |
-| Not moving: under 0.5 knots. A vessel that gave no speed is here too, and its text says "Speed not known" | Blue | Dot |
-| Out of date, and silences on the timeline | Amber | Hollow ring, stripes |
+| Moving: 0.5 knots or more | Green | Ship with a wake, pointing where it is going. A diamond if it did not say where |
+| Not moving: under 0.5 knots. A vessel that gave no speed is here too, and its text says "Speed not known" | Blue | Ship without a wake, with its bow where the vessel says. A disc if it did not say |
+| Out of date, and silences on the timeline | Amber | Hollow ring with its age, stripes |
 | Path of the last 10 minutes | Violet | Line |
 | Not shown on the map | Grey | Dash |
 | Selected vessel, keyboard focus | White | Circle or outline |
 | The main button, the chosen page and speed, and the time played | Electric blue | Filled buttons and bars, never a mark on the map |
+
+**The signs are small 3D models.** They are made of flat faces in `map/shapes.js`, without a library, and the map and the tiles use the same ones. The foot of a sign is exactly at the reported position, and a direction that a vessel did not give is never guessed. The signs grow when the map comes closer, but all have the same size: they do not show how large a vessel is. Each look is painted once and then copied, so the 3D signs cost no speed: the demo hour stays at 60 frames a second at 10x.
 
 The API has one word, `current`, for moving and not moving together. The map cannot read `styles/tokens.css`, so it has the same colours in `map/colours.js`, and a test checks that they match. The letters beside its signs are set in `map/shipMarker.js`. Another test measures that all text can be read on every surface (contrast of at least 4.5 to 1) and that every sign can be seen (at least 3 to 1).
 
@@ -57,7 +59,7 @@ About five minutes. Start with only the demo data.
 
 | Do this | You should see |
 |---|---|
-| Open http://localhost:8080 | 00:10:00, "Replay of 1 January 2023, not live", green arrows, blue dots and amber rings |
+| Open http://localhost:8080 | 00:10:00, "Replay of 1 January 2023, not live", green ships with a wake, blue ships and discs, and amber rings |
 | Press 10x, then Play | The clock moves ten seconds for each second, and vessels move in steps |
 | Pause, type `00:40` in "Go to time" and press Go. Dragging the timeline also works | 00:40:00, and the tiles say 672 vessels: 90 moving, 500 not moving, 74 out of date and 8 not shown |
 | Press the "i" on "All vessels" | The sum: 90 + 500 + 74 + 8 = 672. Escape closes it |

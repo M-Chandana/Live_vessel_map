@@ -21,3 +21,15 @@ test('a vessel hidden behind another gets no label, because it would seem to be 
 test('the selected vessel always has its label', () => {
   assert.deepEqual(drawn([at('a', 0, 0), at('b', 5, 5), at('c', 40, 5, '')], 'b'), ['b']);
 });
+
+test('the label of the selected vessel starts beyond the white ring, and no other label covers its end', () => {
+  // The label of "a" goes from 24 to 87, and that of "b" starts 12 to the right of it.
+  assert.deepEqual(drawn([at('a', 0, 0), at('b', 76, 14)], 'a'), ['a', 'b']);
+  assert.deepEqual(drawn([at('a', 0, 0), at('b', 74, 14)], 'a'), ['a']);
+});
+
+test('on a close map the vessels are larger, so their labels need more room', () => {
+  const items = [at('a', 0, 0), at('b', 40, 22, '')];
+  assert.deepEqual([...placeLabels(items, null, 1).keys()], ['a']);
+  assert.deepEqual([...placeLabels(items, null, 1.8).keys()], []);
+});

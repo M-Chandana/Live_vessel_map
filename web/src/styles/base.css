@@ -137,25 +137,18 @@ input::placeholder {
   stroke-linejoin: round;
 }
 
-/* The small signs. The shapes differ too, so nobody has to tell the colours apart. */
+/* The small signs. The shapes differ too, so nobody has to tell the colours apart. Those of the vessels
+   are pictures, with the colours of map/shapes.js. */
 .mark {
   flex: none;
   width: 0.95rem;
   height: 0.95rem;
 }
 
-.mark-moving {
-  fill: var(--moving);
-}
-
-.mark-still {
-  fill: var(--still);
-}
-
-.mark-outOfDate {
-  fill: none;
-  stroke: var(--out-of-date);
-  stroke-width: 3.4;
+.mark-vessel {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: -0.2rem 0; /* Larger than the other signs, but the line stays as high. */
 }
 
 .mark-notShown {

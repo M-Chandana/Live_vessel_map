@@ -67,9 +67,13 @@ const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-we
 export const degreesText = (degrees) => (degrees === null ? NOT_KNOWN : `${Math.round(degrees)}°`);
 export const compassText = (degrees) => COMPASS[Math.round(degrees / 45) % 8];
 
-// The way a vessel is going in degrees, or null if it is not moving or did not say. Its heading is no
-// help: that is where the bow points, and wind or current can take a vessel another way.
-export const directionOf = (vessel) => (isMoving(vessel) ? vessel.course : null);
+// Where the ship on the map points, in degrees, or null if the vessel did not say it. A moving one
+// points where it is going. Its heading is no help: that is where its bow points, and wind or current
+// can take it another way. One that does not move points where its bow does.
+export function directionOf(vessel) {
+  if (vessel.status === 'outOfDate') return null; // What it said is too old.
+  return isMoving(vessel) ? vessel.course : vessel.heading;
+}
 
 // The type of a ship travels as a number. The tens digit is the group, but in the thirties and
 // fifties every number has its own meaning.

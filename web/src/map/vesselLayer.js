@@ -6,6 +6,9 @@ import { COLOURS } from './colours.js';
 import { placeLabels } from './labels.js';
 import { ShipMarker } from './shipMarker.js';
 
+// The signs grow with the map: small on a wide one, where a harbour is full, and large on a close one.
+const sizeAt = (zoom) => Math.min(1.8, Math.max(0.85, 1 + (zoom - 11) * 0.2));
+
 // Draws the vessels. A marker is put exactly where the last report says and stays there until the
 // next one. Vessels that look the same as before are left alone, which keeps 700 of them cheap.
 export function createVesselLayer(map, onSelect) {
@@ -15,8 +18,18 @@ export function createVesselLayer(map, onSelect) {
   const markerCanvas = L.canvas({ tolerance: 4 });
   const drawn = new Map(); // Vessel number to { marker, trail, looks, trailLooks, vessel }
   const markers = L.featureGroup().addTo(map);
+  let latest = { vessels: new Map(), selected: null, kind: 'all' }; // What to show.
+  let isZooming = false;
 
-  markers.bindTooltip((marker) => tooltipContent(drawn.get(marker.mmsi).vessel), { direction: 'top', offset: [0, -10] });
+  // During a zoom, Leaflet stretches the finished picture, but already counts with the new zoom. A
+  // vessel drawn in that moment would be in the wrong place, so everything new waits for the end.
+  map.on('zoomstart', () => { isZooming = true; });
+  map.on('zoomend', () => {
+    isZooming = false;
+    draw(); // The signs have another size now, and there is room for more or fewer labels.
+  });
+
+  markers.bindTooltip((marker) => tooltipContent(drawn.get(marker.mmsi).vessel), { direction: 'top', offset: [0, -14] });
   markers.on('click', (event) => onSelect(event.layer.mmsi));
 
   function add(vessel) {
@@ -44,20 +57,19 @@ export function createVesselLayer(map, onSelect) {
       const { x, y } = map.latLngToLayerPoint([vessel.latitude, vessel.longitude]);
       return { id: vessel.mmsi, x, y, text: labelText(vessel, vessel.mmsi === selectedMmsi) };
     });
-    return placeLabels(items, selectedMmsi);
+    return placeLabels(items, selectedMmsi, sizeAt(map.getZoom()));
   }
 
   function drawMarker({ entry, vessel, label, selected, faint }) {
-    const mark = markOf(vessel);
-    const direction = directionOf(vessel);
-    const looks = [vessel.latitude, vessel.longitude, mark, direction, label, selected, faint].join('|');
+    const look = { mark: markOf(vessel), direction: directionOf(vessel), size: sizeAt(map.getZoom()), label, selected, faint };
+    const looks = [vessel.latitude, vessel.longitude, ...Object.values(look)].join('|');
     if (looks === entry.looks) return;
     entry.looks = looks;
     const { mark: before, selected: wasSelected } = entry.marker.options;
-    Object.assign(entry.marker.options, { mark, direction, label, selected, faint });
+    entry.marker.setLook(look);
     entry.marker.setLatLng([vessel.latitude, vessel.longitude]);
     // In a crowded harbour, a vessel that is out of date must not be hidden under current ones.
-    if (mark === 'outOfDate') entry.marker.bringToFront();
+    if (look.mark === 'outOfDate') entry.marker.bringToFront();
     else if (before === 'outOfDate' || before === undefined || wasSelected) entry.marker.bringToBack();
   }
 
@@ -70,24 +82,30 @@ export function createVesselLayer(map, onSelect) {
     entry.trail.setStyle({ color: COLOURS.path, weight: selected ? 4 : 2, opacity });
   }
 
+  function draw() {
+    const { vessels, selected: selectedMmsi, kind } = latest;
+    removeMissing(vessels);
+    const labels = chooseLabels(vessels, selectedMmsi);
+    const isOneOpen = vessels.has(selectedMmsi);
+    for (const vessel of vessels.values()) {
+      const entry = drawn.get(vessel.mmsi) ?? add(vessel);
+      const selected = vessel.mmsi === selectedMmsi;
+      const faint = !selected && kind !== 'all' && markOf(vessel) !== kind;
+      entry.vessel = vessel;
+      drawMarker({ entry, vessel, label: labels.get(vessel.mmsi) ?? '', selected, faint });
+      // Beside an open vessel, the path of another one could be taken for its own.
+      drawTrail({ entry, vessel, selected, faint: faint || isOneOpen });
+    }
+    drawn.get(selectedMmsi)?.marker.bringToFront();
+    markers.getTooltip().update(); // Keeps the age right while the pointer rests on a vessel.
+  }
+
   return {
     // `selected` is the number of the open vessel. `kind` is the tile that is pressed, or "all".
     // Vessels of other kinds stay on the map, but faint.
-    update(vessels, { selected: selectedMmsi, kind }) {
-      removeMissing(vessels);
-      const labels = chooseLabels(vessels, selectedMmsi);
-      const isOneOpen = vessels.has(selectedMmsi);
-      for (const vessel of vessels.values()) {
-        const entry = drawn.get(vessel.mmsi) ?? add(vessel);
-        const selected = vessel.mmsi === selectedMmsi;
-        const faint = !selected && kind !== 'all' && markOf(vessel) !== kind;
-        entry.vessel = vessel;
-        drawMarker({ entry, vessel, label: labels.get(vessel.mmsi) ?? '', selected, faint });
-        // Beside an open vessel, the path of another one could be taken for its own.
-        drawTrail({ entry, vessel, selected, faint: faint || isOneOpen });
-      }
-      drawn.get(selectedMmsi)?.marker.bringToFront();
-      markers.getTooltip().update(); // Keeps the age right while the pointer rests on a vessel.
+    update(vessels, { selected, kind }) {
+      latest = { vessels, selected, kind };
+      if (!isZooming) draw();
     },
   };
 }

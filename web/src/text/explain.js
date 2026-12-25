@@ -15,13 +15,15 @@ export function explainFleet(fleet) {
       `${count('moving')} moving + ${count('still')} not moving + ${count('outOfDate')} out of date + `
         + `${count('notShown')} not shown = ${count('all')}.`,
       'Press a tile to see only those vessels in the list. On the map, the others turn faint.',
+      'All ships on the map are drawn in one size, large or small.',
     ],
     moving: [
       `The last report is at most ${CURRENT_MINUTES} minutes old and gives a speed of ${MOVING_KNOTS} knots or more. One knot is 1.85 km/h.`,
-      'The arrow points where the vessel is going. A diamond means that it moves but did not say where to.',
+      'A green ship with a wake, pointing where it is going. A diamond means that it moves but did not say where to.',
     ],
     still: [
       `The last report is at most ${CURRENT_MINUTES} minutes old and gives a speed under ${MOVING_KNOTS} knots: tied up, at anchor or drifting.`,
+      'A blue ship without a wake, with its bow where the vessel says. A disc means that it did not say.',
       ...(fleet.withoutSpeed > 0
         ? [`Without a speed in the report: ${count('withoutSpeed')}. Nobody knows whether those move, so they are counted here.`]
         : []),

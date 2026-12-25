@@ -36,12 +36,15 @@ test('reasons are plain words', () => {
   assert.equal(reasonText('notHeardYet'), 'not heard yet');
 });
 
-test('a direction is given only for a moving vessel that said where it is going', () => {
-  assert.equal(directionOf({ speed: 8, course: 0, heading: 90 }), 0);
-  assert.equal(directionOf({ speed: 8, course: null, heading: 90 }), null, 'its bow can point another way');
-  assert.equal(directionOf({ speed: 8, course: null, heading: null }), null);
-  assert.equal(directionOf({ speed: 0.1, course: 45, heading: 90 }), null);
-  assert.equal(directionOf({ speed: null, course: 45, heading: 90 }), null);
+test('a ship points where it is going, or where its bow is if it does not move, and nothing is guessed', () => {
+  const moving = { status: 'current', speed: 8 };
+  assert.equal(directionOf({ ...moving, course: 0, heading: 90 }), 0);
+  assert.equal(directionOf({ ...moving, course: null, heading: 90 }), null, 'its bow can point another way');
+  for (const speed of [0.1, null]) {
+    assert.equal(directionOf({ status: 'current', speed, course: 45, heading: 90 }), 90);
+    assert.equal(directionOf({ status: 'current', speed, course: 45, heading: null }), null, 'a course says nothing about a vessel that does not move');
+  }
+  assert.equal(directionOf({ status: 'outOfDate', speed: 8, course: 0, heading: 90 }), null, 'what it said is too old');
 });
 
 test('only the speed says whether a vessel moves, and without one nobody knows', () => {

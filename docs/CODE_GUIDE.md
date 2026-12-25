@@ -98,7 +98,7 @@ The demo file goes the same way from step 4 on. `api/src/setup.js` loads it when
 |---|---|---|
 | Menu | `components/SiteHeader.jsx` | |
 | Five tiles above the map | `map/FleetTiles.jsx` | `countFleet` in `map/fleet.js` counts the ships of the picture |
-| Map | `map/VesselMap.jsx` | The picture. `vesselLayer.js` decides what changed, `shipMarker.js` draws one ship, `labels.js` finds room for the text |
+| Map | `map/VesselMap.jsx` | The picture. `vesselLayer.js` decides what changed, `shipMarker.js` draws one ship, `shapes.js` has the 3D models, and `labels.js` finds room for the text |
 | Vessel list | `map/VesselList.jsx` | The picture. `vesselRows.js` makes the rows and does the search |
 | One ship | `map/VesselDetails.jsx` | The picture, and `GET /faults?mmsi=` for its silences |
 | Play, clock, timeline, speed | `map/Controls.jsx`, `Timeline.jsx`, `JumpForm.jsx` | The clock of the replay |
@@ -123,6 +123,7 @@ All these files are in `web/src/`. The tiles, their explanations and the numbers
 | The speeds (1x and 10x) | `SPEEDS` in `map/Controls.jsx`, `RATES` and its message in `api/src/replay/session.js`, and `rate` in `api/src/replay/socket.js`, for a page that connects again |
 | The largest file (60 MB) | `MAX_MB` in `api/src/imports/route.js` and `components/sendFile.js`, `MAX_LINES` in `api/src/imports/parse.js`, and `web/nginx.conf` |
 | A colour, a letter size or a corner | `styles/tokens.css`. The signs on the map have the same colours in `map/colours.js`, and a test compares the two. The letters beside them are set in `map/shipMarker.js` |
+| The shape of a ship, or the light on it | `map/shapes.js`. The map, the tiles and the list follow |
 | The words behind an "i" | `text/explain.js`, or `faults/groups.js` for a type of fault |
 | The words for a kind of ship | `text/words.js` |
 
@@ -166,14 +167,14 @@ A name that ends in `.jsx` is a part of the page, made with React. A name that e
 |---|---|
 | `SiteHeader.jsx` | The menu |
 | `Tile.jsx`, `Explain.jsx` | One number with its meaning, and the "i" button |
-| `Mark.jsx`, `Icon.jsx` | The sign of each kind of ship, and the line drawings on buttons |
+| `Mark.jsx`, `Icon.jsx` | The sign of each kind of ship, with the same 3D models as on the map, and the line drawings on buttons |
 | `LoadFile.jsx`, `sendFile.js` | The "Load a file" window, and sending the file |
 
 | `map/` | The map page. See also part 5 |
 |---|---|
 | `MapPage.jsx` | Remembers what you chose, and hands the picture to every part |
 | `VesselMap.jsx`, `background.js` | Joins React and Leaflet, and adds the land and water |
-| `vesselLayer.js`, `shipMarker.js`, `labels.js`, `colours.js` | Draws the ships |
+| `vesselLayer.js`, `shipMarker.js`, `shapes.js`, `labels.js`, `colours.js` | Draws the ships |
 | `fleet.js`, `vesselRows.js`, `timeline.js` | Counts the ships, makes the rows of the list, and places times on the timeline |
 | `Notices.jsx`, `useFaults.js` | Messages on the map, and the silences of the open ship |
 

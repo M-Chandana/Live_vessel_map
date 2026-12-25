@@ -38,6 +38,7 @@ Requirements, proposed architecture and milestones are in [IMPLEMENTATION_PLAN.m
 | Database changes | Numbered files in `api/src/migrations/`, run when the API starts. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) |
 | Silences on the timeline | They come from the whole recording, also from later than the clock, and the page says so. Status and age never do |
 | Dark design | Navy and electric blue. Each kind of vessel has its own colour and shape, and every number comes from the API and has an explanation beside it. See [WEBSITE.md](WEBSITE.md) |
+| Signs as small 3D ships | Made by our own code on Leaflet's canvas, without a new library. The colours keep their meaning, and a direction is never guessed |
 | A loaded file takes the map along | The map and the clock go to the vessels of the file by themselves, once. Before, a file from another port seemed to change nothing |
 | Tiles instead of a legend | The five tiles above the map show the numbers, explain the signs and filter the list. One thing does the work of three |
 | Colours changed after measuring | The old green and coral looked the same to people with red-green colour blindness. "Not shown" is now grey |

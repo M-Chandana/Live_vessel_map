@@ -19,7 +19,7 @@ export default function VesselMap({ vessels, ready, kind, selected, focus, area,
   const latest = useRef(null); // What Leaflet's own events need to know.
   const fitted = useRef(false);
   const centred = useRef(null);
-  latest.current = { vessels, kind, selected, onSelect, onBackground };
+  latest.current = { onSelect, onBackground };
 
   // Makes the map once, and takes it away with the page.
   useEffect(() => {
@@ -29,12 +29,10 @@ export default function VesselMap({ vessels, ready, kind, selected, focus, area,
     const scale = L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 60 }).addTo(map);
     scale.getContainer().title = 'Map scale: the line is as long as this distance on the map.';
     addBackground(map, (available) => latest.current.onBackground(available));
-    const layer = createVesselLayer(map, (mmsi) => latest.current.onSelect(mmsi));
-    map.on('zoomend', () => layer.update(latest.current.vessels, latest.current)); // More labels fit when zoomed in.
+    layerRef.current = createVesselLayer(map, (mmsi) => latest.current.onSelect(mmsi));
     const resized = new ResizeObserver(() => map.invalidateSize());
     resized.observe(box.current);
     mapRef.current = map;
-    layerRef.current = layer;
     return () => {
       resized.disconnect();
       map.remove();
